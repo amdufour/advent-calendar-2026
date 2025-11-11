@@ -1,0 +1,14 @@
+{
+  "en": {
+    "home": {
+      "title": "This is Voila’s new app skeleton!",
+      "subtitle": "It will evolve with future projects."
+    }
+  },
+  "fr": {
+    "home": {
+      "title": "Voici le nouveau template de Voilà!",
+      "subtitle": "Celui-ci évoluera avec les projets futurs."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+.container {
+  margin: 0 auto;
+  max-width: 1600px;
+  padding: 0 16px;
+}
