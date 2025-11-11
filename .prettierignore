@@ -1,3 +1,8 @@
+.build
+.svelte-kit
+dist
+node_modules
+
 # Package Managers
 package-lock.json
 pnpm-lock.yaml

@@ -1,0 +1,16 @@
+{
+	// Use Prettier to format
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
+
+	// Run ESLint fixes on save
+	"editor.codeActionsOnSave": {
+		"source.fixAll.eslint": "always"
+	},
+
+	// Tell ESLint which files to lint
+	"eslint.validate": ["javascript", "javascriptreact", "svelte"],
+
+	// Only run Prettier if there is a config (which you have)
+	"prettier.requireConfig": true
+}
