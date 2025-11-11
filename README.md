@@ -133,6 +133,11 @@ Set `SITE_URL` in your build environment (e.g. `https://my-site.com`) so
 `sitemap.xml` and `robots.txt` contain correct absolute URLs.
 If not set, the template defaults to `https://chezvoila.com/`.
 
+- Dynamic `<title>` and `<meta name="description">` based on loaded content
+- Open Graph tags (`og:title`, `og:description`, `og:url`)
+- `hreflang` alternate links in multi-language mode
+- Correct `<html lang="...">` updated on navigation
+
 ---
 
 ### Step 5 — Set Meta tags information
@@ -186,6 +191,51 @@ Lazy loading improves:
 - **Core Web Vitals** (LCP, FID)
 - **SEO ranking** (Google’s crawler respects lazy loading)
 - **Accessibility** (with enforced alt attributes)
+
+---
+
+## 🧰 ESLint, Prettier & On-Save Rules
+
+- ESLint is configured via `eslint.config.mjs`:
+  - `eslint-plugin-svelte` recommended + a11y rules
+  - Custom rule to forbid `<img>` in `.svelte`
+- Prettier is used with `prettier-plugin-svelte`.
+- `.vscode/settings.json` is set up so that:
+  - Prettier formats on save
+  - ESLint fixes run on save (`source.fixAll.eslint`)
+  - Violations (like raw `<img>`) show immediately.
+
+Run manually:
+
+```bash
+npm run lint
+npm run format
+```
+
+---
+
+## ⚡ Asset Compression (Brotli & Gzip)
+
+This template uses `vite-plugin-compression` to pre-compress build assets.
+
+When you run:
+
+```bash
+npm run build
+```
+
+Vite will:
+
+- Generate `.br` (Brotli) and `.gz` (Gzip) versions of your JS/CSS/HTML bundles.
+- Most CDNs and modern hosts automatically serve these compressed assets.
+
+**Benefits:**
+
+- Faster loads
+- Better Core Web Vitals
+- SEO-friendly performance out of the box
+
+(If your platform doesn’t auto-detect compressed assets, document how to enable it in your deployment.)
 
 ---
 
