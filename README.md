@@ -1,4 +1,5 @@
-# Voilà App Skeleton  
+# Voilà App Skeleton
+
 ### 🧱 Svelte 5 + ArchieML + Google Docs Content System
 
 This project is a lightweight **SvelteKit 5** template for content-driven or editorial websites.  
@@ -86,14 +87,14 @@ In **`src/lib/content/pages.js`**, map each route and language to a Google Doc U
 
 ```js
 export const PAGE_DOCS = {
-  home: {
-    en: 'https://docs.google.com/document/d/e/2PACX-1vSlJteDip7jPyq2WHfLcTuJp1jOdLHvbkS87Hp91gm5C3pUDXZy6E5zUuJabTh80UrMfaQKRy3AthUR/pub',
-    fr: 'https://docs.google.com/document/d/e/2PACX-1aBcDeFgHiJkLmNoPqRsTuVwXyZ/pub'
-  },
-  about: {
-    en: 'https://docs.google.com/document/d/e/2PACX-1zXyZ123.../pub',
-    fr: 'https://docs.google.com/document/d/e/2PACX-1AbCdEfG.../pub'
-  }
+	home: {
+		en: 'https://docs.google.com/document/d/e/2PACX-1vSlJteDip7jPyq2WHfLcTuJp1jOdLHvbkS87Hp91gm5C3pUDXZy6E5zUuJabTh80UrMfaQKRy3AthUR/pub',
+		fr: 'https://docs.google.com/document/d/e/2PACX-1aBcDeFgHiJkLmNoPqRsTuVwXyZ/pub'
+	},
+	about: {
+		en: 'https://docs.google.com/document/d/e/2PACX-1zXyZ123.../pub',
+		fr: 'https://docs.google.com/document/d/e/2PACX-1AbCdEfG.../pub'
+	}
 };
 ```
 
@@ -118,11 +119,19 @@ That’s it! When published, this becomes:
 
 ```json
 {
-  "title": "This is Voilà’s new app skeleton!",
-  "subtitle": "It will evolve with future projects.",
-  "body": "ArchieML lets editors manage text inside Docs. Developers can render it as structured data."
+	"title": "This is Voilà’s new app skeleton!",
+	"subtitle": "It will evolve with future projects.",
+	"body": "ArchieML lets editors manage text inside Docs. Developers can render it as structured data."
 }
 ```
+
+---
+
+### Step 4 — Set site url
+
+Set `SITE_URL` in your build environment (e.g. `https://my-site.com`) so
+`sitemap.xml` and `robots.txt` contain correct absolute URLs.
+If not set, the template defaults to `https://chezvoila.com/`.
 
 ---
 
@@ -150,14 +159,14 @@ That’s it! When published, this becomes:
 
 ```svelte
 <script>
-  const { data } = $props();
+	const { data } = $props();
 </script>
 
-<article class="max-w-3xl mx-auto space-y-4">
-  {#if data?.data}
-    <h1 class="text-3xl font-semibold">{data.data.title}</h1>
-    <p class="text-slate-500">{data.data.subtitle}</p>
-  {/if}
+<article class="mx-auto max-w-3xl space-y-4">
+	{#if data?.data}
+		<h1 class="text-3xl font-semibold">{data.data.title}</h1>
+		<p class="text-slate-500">{data.data.subtitle}</p>
+	{/if}
 </article>
 ```
 
@@ -165,11 +174,11 @@ That’s it! When published, this becomes:
 
 ## 🧱 Example Routes
 
-| URL | Content source |
-|-----|----------------|
-| `/` | Redirects to `/en` |
-| `/en` | Loads `home.en` doc |
-| `/fr` | Loads `home.fr` doc |
+| URL         | Content source       |
+| ----------- | -------------------- |
+| `/`         | Redirects to `/en`   |
+| `/en`       | Loads `home.en` doc  |
+| `/fr`       | Loads `home.fr` doc  |
 | `/en/about` | Loads `about.en` doc |
 | `/fr/about` | Loads `about.fr` doc |
 
