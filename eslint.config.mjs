@@ -3,58 +3,72 @@ import js from '@eslint/js';
 import globals from 'globals';
 import svelte from 'eslint-plugin-svelte';
 
+// Custom rule: forbid raw <img> in Svelte files
+const noImgInSvelteRule = {
+	meta: {
+		type: 'problem',
+		docs: {
+			description:
+				'Disallow raw <img> tags in Svelte components. Use <Image> from $lib/components/Image.svelte instead.',
+			recommended: false
+		},
+		schema: []
+	},
+	create(context) {
+		return {
+			SvelteElement(node) {
+				// For eslint-plugin-svelte / svelte-eslint-parser:
+				// <img> => SvelteElement with name.name === 'img'
+				if (node.name && node.name.name === 'img') {
+					context.report({
+						node,
+						message:
+							'Use <Image> from $lib/components/Image.svelte instead of <img> to enforce lazy loading.'
+					});
+				}
+			}
+		};
+	}
+};
+
 export default [
-  // Ignore build artifacts
-  {
-    ignores: ['build/**', '.svelte-kit/**', 'dist/**']
-  },
+	// Ignore generated/build artifacts
+	{
+		ignores: ['build/**', '.svelte-kit/**', 'dist/**']
+	},
 
-  // JS/TS files
-  {
-    files: ['**/*.js', '**/*.cjs', '**/*.mjs', '**/*.ts'],
-    languageOptions: {
-      ecmaVersion: 2023,
-      sourceType: 'module',
-      globals: {
-        ...globals.browser,
-        ...globals.node
-      }
-    },
-    rules: {
-      ...js.configs.recommended.rules
-    }
-  },
+	// Base JS config
+	{
+		files: ['**/*.{js,cjs,mjs,ts}'],
+		languageOptions: {
+			ecmaVersion: 2023,
+			sourceType: 'module',
+			globals: {
+				...globals.browser,
+				...globals.node
+			}
+		},
+		...js.configs.recommended
+	},
 
-  // Svelte files
-  {
-    files: ['**/*.svelte'],
-    languageOptions: {
-      parser: svelte.parser,
-      parserOptions: {
-        ecmaVersion: 2023,
-        sourceType: 'module'
-      }
-    },
-    plugins: {
-      svelte
-    },
-    rules: {
-      // Base recommended rules
-      ...svelte.configs['recommended'].rules,
+	// Svelte recommended config (flat)
+	// This sets up parser + core + a11y rules for .svelte files.
+	...svelte.configs['flat/recommended'],
 
-      // Accessibility-focused rules (this is where your SEO-adjacent enforcement happens)
-      ...svelte.configs['a11y'].rules,
-
-      // Optional: make some a11y rules stricter
-      'svelte/alt-text': 'error', // require alt on <img>, aria-label on roles, etc.
-      'svelte/anchor-has-content': 'error',
-      'svelte/aria-role': 'error',
-      'svelte/valid-aria-attributes': 'error',
-      'svelte/no-positive-tabindex': 'warn',
-      'svelte/media-has-caption': 'warn',
-
-      // Play nice with Prettier
-      'svelte/no-at-html-tags': 'off' // if you rely on {@html} for trusted content
-    }
-  }
+	// Our additional Svelte-only overrides (runs AFTER recommended)
+	{
+		files: ['**/*.svelte'],
+		plugins: {
+			// add our local custom rules
+			local: {
+				rules: {
+					'no-img-in-svelte': noImgInSvelteRule
+				}
+			}
+		},
+		rules: {
+			// Enforce <Image> instead of <img>
+			'local/no-img-in-svelte': 'error'
+		}
+	}
 ];

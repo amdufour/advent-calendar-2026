@@ -135,6 +135,60 @@ If not set, the template defaults to `https://chezvoila.com/`.
 
 ---
 
+### Step 5 — Set Meta tags information
+
+Set the meta tags information in your Google Docs. Those are used in `routes/+layout.svelte`. Ensure they are all set properly.
+
+---
+
+## 🖼️ Image Usage & Performance
+
+To keep pages fast and SEO-friendly, this template enforces **lazy loading** on all images.
+
+### ✅ Use the `<Image>` component
+
+Instead of writing raw `<img>` tags, use the shared `<Image>` component:
+
+```svelte
+<script>
+	import Image from '$lib/components/Image.svelte';
+</script>
+
+<Image src="/images/example.jpg" alt="A descriptive alt text" width="800" height="600" />
+```
+
+By default:
+
+- `loading="lazy"`
+- `decoding="async"`
+- Accepts all regular `<img>` props
+- You can override `loading="eager"` only for critical, above-the-fold images.
+
+### 🚫 Raw `<img>` is disallowed
+
+Direct use of `<img>` tags will trigger an ESLint error:
+
+```bash
+Use <Image> from $lib/components/Image.svelte instead of <img> to enforce lazy loading.
+```
+
+This ensures all images automatically:
+
+- Are lazy-loaded for performance
+- Have proper `alt` text (validated by ESLint’s a11y rules)
+- Stay consistent across all projects derived from this template
+
+### 🧠 Why this matters
+
+Lazy loading improves:
+
+- **Performance** (faster page loads)
+- **Core Web Vitals** (LCP, FID)
+- **SEO ranking** (Google’s crawler respects lazy loading)
+- **Accessibility** (with enforced alt attributes)
+
+---
+
 ## ⚙️ How It Works
 
 ### 🧪 During Development
