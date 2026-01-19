@@ -66,6 +66,7 @@
 			href={`https://voila.studio/${lang}${$page.url.pathname.replace(/^\/[a-z]{2}/, '')}`}
 		/>
 	{/each}
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<title>{data?.meta?.title ?? 'Voila App Skeleton'}</title>
 	<meta name="description" content={data?.meta?.description ?? 'Default description'} />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
