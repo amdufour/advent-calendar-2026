@@ -1,25 +1,16 @@
 <script>
 	import '../app.css';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { LANGUAGES, DEFAULT_LANG } from '$lib/config/i18n.js';
+	import { LANGUAGES, DEFAULT_LANG } from '#lib/config/i18n.js';
 
 	// Get both `data` (from route load) and `children`
 	const { data, children } = $props();
 
-	let currentPage = $state(null);
-
-	$effect(() => {
-		const unsubscribe = page.subscribe((value) => {
-			currentPage = value;
-		});
-		return unsubscribe;
-	});
-
 	const hasMultiLang = LANGUAGES.length > 1;
-	const currentPath = $derived(currentPage?.url?.pathname ?? '/');
+	const currentPath = $derived(page.url.pathname);
 
-	const currentLang = $derived(() => {
+	const currentLang = $derived.by(() => {
 		const segments = currentPath.split('/').filter(Boolean);
 
 		if (hasMultiLang && LANGUAGES.includes(segments[0])) {
@@ -32,29 +23,27 @@
 
 	// Keep <html lang="..."> in sync (client-side)
 	$effect(() => {
-		if (typeof document !== 'undefined') {
-			document.documentElement.lang = currentLang;
-		}
+		document.documentElement.lang = currentLang;
 	});
 
+	// Returns a pathname without a leading slash, as expected by `resolve()`
 	function makeLangHref(targetLang) {
-		if (!hasMultiLang) return '/';
+		if (!hasMultiLang) return '';
 
 		const segments = currentPath.split('/').filter(Boolean);
 
-		// "/" -> "/<lang>"
-		if (segments.length === 0) return `/${targetLang}`;
+		// "/" -> "<lang>"
+		if (segments.length === 0) return targetLang;
 
 		// "/en" or "/en/slug"
 		if (LANGUAGES.includes(segments[0])) {
-			if (segments.length === 1) return `/${targetLang}`; // "/en" -> "/fr"
-			segments[0] = targetLang; // "/en/about" -> "/fr/about"
-			return '/' + segments.join('/');
+			if (segments.length === 1) return targetLang; // "/en" -> "fr"
+			segments[0] = targetLang; // "/en/about" -> "fr/about"
+			return segments.join('/');
 		}
 
 		// No lang prefix (unexpected) -> inject
-		if (segments.length === 1) return `/${targetLang}/${segments[0]}`;
-		return `/${targetLang}/` + segments.join('/');
+		return `${targetLang}/` + segments.join('/');
 	}
 </script>
 
@@ -63,7 +52,7 @@
 		<link
 			rel="alternate"
 			hreflang={lang}
-			href={`https://voila.studio/${lang}${$page.url.pathname.replace(/^\/[a-z]{2}/, '')}`}
+			href={`https://voila.studio/${lang}${page.url.pathname.replace(/^\/[a-z]{2}/, '')}`}
 		/>
 	{/each}
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -73,11 +62,11 @@
 	<meta property="og:title" content={data?.meta?.title ?? ''} />
 	<meta property="og:description" content={data?.meta?.description ?? ''} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={`https://voila.studio${$page.url.pathname}`} />
+	<meta property="og:url" content={`https://voila.studio${page.url.pathname}`} />
 </svelte:head>
 
 <header class="flex items-center justify-between gap-4 border-b p-4">
-	<a href={resolve('/')} class="font-semibold tracking-tight"> Voilà App </a>
+	<a href={resolve('')} class="font-semibold tracking-tight"> Voilà App </a>
 
 	{#if hasMultiLang}
 		<nav class="flex gap-2 text-sm">
