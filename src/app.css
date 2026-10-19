@@ -1,8 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-.container {
-  margin: 0 auto;
-  max-width: 1600px;
-  padding: 0 16px;
+@theme {
+	/* Colors */
+	--color-base: #000;
+	--color-base-2: rgba(255, 251, 243, 1);
+	--color-base-3: rgba(254, 252, 247, 1);
+
+	--color-primary-blue: rgba(94, 199, 187, 1);
+	--color-primary-red: rgba(214, 0, 40, 1);
+	--color-primary-grey: rgba(58, 58, 57, 1);
+
+	--color-secondary-green: rgba(60, 173, 83, 1);
+	--color-secondary-darkblue: rgba(15, 31, 56, 1);
+	--color-secondary-red: rgba(240, 61, 39, 1);
+	--color-secondary-yellow: rgba(238, 178, 0, 1);
+	--color-secondary-brown: rgba(174, 144, 77, 1);
+	--color-secondary-beige: rgba(255, 248, 232, 1);
+
+	/* Fonts (families) */
+	--font-body: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+	--font-secondary: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+	/* Font sizes */
+	--text-xm: 0.625rem; /* 10px */
+	--text-sm: 0.75rem; /* 12px */
+	--text-md: 0.875rem; /* 14px */
+	--text-lg: 1rem; /* 16px */
+	--text-xl: 1.25rem; /* 20px */
+	--text-2xl: 1.875rem; /* 30px */
+	--text-3xl: 2.5rem; /* 40px */
+}
+
+@layer base {
+	html {
+		font-family: var(--font-body);
+		overflow-x: hidden;
+	}
+
+	body {
+		background-color: var(--color-base-2);
+		color: var(--color-base);
+		overflow-x: hidden;
+	}
+}
+
+@utility container {
+	margin: 0 auto;
+	padding: 0 50px;
+}
+
+/* Utilities for custom font families */
+@layer utilities {
+	h2 {
+		margin: 0 0 1rem;
+		font-size: var(--text-xl);
+		line-height: 1;
+		font-weight: 700;
+	}
+
+	p {
+		margin: 1rem 0;
+	}
+}
+
+@layer components {
+	button {
+		cursor: pointer;
+	}
 }
