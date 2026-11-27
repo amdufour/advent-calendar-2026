@@ -26,21 +26,21 @@
 	import Saplings from './eggs/Saplings.svelte';
 
 	// Easter eggs that live on a house: which house gets which
-	const HOUSE_EGGS = { 21: 'cat', 11: 'dog', 6: 'hi', 3: 'child', 1: 'turbine', 5: 'car' };
-	// On touch screens a tap plays the house's easter egg, then opens the page after
-	// this many ms (houses not listed open straight away)
-	const TAP_EGGS = {
-		1: 1600,
-		5: 2200,
-		6: 1600,
-		11: 2000,
-		13: 3000,
-		16: 2500,
-		18: 2000,
-		21: 1600,
-		22: 1800,
-		24: 3500
+	const HOUSE_EGGS = {
+		21: 'cat',
+		11: 'dog',
+		6: 'hi',
+		3: 'child',
+		5: 'car',
+		19: 'tongue',
+		17: 'lights',
+		23: 'festivus',
+		20: 'grinch',
+		8: 'gremlins',
+		15: 'elf',
+		1: 'nightmare'
 	};
+	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const FOUNTAIN_DAY = 18; // hover → the fountain pours
 	const SNOWBALL_DAY = 16; // hover → kids have a snowball fight in the left forest
 	const SANTA_DAY = 24; // hover → Santa takes off
@@ -218,7 +218,14 @@
 	const themes = Object.entries(THEME_COLORS);
 </script>
 
-<svelte:window bind:innerWidth={viewportW} />
+<svelte:window
+	bind:innerWidth={viewportW}
+	onpointerdown={(e) => {
+		// touch: tapping anywhere but a house puts the woken house back to sleep
+		if (e.pointerType === 'touch' && !(e.target instanceof Element && e.target.closest('.house')))
+			hoverDay = null;
+	}}
+/>
 <Weather {progress} />
 
 <div class="village" bind:clientWidth={width}>
@@ -228,6 +235,7 @@
 				<li><span class="dot" style:background={c}></span>{name}</li>
 			{/each}
 		</ul>
+		<p class="hint">Tap a house once to wake it up, tap again to open it</p>
 		<div
 			class="stage"
 			bind:clientWidth={stageW}
@@ -358,7 +366,7 @@
 							roofTree={h.d.day === 23 ? roofTreeAt : null}
 							egg={HOUSE_EGGS[h.d.day] ?? null}
 							hovered={hoverDay === h.d.day}
-							eggDelay={opened(h.d.day) ? (TAP_EGGS[h.d.day] ?? 0) : 0}
+							brownout={plays(LIGHTS_DAY) && h.d.day !== LIGHTS_DAY}
 							shoe={h.d.day === 6}
 							nopePreview={nopeDay === h.d.day}
 							covered={coveredFor(h.d.day)}
@@ -541,6 +549,21 @@
 		font-family: var(--font-secondary);
 		font-size: 12px;
 		color: #f3efe6;
+	}
+	/* touch screens only: how to open a house */
+	.hint {
+		display: none;
+		margin: -8px 0 12px;
+		text-align: center;
+		font-family: var(--font-secondary);
+		font-size: 12px;
+		color: #f3efe6;
+		opacity: 0.75;
+	}
+	@media (hover: none) {
+		.hint {
+			display: block;
+		}
 	}
 	.legend li {
 		display: flex;

@@ -9,24 +9,29 @@
 	import Greeter from './eggs/Greeter.svelte';
 	import Child from './eggs/Child.svelte';
 	import NotYet from './eggs/NotYet.svelte';
-	import Turbine from './eggs/Turbine.svelte';
-	import ECar from './eggs/ECar.svelte';
-	import { goto } from '$app/navigation';
+	import PizzaCar from './eggs/PizzaCar.svelte';
+	import TongueLamp from './eggs/TongueLamp.svelte';
+	import LightShow from './eggs/LightShow.svelte';
+	import Grinch from './eggs/Grinch.svelte';
+	import Gremlins from './eggs/Gremlins.svelte';
+	import Elf from './eggs/Elf.svelte';
+	import Festivus from './eggs/Festivus.svelte';
+	import Nightmare from './eggs/Nightmare.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, onhover?: (day: number | null) => void, eggDelay?: number, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg living on this house: cat, dog, hi, child, turbine, car
+		egg = null, // easter egg on this house: cat, dog, hi, child, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare
 		hovered = false,
 		onhover,
-		eggDelay = 0, // ms an easter egg needs to play before a tap opens the page
 		shoe = false, // St Nicholas: a boot on the windowsill, filled with treats once open
 		nopePreview = false, // dev: show the "Not yet!" hand without clicking
 		covered = () => false, // is a scene point hidden behind a house in front?
 		nopeUp = false, // "Not yet!" lady at the first upper floor window instead
+		brownout = false, // the light-show house next door is draining the power: windows flicker
 		unlocked,
 		today,
 		href
@@ -150,6 +155,110 @@
 		return { x: w / 2 + side * (13 + r * 1.3), r };
 	});
 
+	// Which side of the door is free (no bush, tree or lamp): 1 right, -1 left
+	const freeSide = $derived.by(() => {
+		const taken = [
+			bush ? Math.sign(bush.x - w / 2) : 0,
+			Math.sign(decor.tree ?? 0),
+			Math.sign(decor.lamp ?? 0)
+		];
+		return taken.includes(1) && !taken.includes(-1) ? -1 : 1;
+	});
+
+	// Easter egg (A Christmas Story): the lamp post the kid licks. The door's own
+	// lamp if it has one, otherwise one of our own on the free side.
+	const tongueLamp = $derived(
+		decor.lamp ? { x: w / 2 + decor.lamp, own: false } : { x: w / 2 + freeSide * 24, own: true }
+	);
+
+	// Easter egg (Seinfeld): the Festivus pole goes on a free side of the door
+	// that isn't hidden behind the houses in front
+	const festivusPole = $derived.by(() => {
+		if (egg !== 'festivus') return 0;
+		const hidden = (x) => [-6, -16, -26].filter((y) => covered(house.sx + x, house.sy + y)).length;
+		const [a, b] = [w / 2 + freeSide * 14, w / 2 - freeSide * 14];
+		return hidden(b) < hidden(a) ? b : a;
+	});
+
+	// Easter egg (Christmas Vacation): strands of bulbs all over the house
+	const lightStrands = $derived.by(() => {
+		if (egg !== 'lights') return [];
+		const strand = (pts) => ({
+			d: pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(''),
+			bulbs: pts
+		});
+		const along = (x0, x1, step) => {
+			const n = Math.max(2, Math.round((x1 - x0) / step));
+			return Array.from({ length: n + 1 }, (_, i) => x0 + ((x1 - x0) * i) / n);
+		};
+		const [rx0, rx1] = roof.shape === 'pointy' ? [-3, w + 3] : [0.5, w - 0.5];
+		const out = [
+			strand(along(rx0, rx1, 3.2).map((x) => [x, roofTopAt(x) + 0.6])),
+			// a second, sagging row just under the eaves
+			strand(along(1, w - 1, 3.4).map((x) => [x, -wallH + 3 + 1.6 * Math.abs(Math.sin(x / 9))]))
+		];
+		// down both corners, and drapes between the window columns
+		const drapes = cols.slice(0, -1).map((cx, i) => (cx + cols[i + 1]) / 2);
+		for (const x of [1.4, w - 1.4, ...drapes])
+			out.push(strand(along(-wallH + 5, -3, 3.6).map((y) => [x, y])));
+		// every window outlined
+		const [ww, wh] = win;
+		const frame = (cx, cy) => {
+			const l = cx - ww / 2 - 2.2;
+			const r = cx + ww / 2 + 2.2;
+			const t = cy - wh / 2 - 2.2;
+			const b = cy + wh / 2;
+			return [
+				...along(b, t, 3.2).map((y) => [l, y]),
+				...along(l, r, 3.2)
+					.slice(1)
+					.map((x) => [x, t]),
+				...along(t, b, 3.2)
+					.slice(1)
+					.map((y) => [r, y])
+			];
+		};
+		for (const cy of floorsY) for (const cx of cols) out.push(strand(frame(cx, cy)));
+		for (const cx of groundWins) out.push(strand(frame(cx, groundY)));
+		// swags across each floor line
+		for (let k = 0; k <= house.floors; k++) {
+			const yb = -G.ground - k * G.floor + (k === 0 ? 3 : 2);
+			const swags = Math.max(2, Math.round(w / 26));
+			out.push(
+				strand(
+					along(3, w - 3, 3).map((x) => [
+						x,
+						yb + 3.2 * Math.abs(Math.sin((Math.PI * swags * (x - 3)) / (w - 6)))
+					])
+				)
+			);
+		}
+		return out;
+	});
+
+	// Easter egg (the Grinch): the first-floor window nearest above the door
+	const grinchWin = $derived.by(() => {
+		const cx = cols.reduce((a, b) => (Math.abs(b - w / 2) < Math.abs(a - w / 2) ? b : a));
+		return { cx, cy: floorsY[0], side: cx <= w / 2 ? 1 : -1 };
+	});
+
+	// Easter egg (Gremlins): the windows they pop up in, the cute one first
+	const gremlinWins = $derived.by(() => {
+		if (egg !== 'gremlins') return [];
+		const mid = Math.floor(perFloor / 2);
+		const upper = floorsY.flatMap((cy) => cols.map((cx) => [cx, cy]));
+		const first = [cols[mid], floorsY[0]];
+		const rest = [
+			...upper.filter(([x, y]) => x !== first[0] || y !== first[1]),
+			...groundWins.map((x) => [x, groundY])
+		];
+		return [first, ...rest.slice(0, 5)].map(([cx, cy]) => ({
+			cx,
+			cy,
+			clip: windowPath(shape, cx, cy)
+		}));
+	});
+
 	// Where the "Not yet!" lady appears: at the door, or (when houses in front hide
 	// the door, and always on house 24) at a window one floor up
 	const nopeSpot = $derived.by(() => {
@@ -172,8 +281,11 @@
 	// Locked house clicked or tapped: an old lady comes out, "Not yet!"
 	let nope = $state(false);
 	let nopeTimer;
-	// Touch: a tap plays this house's easter egg, then opens the day's page
+	// Touch: the first tap wakes the house up (lift + easter egg), a second tap
+	// on the same house opens the day's page. `armed` is read at pointerdown,
+	// before the tap's focus event marks the house as hovered.
 	let pointer = 'mouse';
+	let armed = false;
 	function handleClick(e) {
 		if (!unlocked) {
 			nope = true;
@@ -181,15 +293,9 @@
 			nopeTimer = setTimeout(() => (nope = false), 4300); // NotYet runs 4.2s
 			return;
 		}
-		if (pointer === 'touch' && eggDelay > 0) {
+		if (pointer === 'touch' && !armed) {
 			e.preventDefault();
 			onhover?.(d.day);
-			setTimeout(() => {
-				onhover?.(null);
-				// href is already built with resolve() in Village.svelte
-				// eslint-disable-next-line svelte/no-navigation-without-resolve
-				goto(href);
-			}, eggDelay);
 		}
 	}
 
@@ -202,7 +308,7 @@
 	{@const [ww, wh] = win}
 	{#if unlocked}
 		<!-- warm light spilling out onto the wall -->
-		<ellipse {cx} {cy} rx={ww * 1.7} ry={wh * 1.3} fill="url(#window-glow)" />
+		<ellipse {cx} {cy} rx={ww * 1.7} ry={wh * 1.3} fill="url(#window-glow)" class="spill" />
 		<!-- open shutters swung to each side -->
 		<rect x={cx - ww / 2 - ww / 2 - 1} y={cy - wh / 2} width={ww / 2} height={wh} class="shutter" />
 		<rect x={cx + ww / 2 + 1} y={cy - wh / 2} width={ww / 2} height={wh} class="shutter" />
@@ -268,12 +374,16 @@
 	href={unlocked ? href : undefined}
 	class="house"
 	class:unlocked
+	class:hovered
 	class:locked={!unlocked}
 	role={unlocked ? 'link' : 'img'}
 	aria-label={label}
 	tabindex="0"
 	transform={`translate(${house.sx},${house.sy}) rotate(${house.tilt ?? 0},${house.w / 2},0)`}
-	onpointerdown={(e) => (pointer = e.pointerType)}
+	onpointerdown={(e) => {
+		pointer = e.pointerType;
+		armed = hovered;
+	}}
 	onpointerenter={(e) => e.pointerType !== 'touch' && onhover?.(d.day)}
 	onpointerleave={(e) => e.pointerType !== 'touch' && onhover?.(null)}
 	onclick={handleClick}
@@ -282,7 +392,7 @@
 >
 	<g class="body">
 		<!-- darkened until the house opens; the number plaque stays readable -->
-		<g class="paint">
+		<g class="paint" class:brownout>
 			<!-- roof behind wall so the parapet/cornice reads on top -->
 			<path d={roofPath(roof)} class={`roof roof-${roof.shape}`} style:--wall={color} />
 
@@ -311,6 +421,32 @@
 				{@render windowAt(cx, groundY, false)}
 			{/each}
 
+			{#if egg === 'gremlins' && unlocked}
+				<!-- easter egg (Gremlins): creatures pop up in the windows -->
+				<Gremlins wins={gremlinWins} wh={win[1]} active={hovered} />
+			{/if}
+
+			{#if egg === 'grinch'}
+				<!-- easter egg (the Grinch): a furry green arm snatches presents off the ledge -->
+				<g transform={`translate(${grinchWin.cx},${grinchWin.cy + win[1] / 2})`}>
+					<Grinch
+						active={hovered && unlocked}
+						side={grinchWin.side}
+						win={windowPath(shape, 0, -win[1] / 2)}
+						ww={win[0]}
+					/>
+				</g>
+			{/if}
+
+			{#if egg === 'festivus'}
+				<!-- easter egg (Seinfeld): a Festivus pole and the Airing of Grievances -->
+				<Festivus
+					pole={festivusPole}
+					win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0], ww: win[0], wh: win[1] }}
+					active={hovered && unlocked}
+				/>
+			{/if}
+
 			{#if shoe}
 				<!-- St Nicholas: a boot left on the windowsill; treats appear once the house opens -->
 				<g transform={`translate(${groundWins[0]},${groundY + win[1] / 2})`}>
@@ -337,13 +473,16 @@
 
 			{#if egg === 'child' && unlocked}
 				<!-- easter egg: a child drawing on the glass -->
-				<Child cx={cols[Math.floor(perFloor / 2)]} cy={floorsY[0]} h={win[1]} />
+				<Child cx={cols[Math.floor(perFloor / 2)]} cy={floorsY[0]} h={win[1]} active={hovered} />
 			{/if}
 
 			<!-- door -->
 			{#if egg === 'hi' && unlocked}
 				<!-- easter egg: the door opens and someone says hi -->
 				<g transform={`translate(${w / 2},0)`}><Greeter active={hovered} /></g>
+			{:else if egg === 'elf'}
+				<!-- easter egg (Elf): a revolving door that takes an elf for a spin -->
+				<g transform={`translate(${w / 2},0)`}><Elf active={hovered && unlocked} /></g>
 			{:else}
 				<path d={`M${w / 2 - 9},0V-21a9,9 0 0,1 18,0V0Z`} class="door" class:door-open={unlocked} />
 			{/if}
@@ -376,8 +515,30 @@
 				</g>
 			{/if}
 			{#if egg === 'car'}
-				<!-- easter egg: an electric car drives in and plugs into the charger -->
-				<g transform={`translate(${w - 10},0)`}><ECar active={hovered && unlocked} /></g>
+				<!-- easter egg (Home Alone): a pizza delivery car knocks the statue over -->
+				<g transform={`translate(${w / 2 - 18},0)`}
+					><PizzaCar active={hovered && unlocked} {snow} /></g
+				>
+			{/if}
+			{#if egg === 'tongue'}
+				<!-- easter egg (A Christmas Story): a tongue stuck to the frozen lamp post -->
+				<g transform={`translate(${tongueLamp.x},0)`}>
+					<TongueLamp
+						active={hovered && unlocked}
+						lamp={tongueLamp.own}
+						flip={tongueLamp.x > w / 2}
+						{snow}
+					/>
+				</g>
+			{/if}
+			{#if egg === 'nightmare'}
+				<!-- easter egg (The Nightmare Before Christmas): a spooky present and a ghost dog -->
+				<Nightmare
+					gift={w / 2 + freeSide * 16}
+					win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0] }}
+					active={hovered && unlocked}
+					{snow}
+				/>
 			{/if}
 			{#if egg === 'dog' && unlocked}
 				<!-- easter egg: a dog that chases its ball when the house is hovered -->
@@ -405,11 +566,9 @@
 			{/each}
 		{/if}
 
-		{#if egg === 'turbine'}
-			<!-- easter egg: a wind turbine on the roof that spins on hover -->
-			<g transform={`translate(${w * 0.28},${roofTopAt(w * 0.28) + 1})`}>
-				<Turbine active={hovered && unlocked} />
-			</g>
+		{#if egg === 'lights'}
+			<!-- easter egg (Christmas Vacation): far too many lights -->
+			<LightShow strands={lightStrands} active={hovered && unlocked} />
 		{/if}
 
 		{#if (nope || nopePreview) && !unlocked}
@@ -482,6 +641,7 @@
 		filter: brightness(1.06);
 	}
 	.house.unlocked:hover .body,
+	.house.unlocked.hovered .body,
 	.house.unlocked:focus-visible .body {
 		transform: translateY(-3px);
 	}
@@ -511,6 +671,37 @@
 
 	.shutter {
 		fill: #3d3239;
+	}
+	/* the light-show house next door blows the fuses for a moment */
+	.brownout .glass {
+		animation: brownout-glass 1.6s ease-in-out 1.1s;
+	}
+	.brownout .spill {
+		animation: brownout-spill 1.6s ease-in-out 1.1s;
+	}
+	@keyframes brownout-glass {
+		8%,
+		22%,
+		34%,
+		80% {
+			fill: #4a3f3a;
+		}
+		15%,
+		28% {
+			fill: #f9dcb3;
+		}
+	}
+	@keyframes brownout-spill {
+		8%,
+		22%,
+		34%,
+		80% {
+			opacity: 0;
+		}
+		15%,
+		28% {
+			opacity: 1;
+		}
 	}
 	.glass {
 		fill: #f9dcb3;

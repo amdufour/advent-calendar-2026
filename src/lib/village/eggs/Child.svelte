@@ -1,15 +1,16 @@
 <svelte:options namespace="svg" />
 
 <script>
-	// A child at a lit window, drawing a heart on the glass (loops gently).
+	// A child at a lit window. When `active` (house hovered) they draw a heart
+	// on the glass, over and over while the hover lasts.
 	// (cx, cy) is the window centre, h its height.
-	let { cx, cy, h = 13 } = $props();
+	let { cx, cy, h = 13, active = false } = $props();
 </script>
 
-<g transform={`translate(${cx},${cy})`} aria-hidden="true">
+<g transform={`translate(${cx},${cy})`} class:active aria-hidden="true">
 	<!-- the heart being traced on the glass -->
 	<path
-		d="M2.6,-0.6C0.6,-2 0.6,-4.6 2.6,-4C4.6,-4.6 4.6,-2 2.6,-0.6Z"
+		d="M1.6,0.6C-3.4,-2.2 -3.4,-7.4 1.6,-5C6.6,-7.4 6.6,-2.2 1.6,0.6Z"
 		class="drawing"
 		pathLength="20"
 	/>
@@ -21,7 +22,7 @@
 	/>
 	<!-- the drawing hand -->
 	<g class="hand">
-		<circle cx="2.6" cy="-2.4" r="0.9" class="kid" />
+		<circle cx="1.6" cy="-2.4" r="1" class="kid" />
 	</g>
 </g>
 
@@ -32,11 +33,17 @@
 	.drawing {
 		fill: none;
 		stroke: #d36135;
-		stroke-width: 0.6;
+		stroke-width: 0.9;
 		stroke-dasharray: 20;
+		stroke-dashoffset: 20;
+	}
+	.active .drawing {
 		animation: draw 4s ease-in-out infinite;
 	}
 	.hand {
+		transform: translate(0, 3px);
+	}
+	.active .hand {
 		animation: trace 4s ease-in-out infinite;
 	}
 	@keyframes draw {
@@ -60,25 +67,28 @@
 	@keyframes trace {
 		0%,
 		100% {
-			transform: translate(0, 1.6px);
+			transform: translate(0, 3px);
 		}
 		15% {
-			transform: translate(-1.6px, -1px);
+			transform: translate(-3.4px, -2.4px);
 		}
 		30% {
-			transform: translate(0, -1.4px);
+			transform: translate(0, -2.6px);
 		}
 		45% {
-			transform: translate(1.6px, -1px);
+			transform: translate(3.4px, -2.4px);
 		}
 		60% {
-			transform: translate(0, 1.6px);
+			transform: translate(0, 3px);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.drawing,
-		.hand {
+		.active .drawing,
+		.active .hand {
 			animation: none;
+		}
+		.active .drawing {
+			stroke-dashoffset: 0;
 		}
 	}
 </style>
