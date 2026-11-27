@@ -180,26 +180,42 @@ function furnishGaps(scene, rand) {
 		// the grey space reads as a little plaza: stand objects in its vertical middle
 		const foot = (h) => Math.min(l.y - 3, l.y - (l.head - h) / 2);
 
+		// string of lights across the wider walled gaps (decided first: the square
+		// is arranged around it)
+		const string =
+			l.walled && W >= 34 && l.head >= 28
+				? { x0: l.x0 - 1, x1: l.x1 + 1, y: l.y - l.head * 0.95, sag: 4 + rand() * 3 }
+				: null;
+		if (string) lights.push(string);
+		// lowest point of the bulbs at x (the string is a quadratic that sags in the middle)
+		const bulbsAt = (x) => {
+			if (!string) return -Infinity;
+			const t = Math.min(1, Math.max(0, (x - string.x0) / (string.x1 - string.x0)));
+			return string.y + 4 * string.sag * t * (1 - t) + 5;
+		};
+
 		if (W >= 46 && l.head >= 24) {
-			// an open square: a fountain (or another centrepiece) in the middle,
-			// a tree and a lamp beside the doors that open onto it
+			// an open square: a centrepiece (the fountain first) set to the left, high in
+			// the square but tucked under the lights; a decorated tree on the right with
+			// the gifts at its foot; a tree and a lamp beside the doors onto the square
 			const centre = fountains === 0 && room(OBJECTS.fountain) ? 'fountain' : nextKind(room);
 			if (centre === 'fountain') fountains++;
-			const cw = centre ? OBJECTS[centre].w : 0;
-			if (centre) props.push({ kind: centre, x: mid, y: foot(OBJECTS[centre].h) });
+			if (centre) {
+				const o = OBJECTS[centre];
+				const x = Math.max(l.x0 + o.w / 2 + 3, mid - W * 0.22);
+				// high up (well behind the middle), but clear of the bulbs above it
+				const highest = l.y - l.head + o.h + 4;
+				const y = Math.min(l.y - 3, Math.max(highest, bulbsAt(x) + o.h + 3));
+				props.push({ kind: centre, x, y });
+			}
 			decorateDoors(scene, l, doorDecor);
-			for (const side of [-1, 1]) {
-				const tw = cw;
-				const space = W / 2 - tw / 2 - 4;
-				const k = nextKind((o) => o.w + 4 <= space && room(o));
-				if (k) {
-					const o = OBJECTS[k];
-					props.push({
-						kind: k,
-						x: mid + side * (tw / 2 + 3 + o.w / 2 + rand() * (space - o.w - 4) * 0.5),
-						y: foot(o.h) + 3 // a touch nearer than the centrepiece
-					});
-				}
+			if (room(OBJECTS.xmas) && (used.xmas ?? 0) < 2) {
+				used.xmas = (used.xmas ?? 0) + 1;
+				const x = Math.min(l.x1 - OBJECTS.xmas.w / 2 - 3, mid + W * 0.24);
+				const y = foot(OBJECTS.xmas.h) + 3;
+				props.push({ kind: 'xmas', x, y });
+				// presents at the foot of the tree, just in front of it
+				props.push({ kind: 'gifts', x: x - 9, y: y + 2 });
 			}
 		} else if (W >= 22) {
 			const k = nextKind((o) => o.w + 4 <= W && room(o));
@@ -211,10 +227,6 @@ function furnishGaps(scene, rand) {
 		} else {
 			const k = nextKind((o) => o.w + 2 <= W && room(o));
 			if (k) props.push({ kind: k, x: mid, y: foot(OBJECTS[k].h) });
-		}
-
-		if (l.walled && W >= 34 && l.head >= 28) {
-			lights.push({ x0: l.x0 - 1, x1: l.x1 + 1, y: l.y - l.head * 0.75, sag: 6 + rand() * 4 });
 		}
 	}
 	// back (higher) first
@@ -305,6 +317,10 @@ function placeCarts(scene, roads, { max = 1, minRun = OBJECTS.cart.w + 6 } = {})
 				if (Math.abs(p[0] - xm) < Math.abs(bez(seg, t)[0] - xm)) t = i / 60;
 			}
 			const [x, y] = bez(seg, t);
-			return { kind: 'cart', x, y: y + 2.5, base: seg.base }; // wheels on the road
+			// the cart belongs to the house with the nearest door; it is pulled away from it
+			const dist = (h) => Math.hypot(h.sx + h.w / 2 - x, h.sy - y);
+			const home = scene.houses.reduce((m, h) => (dist(h) < dist(m) ? h : m));
+			const dir = x >= home.sx + home.w / 2 ? 1 : -1;
+			return { kind: 'cart', x, y: y + 2.5, base: seg.base, day: home.d.day, dir }; // wheels on the road
 		});
 }

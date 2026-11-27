@@ -4,9 +4,33 @@
 	import { G, THEME_COLORS, WINDOW, WALL, flowerLevel } from './encoding.js';
 	import Tree from './Tree.svelte';
 	import Prop from './Prop.svelte';
+	import Cat from './eggs/Cat.svelte';
+	import Dog from './eggs/Dog.svelte';
+	import Greeter from './eggs/Greeter.svelte';
+	import Child from './eggs/Child.svelte';
+	import NotYet from './eggs/NotYet.svelte';
+	import Turbine from './eggs/Turbine.svelte';
+	import ECar from './eggs/ECar.svelte';
+	import { goto } from '$app/navigation';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, unlocked: boolean, today: boolean, href: string }} */
-	let { house, snow = 0, decor = {}, roofTree = null, unlocked, today, href } = $props();
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, onhover?: (day: number | null) => void, eggDelay?: number, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, today: boolean, href: string }} */
+	let {
+		house,
+		snow = 0,
+		decor = {},
+		roofTree = null,
+		egg = null, // easter egg living on this house: cat, dog, hi, child, turbine, car
+		hovered = false,
+		onhover,
+		eggDelay = 0, // ms an easter egg needs to play before a tap opens the page
+		shoe = false, // St Nicholas: a boot on the windowsill, filled with treats once open
+		nopePreview = false, // dev: show the "Not yet!" hand without clicking
+		covered = () => false, // is a scene point hidden behind a house in front?
+		nopeUp = false, // "Not yet!" lady at the first upper floor window instead
+		unlocked,
+		today,
+		href
+	} = $props();
 
 	const d = $derived(house.d);
 	const w = $derived(house.w);
@@ -126,6 +150,49 @@
 		return { x: w / 2 + side * (13 + r * 1.3), r };
 	});
 
+	// Where the "Not yet!" lady appears: at the door, or (when houses in front hide
+	// the door, and always on house 24) at a window one floor up
+	const nopeSpot = $derived.by(() => {
+		if (nopeUp)
+			return { cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0], ww: win[0], wh: win[1] };
+		const at = (x, y) => covered(house.sx + x, house.sy + y);
+		const doorPts = [-6, 0, 6].flatMap((dx) => [-6, -14, -22].map((dy) => [w / 2 + dx, dy]));
+		if (doorPts.filter(([x, y]) => at(x, y)).length < 5) return null; // door is fine
+		// door hidden: she comes up one floor, to the first upper floor (middle window
+		// first); higher floors only if those windows are hidden too
+		const mid = Math.floor(perFloor / 2);
+		const byMiddle = [...cols.keys()].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
+		const wins = floorsY.flatMap((cy) => byMiddle.map((i) => [cols[i], cy]));
+		const visible = (cx, cy) =>
+			!at(cx, cy) && !at(cx, cy - 12) && !at(cx - win[0], cy) && !at(cx + win[0], cy);
+		const [cx, cy] = wins.find(([x, y]) => visible(x, y)) ?? wins[0];
+		return { cx, cy, ww: win[0], wh: win[1] };
+	});
+
+	// Locked house clicked or tapped: an old lady comes out, "Not yet!"
+	let nope = $state(false);
+	let nopeTimer;
+	// Touch: a tap plays this house's easter egg, then opens the day's page
+	let pointer = 'mouse';
+	function handleClick(e) {
+		if (!unlocked) {
+			nope = true;
+			clearTimeout(nopeTimer);
+			nopeTimer = setTimeout(() => (nope = false), 4300); // NotYet runs 4.2s
+			return;
+		}
+		if (pointer === 'touch' && eggDelay > 0) {
+			e.preventDefault();
+			onhover?.(d.day);
+			setTimeout(() => {
+				onhover?.(null);
+				// href is already built with resolve() in Village.svelte
+				// eslint-disable-next-line svelte/no-navigation-without-resolve
+				goto(href);
+			}, eggDelay);
+		}
+	}
+
 	const label = $derived(
 		unlocked ? `December ${d.day}: ${d.subject}` : `December ${d.day}: opens on December ${d.day}`
 	);
@@ -152,6 +219,50 @@
 	{/if}
 {/snippet}
 
+<!-- snow on shutters, window tops and flower boxes (drawn outside the darkening) -->
+{#snippet windowSnow(cx, cy, boxed)}
+	{@const [ww, wh] = win}
+	{@const t = 0.6 + 1.6 * houseSnow}
+	{#if unlocked}
+		<rect
+			x={cx - ww - 1.4}
+			y={cy - wh / 2 - t}
+			width={ww / 2 + 0.8}
+			height={t + 0.4}
+			rx={t / 2}
+			class="snow"
+		/>
+		<rect
+			x={cx + ww / 2 + 0.6}
+			y={cy - wh / 2 - t}
+			width={ww / 2 + 0.8}
+			height={t + 0.4}
+			rx={t / 2}
+			class="snow"
+		/>
+	{:else}
+		<rect
+			x={cx - ww / 2 - 0.6}
+			y={cy - (shape === 'round' || shape === 'arched' ? wh / 2 - ww * 0.12 : wh / 2) - t}
+			width={ww + 1.2}
+			height={t + 0.4}
+			rx={t / 2}
+			class="snow"
+		/>
+	{/if}
+	{#if boxed}
+		{#each [-6, -2, 2, 6] as fx, k (k)}
+			<ellipse
+				cx={cx + fx}
+				cy={cy + wh / 2 - 1.6}
+				rx="1.9"
+				ry={0.4 + 0.8 * houseSnow}
+				class="snow"
+			/>
+		{/each}
+	{/if}
+{/snippet}
+
 <svelte:element
 	this={unlocked ? 'a' : 'g'}
 	href={unlocked ? href : undefined}
@@ -162,6 +273,12 @@
 	aria-label={label}
 	tabindex="0"
 	transform={`translate(${house.sx},${house.sy}) rotate(${house.tilt ?? 0},${house.w / 2},0)`}
+	onpointerdown={(e) => (pointer = e.pointerType)}
+	onpointerenter={(e) => e.pointerType !== 'touch' && onhover?.(d.day)}
+	onpointerleave={(e) => e.pointerType !== 'touch' && onhover?.(null)}
+	onclick={handleClick}
+	onfocus={() => onhover?.(d.day)}
+	onblur={() => onhover?.(null)}
 >
 	<g class="body">
 		<!-- darkened until the house opens; the number plaque stays readable -->
@@ -194,8 +311,42 @@
 				{@render windowAt(cx, groundY, false)}
 			{/each}
 
+			{#if shoe}
+				<!-- St Nicholas: a boot left on the windowsill; treats appear once the house opens -->
+				<g transform={`translate(${groundWins[0]},${groundY + win[1] / 2})`}>
+					<rect x="-8" y="0" width="16" height="1.6" rx="0.6" class="sill" />
+					{#if unlocked}
+						<path d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6" class="cane" />
+						<path
+							d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6"
+							class="cane-stripe"
+						/>
+						<circle cx="-0.6" cy="-6.6" r="2.4" class="clementine" />
+						<circle cx="2.2" cy="-6" r="1.6" class="coin" />
+					{/if}
+					<path
+						d="M-5,0H5Q6.4,0 6.4,-1.6Q6.4,-3.4 3.4,-3.4H1.6V-7H-4.4Q-5.2,-7 -5.2,-6V0Z"
+						class="boot"
+					/>
+					<path d="M-4.4,-6.6H1.6" class="boot-cuff" />
+					{#if houseSnow > 0}
+						<ellipse cx="4" cy="-3.4" rx="2.4" ry={0.3 + 0.6 * houseSnow} class="snow" />
+					{/if}
+				</g>
+			{/if}
+
+			{#if egg === 'child' && unlocked}
+				<!-- easter egg: a child drawing on the glass -->
+				<Child cx={cols[Math.floor(perFloor / 2)]} cy={floorsY[0]} h={win[1]} />
+			{/if}
+
 			<!-- door -->
-			<path d={`M${w / 2 - 9},0V-21a9,9 0 0,1 18,0V0Z`} class="door" class:door-open={unlocked} />
+			{#if egg === 'hi' && unlocked}
+				<!-- easter egg: the door opens and someone says hi -->
+				<g transform={`translate(${w / 2},0)`}><Greeter active={hovered} /></g>
+			{:else}
+				<path d={`M${w / 2 - 9},0V-21a9,9 0 0,1 18,0V0Z`} class="door" class:door-open={unlocked} />
+			{/if}
 			<!-- doorstep where the footpath arrives -->
 			<rect x={w / 2 - 13} y="-2" width="26" height="3" rx="1" class="step" />
 			<!-- a tree and/or a lamp beside the door when it opens onto a square (signed offsets) -->
@@ -224,6 +375,14 @@
 					{/if}
 				</g>
 			{/if}
+			{#if egg === 'car'}
+				<!-- easter egg: an electric car drives in and plugs into the charger -->
+				<g transform={`translate(${w - 10},0)`}><ECar active={hovered && unlocked} /></g>
+			{/if}
+			{#if egg === 'dog' && unlocked}
+				<!-- easter egg: a dog that chases its ball when the house is hovered -->
+				<g transform={`translate(${w * 0.5},-1)`}><Dog active={hovered} span={w * 0.32} /></g>
+			{/if}
 			{#if today}
 				<circle cx={w / 2} cy="-17" r="9" class="glow" />
 				<circle cx={w / 2} cy="-17" r="5" class="wreath" />
@@ -234,6 +393,41 @@
 		<!-- snow on the roof: outside the darkening so it stays bright on unopened houses -->
 		{#if houseSnow > 0}
 			<path d={roofSnow} class="snow" opacity={0.55 + 0.45 * houseSnow} />
+		{/if}
+		{#if houseSnow > 0}
+			{#each floorsY as cy, fi (fi)}
+				{#each cols as cx, ci (ci)}
+					{@render windowSnow(cx, cy, hasBox(fi, ci))}
+				{/each}
+			{/each}
+			{#each groundWins as cx, gi (gi)}
+				{@render windowSnow(cx, groundY, false)}
+			{/each}
+		{/if}
+
+		{#if egg === 'turbine'}
+			<!-- easter egg: a wind turbine on the roof that spins on hover -->
+			<g transform={`translate(${w * 0.28},${roofTopAt(w * 0.28) + 1})`}>
+				<Turbine active={hovered && unlocked} />
+			</g>
+		{/if}
+
+		{#if (nope || nopePreview) && !unlocked}
+			<!-- clicked before its day: "Not yet!" at the door, or at a window if the door is hidden -->
+			{#if nopeSpot}
+				<NotYet window={nopeSpot} />
+			{:else}
+				<g transform={`translate(${w / 2},0)`}><NotYet /></g>
+			{/if}
+		{/if}
+
+		{#if egg === 'cat'}
+			<!-- easter egg: a cat on the roof that licks its paw when the house is hovered -->
+			<g
+				transform={`translate(${w * 0.74},${roofTopAt(w * 0.74) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)})`}
+			>
+				<Cat active={hovered} />
+			</g>
 		{/if}
 
 		<!-- a decorated Christmas tree on the roof (roofTree = position across it), lit once the house opens -->
@@ -338,6 +532,38 @@
 
 	.step {
 		fill: #d8c8a4;
+	}
+	.sill {
+		fill: #fff;
+		opacity: 0.6;
+	}
+	.boot {
+		fill: #8a4b2f;
+	}
+	.boot-cuff {
+		stroke: #fff;
+		stroke-width: 1.2;
+		stroke-linecap: round;
+	}
+	.cane {
+		fill: none;
+		stroke: #fff;
+		stroke-width: 1.2;
+		stroke-linecap: round;
+	}
+	.cane-stripe {
+		fill: none;
+		stroke: #d60028;
+		stroke-width: 1.2;
+		stroke-dasharray: 1 1;
+	}
+	.clementine {
+		fill: #e6893a;
+	}
+	.coin {
+		fill: #ffd166;
+		stroke: #c9a03a;
+		stroke-width: 0.4;
 	}
 	.bush {
 		fill: #3f6f4f;

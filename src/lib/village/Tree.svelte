@@ -63,6 +63,8 @@
 	aria-hidden="true"
 	style:filter={tree.shade && tree.shade < 1 ? `brightness(${tree.shade}) saturate(0.8)` : null}
 >
+	<!-- soft contact shadow -->
+	<ellipse cx="0" cy="0.5" rx={tree.w * 0.42} ry="2.2" fill="#000" opacity="0.22" />
 	<g transform={`rotate(${lean})`}>
 		<rect x="-3.5" y={-trunkH - 2} width="7" height={trunkH + 2} rx="1.5" class="trunk" />
 		{#each tiers as t, i (i)}

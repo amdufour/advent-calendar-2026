@@ -2,7 +2,14 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { DOORS, isUnlocked, isToday, resolveToday, seasonProgress } from '#lib/data/doors.js';
+	import {
+		DOORS,
+		YEAR,
+		isUnlocked,
+		isToday,
+		resolveToday,
+		seasonProgress
+	} from '#lib/data/doors.js';
 	import { THEME_COLORS } from './encoding.js';
 	import { PROFILES, profileFor, stackHouses, plantForest, toScene } from './layout.js';
 	import House from './House.svelte';
@@ -10,6 +17,36 @@
 	import Tree from './Tree.svelte';
 	import Prop from './Prop.svelte';
 	import { buildScenery } from './scenery.js';
+	import Bird from './eggs/Bird.svelte';
+	import Wolf from './eggs/Wolf.svelte';
+	import Santa from './eggs/Santa.svelte';
+	import SkyStar from './eggs/SkyStar.svelte';
+	import Snowballs from './eggs/Snowballs.svelte';
+	import Snowman from './eggs/Snowman.svelte';
+	import Saplings from './eggs/Saplings.svelte';
+
+	// Easter eggs that live on a house: which house gets which
+	const HOUSE_EGGS = { 21: 'cat', 11: 'dog', 6: 'hi', 3: 'child', 1: 'turbine', 5: 'car' };
+	// On touch screens a tap plays the house's easter egg, then opens the page after
+	// this many ms (houses not listed open straight away)
+	const TAP_EGGS = {
+		1: 1600,
+		5: 2200,
+		6: 1600,
+		11: 2000,
+		13: 3000,
+		16: 2500,
+		18: 2000,
+		21: 1600,
+		22: 1800,
+		24: 3500
+	};
+	const FOUNTAIN_DAY = 18; // hover → the fountain pours
+	const SNOWBALL_DAY = 16; // hover → kids have a snowball fight in the left forest
+	const SANTA_DAY = 24; // hover → Santa takes off
+	const SAPLING_DAY = 24; // hover → saplings sprout along the forest
+	const STAR_DAY = 22; // hover → a star appears in the sky
+	const CART_TO = 8; // the cart is pulled away towards (and behind) this house
 
 	let { lang = 'en' } = $props();
 
@@ -34,6 +71,60 @@
 	// has the door for this day opened yet?
 	const opened = (day) => (today ? isUnlocked(DOORS[day - 1], today) : false);
 
+	// which house the pointer (or keyboard focus) is on, and which forest side
+	/** @type {number | null} */
+	let hoverDay = $state(null);
+	/** @type {'left' | 'right' | null} */
+	let forestHover = $state(null);
+	/** @type {number | null} dev preview of the "Not yet!" hand on a locked house */
+	let nopeDay = $state(null);
+	// dev-only preview of easter eggs without a mouse: ?hover=18 or ?forest=left
+	onMount(() => {
+		if (!import.meta.env.DEV) return;
+		const q = page.url.searchParams;
+		if (q.get('hover')) hoverDay = Number(q.get('hover'));
+		if (q.get('nope')) nopeDay = Number(q.get('nope'));
+		if (q.get('forest') === 'left' || q.get('forest') === 'right') forestHover = q.get('forest');
+	});
+	// touch: tapping a forest plays its easter egg for a few seconds
+	let forestTimer;
+	function tapForest(side) {
+		forestHover = side;
+		clearTimeout(forestTimer);
+		forestTimer = setTimeout(() => (forestHover = null), 3500);
+	}
+	// date in December (0 before Dec 1, 24 from Christmas Eve on) for the snowman
+	const decemberDay = $derived(
+		!today
+			? 0
+			: today < new Date(YEAR, 11, 1)
+				? 0
+				: today > new Date(YEAR, 11, 24)
+					? 24
+					: today.getDate()
+	);
+	// an egg tied to a day plays only on hover, once that house is open
+	const plays = (day) => hoverDay === day && opened(day);
+
+	// Santa takes off from the top of house 24 and flies up and to the right
+	const santa = $derived.by(() => {
+		const h = scene.houses.find((x) => x.d.day === SANTA_DAY);
+		return { x: h.sx + h.w / 2 + 6, y: h.sy - h.totalH - 10 };
+	});
+	// the star appears in the open sky on the side away from the top of the stack
+	const skyStar = $derived.by(() => {
+		const top = scene.houses.find((x) => x.d.day === 24);
+		const right = top.sx + top.w / 2 < scene.width / 2;
+		return { x: right ? scene.width * 0.85 : scene.width * 0.15, y: 34 };
+	});
+
+	// the cart heads for house CART_TO and rolls behind it
+	const cartTrip = (c) => {
+		const h = scene.houses.find((x) => x.d.day === CART_TO);
+		const dx = h.sx + h.w / 2 - c.x;
+		return { ...c, dir: Math.sign(dx) || 1, dist: Math.max(60, Math.abs(dx) + 10) };
+	};
+
 	const drawOrder = $derived(
 		[
 			...scene.houses.map((h) => ({ key: `h${h.d.day}`, base: h.base, z: h.z, house: h })),
@@ -41,10 +132,30 @@
 		].sort((a, b) => b.base - a.base || a.z - b.z)
 	);
 
+	// Is a point (scene coords) hidden behind a house drawn after `day`'s house?
+	// Used to decide whether the "Not yet!" lady comes to the door or a window.
+	function roofTop(o, x) {
+		const top = o.sy - o.wallH;
+		const half = o.w / 2;
+		const t = x - (o.sx + half);
+		if (o.roof.shape === 'flat') return top - o.roof.h;
+		if (o.roof.shape === 'pointy')
+			return top - o.roof.h * Math.max(0, 1 - Math.abs(t) / (half + 4));
+		return top - o.roof.h * Math.sqrt(Math.max(0, 1 - (t / half) ** 2));
+	}
+	const inFront = $derived.by(() => {
+		const order = drawOrder.filter((i) => i.house).map((i) => i.house);
+		return Object.fromEntries(order.map((h, i) => [h.d.day, order.slice(i + 1)]));
+	});
+	const coveredFor = (day) => (x, y) =>
+		inFront[day].some((o) => x >= o.sx && x <= o.sx + o.w && y <= o.sy && y >= roofTop(o, x));
+
 	// hillside colours: night sage, turning snowy as December goes on
 	const snow = $derived(Math.min(1, Math.max(0, (progress - 0.2) / 0.8)));
 	const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
-	const hill = $derived(mix([96, 110, 98], [178, 192, 202], snow));
+	// plaza stone between houses: warm and fairly pale, turning a little snowier but
+	// capped so it never gets as pale as the snow itself
+	const hill = $derived(mix([150, 138, 118], [170, 168, 164], snow));
 	// paths and ledges whiten as snow settles
 	const pathColor = $derived(mix([216, 200, 164], [234, 239, 244], snow * 0.9));
 	const LIGHTS = ['#ffd166', '#F87575', '#21BDC2', '#FFB7C3'];
@@ -66,8 +177,45 @@
 	const forest = $derived.by(() => {
 		const wu = viewportW / scale;
 		const from = scene.width / 2 - wu / 2;
-		return { from, wu, trees: plantForest(scene, from, from + wu) };
+		const trees = plantForest(scene, from, from + wu);
+		// free space either side of the waterfront row
+		const row0 = scene.houses.filter((h) => h.row === 0);
+		const rowL = Math.min(...row0.map((h) => h.sx));
+		const rowR = Math.max(...row0.map((h) => h.sx + h.w));
+		const to = from + wu;
+		// robin: on the tallest front tree on the left, near the houses
+		const perch = trees
+			.filter((t) => t.depth === 0 && t.x < rowL && t.x > rowL - 160)
+			.sort((a, b) => b.h - a.h)[0];
+		const bird = perch ? { x: perch.x, y: -perch.base - perch.h * 0.94 + 1 } : null;
+		// wolf: in the right-hand trees, a little way out from the houses
+		const wolfX = to - rowR > 50 ? rowR + Math.min(70, (to - rowR) / 2) : null;
+		// snowball fight: two kids in front of the left-hand trees, next to house 1
+		const roomL = rowL - from;
+		const kids =
+			roomL > 120
+				? { x1: rowL - Math.min(roomL - 20, 105), x2: rowL - 22 } // right by house 1
+				: null;
+		// snowman: in front of the right-hand trees, close to the houses
+		const snowmanX = to - rowR > 60 ? rowR + 28 : null;
+		// saplings: a row along the ground on both sides, from the houses outwards
+		const saplings = [];
+		for (let x = rowL - 10; x > from + 6; x -= 22) saplings.push(x);
+		for (let x = rowR + 10; x < to - 6; x += 22)
+			if (snowmanX == null || Math.abs(x - snowmanX) > 22) saplings.push(x);
+		saplings.sort(
+			(a, b) =>
+				Math.min(Math.abs(a - rowL), Math.abs(a - rowR)) -
+				Math.min(Math.abs(b - rowL), Math.abs(b - rowR))
+		);
+		return { from, wu, trees, rowL, rowR, to, bird, wolfX, kids, snowmanX, saplings };
 	});
+	// on hover over the right-hand trees, those near the wolf part to let it through
+	const treeShift = (t) => {
+		if (forestHover !== 'right' || forest.wolfX == null) return 0;
+		const dx = t.x - forest.wolfX;
+		return Math.abs(dx) < 45 ? Math.sign(dx || 1) * 12 : 0;
+	};
 
 	const themes = Object.entries(THEME_COLORS);
 </script>
@@ -121,12 +269,22 @@
 							<circle cx="8.5" cy="10.5" r="0.6" /><circle cx="2" cy="11" r="0.4" />
 						</g>
 					</pattern>
+					<!-- cobblestones for the plazas between houses -->
+					<pattern id="tex-cobble" width="12" height="8" patternUnits="userSpaceOnUse">
+						<g fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="0.7">
+							<rect x="0.5" y="0.5" width="5" height="3" rx="1.2" />
+							<rect x="6.5" y="0.5" width="5" height="3" rx="1.2" />
+							<rect x="3.5" y="4.5" width="5" height="3" rx="1.2" />
+							<rect x="-2.5" y="4.5" width="5" height="3" rx="1.2" />
+							<rect x="9.5" y="4.5" width="5" height="3" rx="1.2" />
+						</g>
+					</pattern>
 					<pattern id="slats" width="4" height="2.4" patternUnits="userSpaceOnUse">
 						<path d="M0,2H4" stroke="#000" stroke-opacity="0.25" stroke-width="0.6" />
 					</pattern>
 				</defs>
 
-				<!-- retaining walls under each house -->
+				<!-- foundations under each house: the paved plazas seen between houses -->
 				{#each scene.houses as h (h.d.door)}
 					<rect
 						x={h.sx}
@@ -135,6 +293,13 @@
 						height={scene.groundY - h.sy}
 						class="rock"
 						fill={hill}
+					/>
+					<rect
+						x={h.sx}
+						y={h.sy}
+						width={h.w}
+						height={scene.groundY - h.sy}
+						fill="url(#tex-cobble)"
 					/>
 				{/each}
 
@@ -160,7 +325,12 @@
 					{#if p.kind === 'tree'}
 						<Tree tree={{ ...p, sx: p.x, sy: p.y }} {progress} />
 					{:else}
-						<Prop prop={p} {snow} lit={p.day ? opened(p.day) : true} />
+						<Prop
+							prop={p}
+							{snow}
+							lit={p.day ? opened(p.day) : true}
+							pour={p.kind === 'fountain' && plays(FOUNTAIN_DAY)}
+						/>
 					{/if}
 				{/each}
 
@@ -180,7 +350,7 @@
 				     on the roads slot in just in front of the houses their road links -->
 				{#each drawOrder as item (item.key)}
 					{#if item.cart}
-						<Prop prop={item.cart} {snow} />
+						<Prop prop={cartTrip(item.cart)} {snow} haul={plays(item.cart.day)} />
 					{:else}
 						{@const h = item.house}
 						<House
@@ -188,12 +358,30 @@
 							{snow}
 							decor={scenery.doorDecor[h.d.day]}
 							roofTree={h.d.day === 23 ? roofTreeAt : null}
+							egg={HOUSE_EGGS[h.d.day] ?? null}
+							hovered={hoverDay === h.d.day}
+							eggDelay={opened(h.d.day) ? (TAP_EGGS[h.d.day] ?? 0) : 0}
+							shoe={h.d.day === 6}
+							nopePreview={nopeDay === h.d.day}
+							covered={coveredFor(h.d.day)}
+							nopeUp={h.d.day === 24}
+							onhover={(day) => (hoverDay = day)}
 							unlocked={today ? isUnlocked(h.d, today) : false}
 							today={today ? isToday(h.d, today) : false}
 							href={resolve('/[lang]/day/[door]', { lang, door: String(h.d.day) })}
 						/>
 					{/if}
 				{/each}
+
+				<!-- easter eggs in the sky -->
+				<SkyStar x={skyStar.x} y={skyStar.y} active={plays(STAR_DAY)} />
+				<Santa
+					x={santa.x}
+					y={santa.y}
+					dx={scene.width * 0.9}
+					dy={-scene.height * 0.18}
+					active={plays(SANTA_DAY)}
+				/>
 			</svg>
 		</div>
 
@@ -205,9 +393,63 @@
 				style:height={`${forestH * scale}px`}
 				aria-hidden="true"
 			>
+				<!-- back and middle trees, then the wolf, then the front trees so it peeks
+				     out from between them; trees near the wolf part when it appears -->
 				{#each forest.trees as t, i (i)}
-					<Tree tree={{ ...t, sx: t.x, sy: -t.base }} {progress} />
+					{#if t.depth > 0}
+						<g class="shift" style:transform={`translateX(${treeShift(t)}px)`}>
+							<Tree tree={{ ...t, sx: t.x, sy: -t.base }} {progress} />
+						</g>
+					{/if}
 				{/each}
+				{#if forest.wolfX != null}
+					<Wolf x={forest.wolfX} visible={forestHover === 'right'} hat={decemberDay >= 20} />
+				{/if}
+				{#each forest.trees as t, i (i)}
+					{#if t.depth === 0}
+						<g class="shift" style:transform={`translateX(${treeShift(t)}px)`}>
+							<Tree tree={{ ...t, sx: t.x, sy: -t.base }} {progress} />
+						</g>
+					{/if}
+				{/each}
+				{#if forest.snowmanX != null}
+					<Snowman x={forest.snowmanX} day={decemberDay} />
+				{/if}
+				<Saplings xs={forest.saplings} active={plays(SAPLING_DAY)} />
+				{#if forest.kids}
+					<Snowballs x1={forest.kids.x1} x2={forest.kids.x2} active={plays(SNOWBALL_DAY)} />
+				{/if}
+				{#if forest.bird}
+					<Bird x={forest.bird.x} y={forest.bird.y} away={forestHover === 'left'} />
+				{/if}
+
+				<!-- invisible hover areas over the trees on each side of the houses -->
+				{#if forest.rowL - forest.from > 20}
+					<rect
+						x={forest.from}
+						y={-forestH}
+						width={forest.rowL - forest.from - 4}
+						height={forestH}
+						class="hit"
+						role="presentation"
+						onpointerenter={(e) => e.pointerType !== 'touch' && (forestHover = 'left')}
+						onpointerleave={(e) => e.pointerType !== 'touch' && (forestHover = null)}
+						onpointerdown={(e) => e.pointerType === 'touch' && tapForest('left')}
+					/>
+				{/if}
+				{#if forest.to - forest.rowR > 20}
+					<rect
+						x={forest.rowR + 4}
+						y={-forestH}
+						width={forest.to - forest.rowR - 4}
+						height={forestH}
+						class="hit"
+						role="presentation"
+						onpointerenter={(e) => e.pointerType !== 'touch' && (forestHover = 'right')}
+						onpointerleave={(e) => e.pointerType !== 'touch' && (forestHover = null)}
+						onpointerdown={(e) => e.pointerType === 'touch' && tapForest('right')}
+					/>
+				{/if}
 				<!-- snow settling on the ground -->
 				{#if progress > 0.2}
 					<rect
@@ -254,6 +496,14 @@
 		width: 100vw;
 		transform: translateX(-50%);
 		pointer-events: none;
+		overflow: visible; /* let the robin fly up over the page */
+	}
+	.hit {
+		fill: transparent;
+		pointer-events: all;
+	}
+	.shift {
+		transition: transform 600ms ease;
 	}
 	.ground-snow {
 		fill: #f4f7fb;
