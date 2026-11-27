@@ -1,0 +1,396 @@
+<svelte:options namespace="svg" />
+
+<script>
+	import { G, THEME_COLORS, WINDOW, WALL, flowerLevel } from './encoding.js';
+	import Tree from './Tree.svelte';
+	import Prop from './Prop.svelte';
+
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, unlocked: boolean, today: boolean, href: string }} */
+	let { house, snow = 0, decor = {}, roofTree = null, unlocked, today, href } = $props();
+
+	const d = $derived(house.d);
+	const w = $derived(house.w);
+	const wallH = $derived(house.wallH);
+	const roof = $derived(house.roof);
+	const color = $derived(THEME_COLORS[d.theme] ?? '#ddd');
+	const shape = $derived(WINDOW[d.measure] ?? 'square');
+	const texture = $derived(WALL[d.certainty]);
+	const flowers = $derived(flowerLevel(d.change));
+
+	// window size per shape
+	const WIN = { square: [12, 13], tall: [11, 19], arched: [12, 19], round: [14, 14] };
+	const win = $derived(WIN[shape]);
+
+	const perFloor = $derived(w >= 90 ? 3 : 2);
+	const cols = $derived(Array.from({ length: perFloor }, (_, k) => (w * (k + 1)) / (perFloor + 1)));
+
+	// upper floor window rows, floor 1 = just above ground
+	const floorsY = $derived(
+		Array.from({ length: house.floors }, (_, i) => -(G.ground + (i + 0.5) * G.floor))
+	);
+	// ground floor: windows either side of the door
+	const groundWins = $derived([w * 0.2, w * 0.8]);
+	const groundY = -24;
+
+	function windowPath(s, cx, cy) {
+		const [ww, wh] = WIN[s];
+		const x = cx - ww / 2;
+		const y = cy - wh / 2;
+		if (s === 'round') {
+			const r = ww / 2;
+			return `M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
+		}
+		if (s === 'arched') {
+			const r = ww / 2;
+			return `M${x},${y + wh}V${y + r}a${r},${r} 0 0,1 ${ww},0V${y + wh}Z`;
+		}
+		return `M${x},${y}h${ww}v${wh}h${-ww}Z`;
+	}
+
+	function roofPath(r) {
+		const top = -wallH;
+		if (r.shape === 'pointy') return `M-4,${top}L${w / 2},${top - r.h}L${w + 4},${top}Z`;
+		if (r.shape === 'arch') return `M0,${top}A${w / 2},${r.h} 0 0,1 ${w},${top}Z`;
+		return `M0,${top}h${w}v${-r.h}h${-w}Z`; // flat parapet
+	}
+
+	// which windows get a flower box
+	function hasBox(floorIdx, colIdx) {
+		if (flowers === 0) return false;
+		if (flowers === 3) return true;
+		if (floorIdx !== 0) return false;
+		if (flowers === 2) return true;
+		return colIdx === Math.floor(perFloor / 2);
+	}
+
+	// Deterministic per-door pseudo-random numbers in [0, 1)
+	const hash = (n) => (((n * 2654435761) >>> 0) % 1000) / 1000;
+	const rnd = (k) => {
+		const s = Math.sin(d.day * 127.1 + k * 311.7) * 43758.5453;
+		return s - Math.floor(s);
+	};
+
+	// Snow on the roof. Each house starts collecting a little earlier or later
+	// and at its own rate, so neighbouring roofs don't match.
+	const houseSnow = $derived(
+		Math.min(1, Math.max(0, (snow - (rnd(1) - 0.5) * 0.3) * (0.7 + rnd(2) * 0.6)))
+	);
+
+	/** Top surface of the roof at local x (same shapes as roofPath). */
+	function roofTopAt(x) {
+		const top = -wallH;
+		if (roof.shape === 'flat') return top - roof.h;
+		if (roof.shape === 'pointy') {
+			const reach = w / 2 + 4;
+			return top - roof.h * Math.max(0, 1 - Math.abs(x - w / 2) / reach);
+		}
+		const t = (x - w / 2) / (w / 2);
+		return top - roof.h * Math.sqrt(Math.max(0, 1 - t * t));
+	}
+
+	// Lumpy layer: thickness varies along the roof and thins towards the eaves
+	const roofSnow = $derived.by(() => {
+		const t = 1.5 + 6 * houseSnow;
+		const [x0, x1] =
+			roof.shape === 'pointy' ? [-4, w + 4] : roof.shape === 'flat' ? [-2, w + 2] : [0, w];
+		const n = Math.max(6, Math.round((x1 - x0) / 7));
+		const xs = Array.from({ length: n + 1 }, (_, i) => x0 + ((x1 - x0) * i) / n);
+		if (roof.shape === 'pointy' && !xs.includes(w / 2)) xs.push(w / 2);
+		xs.sort((a, b) => a - b);
+
+		const upper = xs.map((x, i) => {
+			const u = (x - x0) / (x1 - x0);
+			const taper = 0.35 + 0.65 * Math.sin(Math.PI * u); // thinner at the ends
+			const lump = 0.55 + rnd(10 + i) * 0.9;
+			return [x, roofTopAt(x) - t * taper * lump];
+		});
+		// smooth through midpoints so the lumps read as soft drifts
+		let p = `M${x0},${roofTopAt(x0)}L${upper[0][0]},${upper[0][1]}`;
+		for (let i = 1; i < upper.length - 1; i++) {
+			const [x, y] = upper[i];
+			const [nx, ny] = upper[i + 1];
+			p += `Q${x},${y} ${(x + nx) / 2},${(y + ny) / 2}`;
+		}
+		p += `L${upper.at(-1)[0]},${upper.at(-1)[1]}`;
+		// back along the roof surface
+		for (let i = xs.length - 1; i >= 0; i--) p += `L${xs[i]},${roofTopAt(xs[i])}`;
+		return `${p}Z`;
+	});
+
+	// About half the houses get a bush beside the door (fixed per door)
+	const bush = $derived.by(() => {
+		if (hash(d.day * 3 + 1) > 0.55) return null;
+		const side = hash(d.day * 7 + 2) < 0.5 ? -1 : 1;
+		if (side === Math.sign(decor.tree ?? 0) || side === Math.sign(decor.lamp ?? 0)) return null; // side taken
+		const r = 5 + hash(d.day * 11 + 3) * 2;
+		return { x: w / 2 + side * (13 + r * 1.3), r };
+	});
+
+	const label = $derived(
+		unlocked ? `December ${d.day}: ${d.subject}` : `December ${d.day}: opens on December ${d.day}`
+	);
+</script>
+
+{#snippet windowAt(cx, cy, boxed)}
+	{@const [ww, wh] = win}
+	{#if unlocked}
+		<!-- warm light spilling out onto the wall -->
+		<ellipse {cx} {cy} rx={ww * 1.7} ry={wh * 1.3} fill="url(#window-glow)" />
+		<!-- open shutters swung to each side -->
+		<rect x={cx - ww / 2 - ww / 2 - 1} y={cy - wh / 2} width={ww / 2} height={wh} class="shutter" />
+		<rect x={cx + ww / 2 + 1} y={cy - wh / 2} width={ww / 2} height={wh} class="shutter" />
+		<path d={windowPath(shape, cx, cy)} class="glass" />
+	{:else}
+		<path d={windowPath(shape, cx, cy)} class="shutter" />
+		<path d={windowPath(shape, cx, cy)} fill="url(#slats)" />
+	{/if}
+	{#if boxed}
+		<rect x={cx - 9} y={cy + wh / 2 + 0.5} width="18" height="4" rx="1" class="box" />
+		{#each [-6, -2, 2, 6] as fx, k (k)}
+			<circle cx={cx + fx} cy={cy + wh / 2} r="2" class={`fl fl${k % 3}`} />
+		{/each}
+	{/if}
+{/snippet}
+
+<svelte:element
+	this={unlocked ? 'a' : 'g'}
+	href={unlocked ? href : undefined}
+	class="house"
+	class:unlocked
+	class:locked={!unlocked}
+	role={unlocked ? 'link' : 'img'}
+	aria-label={label}
+	tabindex="0"
+	transform={`translate(${house.sx},${house.sy}) rotate(${house.tilt ?? 0},${house.w / 2},0)`}
+>
+	<g class="body">
+		<!-- darkened until the house opens; the number plaque stays readable -->
+		<g class="paint">
+			<!-- roof behind wall so the parapet/cornice reads on top -->
+			<path d={roofPath(roof)} class={`roof roof-${roof.shape}`} style:--wall={color} />
+
+			<!-- wall -->
+			<rect x="0" y={-wallH} width={w} height={wallH} fill={color} />
+			{#if texture}
+				<rect x="0" y={-wallH} width={w} height={wallH} fill={`url(#tex-${texture})`} />
+			{/if}
+			<!-- soft side shading -->
+			<rect x={w - 5} y={-wallH} width="5" height={wallH} fill="#000" opacity="0.07" />
+			{#if roof.shape === 'flat'}
+				<rect x="-2" y={-wallH - 2} width={w + 4} height="3" class="cornice" />
+			{/if}
+			<!-- ground floor string course -->
+			<rect x="0" y={-G.ground - 1} width={w} height="2" fill="#000" opacity="0.08" />
+
+			<!-- upper floors -->
+			{#each floorsY as cy, fi (fi)}
+				{#each cols as cx, ci (ci)}
+					{@render windowAt(cx, cy, hasBox(fi, ci))}
+				{/each}
+			{/each}
+
+			<!-- ground floor -->
+			{#each groundWins as cx, gi (gi)}
+				{@render windowAt(cx, groundY, false)}
+			{/each}
+
+			<!-- door -->
+			<path d={`M${w / 2 - 9},0V-21a9,9 0 0,1 18,0V0Z`} class="door" class:door-open={unlocked} />
+			<!-- doorstep where the footpath arrives -->
+			<rect x={w / 2 - 13} y="-2" width="26" height="3" rx="1" class="step" />
+			<!-- a tree and/or a lamp beside the door when it opens onto a square (signed offsets) -->
+			{#if decor.tree}
+				<Tree
+					tree={{ sx: w / 2 + decor.tree, sy: 0, h: 34, w: 18, flip: decor.tree > 0 }}
+					progress={0.2 + 0.8 * snow}
+				/>
+			{/if}
+			{#if decor.lamp}
+				<Prop prop={{ kind: 'lamp', x: w / 2 + decor.lamp, y: 0 }} {snow} />
+			{/if}
+			{#if bush}
+				<g transform={`translate(${bush.x},0)`}>
+					<circle cx={-bush.r * 0.7} cy={-bush.r * 0.8} r={bush.r * 0.8} class="bush" />
+					<circle cx={bush.r * 0.7} cy={-bush.r * 0.8} r={bush.r * 0.75} class="bush" />
+					<circle cx="0" cy={-bush.r * 1.2} r={bush.r} class="bush" />
+					{#if snow > 0}
+						<ellipse
+							cx="0"
+							cy={-bush.r * 1.95}
+							rx={bush.r * (0.4 + 0.5 * snow)}
+							ry={bush.r * (0.15 + 0.3 * snow)}
+							class="snow"
+						/>
+					{/if}
+				</g>
+			{/if}
+			{#if today}
+				<circle cx={w / 2} cy="-17" r="9" class="glow" />
+				<circle cx={w / 2} cy="-17" r="5" class="wreath" />
+				<path d={`M${w / 2 - 3},-12.5l3,-2l3,2l-1,2.5l-2,-1.5l-2,1.5Z`} class="bow" />
+			{/if}
+		</g>
+
+		<!-- snow on the roof: outside the darkening so it stays bright on unopened houses -->
+		{#if houseSnow > 0}
+			<path d={roofSnow} class="snow" opacity={0.55 + 0.45 * houseSnow} />
+		{/if}
+
+		<!-- a decorated Christmas tree on the roof (roofTree = position across it), lit once the house opens -->
+		{#if roofTree != null}
+			<Prop
+				prop={{
+					kind: 'xmas',
+					x: w * roofTree,
+					y: roofTopAt(w * roofTree) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0),
+					scale: 1.6
+				}}
+				{snow}
+				lit={unlocked}
+			/>
+		{/if}
+
+		<!-- door number plaque -->
+		<g transform={`translate(${w / 2},-38)`}>
+			<rect x="-9" y="-7" width="18" height="13" rx="3" class="plaque" />
+			<text y="3.4" text-anchor="middle" class="num">{d.day}</text>
+		</g>
+
+		<!-- focus ring -->
+		<rect
+			x="-3"
+			y={-wallH - roof.h - 3}
+			width={w + 6}
+			height={wallH + roof.h + 3}
+			rx="4"
+			class="focus"
+		/>
+	</g>
+</svelte:element>
+
+<style>
+	.house {
+		outline: none;
+	}
+	.house.unlocked {
+		cursor: pointer;
+	}
+	.body {
+		transition: transform 180ms ease;
+	}
+	.paint {
+		transition: filter 400ms ease;
+	}
+	.locked .paint {
+		filter: brightness(0.5) saturate(0.7);
+	}
+	.unlocked .paint {
+		filter: brightness(1.06);
+	}
+	.house.unlocked:hover .body,
+	.house.unlocked:focus-visible .body {
+		transform: translateY(-3px);
+	}
+	.focus {
+		fill: none;
+		stroke: transparent;
+		stroke-width: 2;
+	}
+	.house:focus-visible .focus {
+		stroke: #fff;
+	}
+
+	.roof-pointy {
+		fill: #9b3d1b;
+	}
+	.roof-arch {
+		fill: #17868a;
+	}
+	.roof-flat {
+		fill: var(--wall);
+		filter: brightness(0.9);
+	}
+	.cornice {
+		fill: #fff;
+		opacity: 0.55;
+	}
+
+	.shutter {
+		fill: #3d3239;
+	}
+	.glass {
+		fill: #f9dcb3;
+		stroke: #fffaf0;
+		stroke-width: 1.2;
+	}
+	.box {
+		fill: #5a4b55;
+	}
+	.fl0 {
+		fill: #d36135;
+	}
+	.fl1 {
+		fill: #ffb7c3;
+	}
+	.fl2 {
+		fill: #fff;
+	}
+
+	.step {
+		fill: #d8c8a4;
+	}
+	.bush {
+		fill: #3f6f4f;
+	}
+	.snow {
+		fill: #f4f7fb;
+	}
+	.door {
+		fill: #4e3a2c;
+	}
+	.door-open {
+		fill: #6e4630;
+	}
+	.plaque {
+		fill: #fffbf3;
+		stroke: #000;
+		stroke-opacity: 0.15;
+	}
+	.num {
+		font-family: var(--font-secondary);
+		font-size: 10px;
+		font-weight: 700;
+		fill: #0f1f38;
+	}
+	.locked .num {
+		fill: #3a3a39;
+		font-weight: 600;
+	}
+
+	.wreath {
+		fill: none;
+		stroke: #2f6b3a;
+		stroke-width: 2.6;
+	}
+	.bow {
+		fill: #d36135;
+	}
+	.glow {
+		fill: #e6aa68;
+		opacity: 0.45;
+		animation: pulse 2.4s ease-in-out infinite;
+	}
+	@keyframes pulse {
+		50% {
+			opacity: 0.15;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.glow {
+			animation: none;
+		}
+		.body {
+			transition: none;
+		}
+	}
+</style>

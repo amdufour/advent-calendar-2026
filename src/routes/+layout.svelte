@@ -56,33 +56,17 @@
 		/>
 	{/each}
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<title>{data?.meta?.title ?? 'Voila App Skeleton'}</title>
-	<meta name="description" content={data?.meta?.description ?? 'Default description'} />
+	<title>Good News Avdent Calendar 2026</title>
+	<meta
+		name="description"
+		content="Ending the year on a positive note with a selection of data visualizations about what actually improved."
+	/>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta property="og:title" content={data?.meta?.title ?? ''} />
 	<meta property="og:description" content={data?.meta?.description ?? ''} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={`https://voila.studio${page.url.pathname}`} />
 </svelte:head>
-
-<header class="flex items-center justify-between gap-4 border-b p-4">
-	<a href={resolve('')} class="font-semibold tracking-tight"> Voilà App </a>
-
-	{#if hasMultiLang}
-		<nav class="flex gap-2 text-sm">
-			{#each LANGUAGES as lang (lang)}
-				<a
-					href={resolve(makeLangHref(lang))}
-					class="rounded-md border px-2 py-1 transition"
-					class:bg-black={lang === currentLang}
-					class:text-white={lang === currentLang}
-				>
-					{lang.toUpperCase()}
-				</a>
-			{/each}
-		</nav>
-	{/if}
-</header>
 
 <main class="p-6">
 	{@render children()}
