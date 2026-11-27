@@ -17,7 +17,7 @@
 </script>
 
 <article class="mx-auto max-w-3xl space-y-4">
-	<a href={resolve('/[...path]', { path: data.lang })} class="text-md underline"
+	<a href={resolve('/')} class="text-md underline"
 		>← Back to the village</a
 	>
 

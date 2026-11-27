@@ -9,7 +9,7 @@
 
 {#if isHome}
 	<section class="mx-auto -mb-6 max-w-6xl">
-		<Village lang={data?.lang} />
+		<Village />
 	</section>
 {:else}
 	<article class="mx-auto max-w-3xl space-y-4">

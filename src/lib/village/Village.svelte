@@ -48,8 +48,6 @@
 	const STAR_DAY = 22; // hover → a star appears in the sky
 	const CART_TO = 8; // the cart is pulled away towards (and behind) this house
 
-	let { lang = 'en' } = $props();
-
 	let width = $state(0);
 	/** @type {Date | null} — set on the client so SSR and visitor timezone never disagree */
 	let mounted = $state(false);
@@ -368,7 +366,7 @@
 							onhover={(day) => (hoverDay = day)}
 							unlocked={today ? isUnlocked(h.d, today) : false}
 							today={today ? isToday(h.d, today) : false}
-							href={resolve('/[lang]/day/[door]', { lang, door: String(h.d.day) })}
+							href={resolve('/day/[door]', { door: String(h.d.day) })}
 						/>
 					{/if}
 				{/each}
