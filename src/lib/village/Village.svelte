@@ -186,8 +186,9 @@
 			.filter((t) => t.depth === 0 && t.x < rowL && t.x > rowL - 160)
 			.sort((a, b) => b.h - a.h)[0];
 		const bird = perch ? { x: perch.x, y: -perch.base - perch.h * 0.94 + 1 } : null;
-		// wolf: in the right-hand trees, a little way out from the houses
-		const wolfX = to - rowR > 50 ? rowR + Math.min(70, (to - rowR) / 2) : null;
+		// wolf: in the right-hand trees, out past the snowman (at rowR + 28)
+		const room = to - rowR;
+		const wolfX = room > 50 ? rowR + Math.min(105, Math.max(room / 2, room - 40)) : null;
 		// snowball fight: two kids in front of the left-hand trees, next to house 1
 		const roomL = rowL - from;
 		const kids =
