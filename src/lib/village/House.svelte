@@ -21,7 +21,7 @@
 	import Friends from './eggs/Friends.svelte';
 	import SantaClause from './eggs/SantaClause.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
@@ -36,6 +36,7 @@
 		covered = () => false, // is a scene point hidden behind a house in front?
 		nopeUp = false, // "Not yet!" lady at the first upper floor window instead
 		brownout = false, // the light-show house next door is draining the power: windows flicker
+		subject = undefined, // the door's subject, once released (sent by the server)
 		unlocked, // looks open (at the date shown)
 		wake = null, // page-load intro: ms before this house's ground floor lights up
 		floorStep = 100, // page-load intro: ms between one floor lighting up and the next
@@ -328,7 +329,9 @@
 	}
 
 	const label = $derived(
-		openable ? `December ${d.day}: ${d.subject}` : `December ${d.day}: opens on December ${d.day}`
+		openable
+			? `December ${d.day}: ${subject ?? 'open'}`
+			: `December ${d.day}: opens on December ${d.day}`
 	);
 </script>
 

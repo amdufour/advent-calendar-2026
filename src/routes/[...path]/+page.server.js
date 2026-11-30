@@ -2,8 +2,9 @@
 import { LANGUAGES, DEFAULT_LANG } from '#lib/config/i18n.js';
 import { loadPageContent } from '#lib/content/archie.js';
 import { redirect, error } from '@sveltejs/kit';
+import { releasedSubjects } from '#lib/server/stories.js';
 
-export async function load({ params }) {
+export async function load({ params, url }) {
 	const raw = params.path ?? '';
 	const segments = raw.split('/').filter(Boolean);
 
@@ -18,7 +19,9 @@ export async function load({ params }) {
 	if (!multi) {
 		// "/" → home
 		if (segments.length === 0) {
-			return await loadPageContent({ page: 'home', lang: DEFAULT_LANG });
+			// the home page is the village: it labels open houses with their subject
+			const home = await loadPageContent({ page: 'home', lang: DEFAULT_LANG });
+			return { ...home, subjects: releasedSubjects(url) };
 		}
 
 		const first = segments[0];
@@ -67,7 +70,8 @@ export async function load({ params }) {
 	if (page.includes('.')) throw error(404, 'Not found');
 
 	try {
-		return await loadPageContent({ page, lang });
+		const content = await loadPageContent({ page, lang });
+		return page === 'home' ? { ...content, subjects: releasedSubjects(url) } : content;
 	} catch {
 		throw error(404, 'Page not found');
 	}

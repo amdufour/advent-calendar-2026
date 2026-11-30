@@ -5,6 +5,7 @@
 	import InnerPage from '#lib/components/InnerPage.svelte';
 	import NotYetHouse from '#lib/components/NotYetHouse.svelte';
 	import { THEME_COLORS } from '#lib/village/encoding.js';
+	import { DAYS } from '#lib/days/index.js';
 
 	const { data } = $props();
 	const d = $derived(data.door);
@@ -30,8 +31,16 @@
 	</InnerPage>
 {:else if status === 'open'}
 	<InnerPage title={content.subject} description={content.headline} source={content.source}>
-		<div class="grid h-80 place-items-center rounded-lg border border-dashed text-slate-500">
-			Visualization coming soon
-		</div>
+		{#if DAYS[d.day]}
+			{#await DAYS[d.day]() then { default: Day }}
+				<Day />
+			{/await}
+		{:else}
+			<div
+				class="grid h-80 place-items-center rounded-lg border border-dashed border-current/30 text-(--ink-soft)"
+			>
+				Visualization coming soon
+			</div>
+		{/if}
 	</InnerPage>
 {/if}

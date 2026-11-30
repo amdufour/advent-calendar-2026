@@ -60,6 +60,10 @@
 	onMount(() => (mounted = true));
 	// the real date (dev: ?date=2026-12-12), and the date the village is shown at:
 	// the slider can go back to any earlier day in December, never forward
+	// subjects of released doors, by day (from the server: stories aren't in the browser code)
+	/** @type {{ subjects?: Record<number, string> }} */
+	const { subjects = {} } = $props();
+
 	const realToday = $derived(mounted ? resolveToday(page.url) : null);
 	const toDecDay = (d) =>
 		d < new Date(YEAR, 11, 1) ? 0 : d > new Date(YEAR, 11, 24) ? 24 : d.getDate();
@@ -510,6 +514,7 @@
 							openable={realToday ? isUnlocked(h.d, realToday) : false}
 							today={today ? isToday(h.d, today) : false}
 							href={resolve('/day/[door]', { door: String(h.d.day) })}
+							subject={subjects[h.d.day]}
 						/>
 					{/if}
 				{/each}

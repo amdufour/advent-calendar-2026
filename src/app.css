@@ -6,15 +6,29 @@
 @theme {
 	/* Colors */
 	--color-base: #051c1c;
+	--color-grey: #ded3de;
+	--color-grey-darker: #7d8080;
 	--color-white: #f2fbfc;
+
+	--color-teal: #21bdc2;
+	--color-red: #d8315b;
+	--color-grapefruit: #f87575;
+	--color-yellow: #ffc857;
+	--color-pistachio: #cacf85;
+	--color-cherry-blossom: #ffb7c3;
+	--color-mauve: #7c6c77;
+	--color-mauve-dark: #6b5c66;
+	--color-mist: #ded3de;
+	--color-caramel: #e6aa68;
+	--color-paprika: #d36135;
 
 	/* Fonts (families) */
 	--font-body: 'IBM Plex Sans', sans-serif;
 	--font-secondary: 'IBM Plex Mono', monospace;
 
 	/* Font sizes */
-	--text-xm: 0.625rem; /* 10px */
-	--text-sm: 0.75rem; /* 12px */
+	--text-xm: 0.75rem; /* 12px */
+	--text-sm: 0.81255rem; /* 13px */
 	--text-md: 0.875rem; /* 14px */
 	--text-lg: 1rem; /* 16px */
 	--text-xl: 1.25rem; /* 20px */
@@ -37,14 +51,12 @@
 
 @utility container {
 	margin: 0 auto;
-	max-width: none;
-	padding: 0 20px;
+	max-width: 1600px;
 }
 
 /* Utilities for custom font families */
 @layer utilities {
 	h1 {
-		margin: 0 0 1rem;
 		font-size: var(--text-2xl);
 		line-height: 1;
 		font-weight: 700;
@@ -58,6 +70,15 @@
 
 	p {
 		margin: 1rem 0;
+	}
+
+	@media (min-width: 768px) {
+		h1 {
+			font-size: var(--text-3xl);
+		}
+		h2 {
+			font-size: var(--text-2xl);
+		}
 	}
 }
 

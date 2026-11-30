@@ -43,7 +43,7 @@
 		<rect x="18" y="-40" width="5" height="40" fill="#000" opacity="0.07" />
 		<text x="-16" y="-31" class="num">{day}</text>
 		<!-- ground -->
-		<path d="M-32,0H32" stroke="#000" stroke-opacity="0.15" stroke-width="0.6" />
+		<path d="M-32,0H32" stroke="#f3efe6" stroke-opacity="0.35" stroke-width="0.6" />
 		{#key run}<NotYet />{/key}
 	</svg>
 </button>

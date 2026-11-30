@@ -1,0 +1,7 @@
+// Content component for each door's page, loaded only when that page opens.
+// Add a line here when a day's visualization is ready; other days show a placeholder.
+
+/** @type {Record<number, () => Promise<{ default: import('svelte').Component }>>} */
+export const DAYS = {
+	1: () => import('./day1/Day1.svelte')
+};

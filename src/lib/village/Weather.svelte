@@ -1,7 +1,8 @@
 <script>
 	// Full-page night sky with falling rain that turns to snow as December advances.
 	// progress: 0 = Dec 1 (all rain) → 1 = Dec 24 (all snow)
-	let { progress = 0 } = $props();
+	// behind: draw the rain/snow behind the page content instead of over it
+	let { progress = 0, behind = false } = $props();
 
 	/** @type {HTMLCanvasElement} */
 	let canvas;
@@ -106,7 +107,7 @@
 </script>
 
 <div class="sky" style:--top={skyTop} style:--bottom={skyBottom} aria-hidden="true"></div>
-<canvas bind:this={canvas} class="weather" aria-hidden="true"></canvas>
+<canvas bind:this={canvas} class="weather" class:behind aria-hidden="true"></canvas>
 
 <style>
 	.sky {
@@ -123,5 +124,8 @@
 		height: 100vh;
 		z-index: 5;
 		pointer-events: none;
+	}
+	.weather.behind {
+		z-index: 0;
 	}
 </style>

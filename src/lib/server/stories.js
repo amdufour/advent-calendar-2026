@@ -1,0 +1,267 @@
+// SERVER ONLY (src/lib/server is never bundled for the browser): each door's story.
+// Kept apart from #lib/data/doors.js, which the browser loads, so locked doors can't be
+// read early in the site's JavaScript. Pages get a story through their server load,
+// and only once the door is released (see isReleased in doors.js).
+// Source: "Good News 2026 Advent Calendar.xlsx".
+// `source` ({ label, url }) is shown at the bottom of the door's page.
+// In `headline`, [words](--css-colour-variable) show as a pill in that colour, to match the
+// chart, e.g. [renewables](--color-pistachio). Text is dark unless a second variable sets it:
+// [coal](--color-mauve-dark --ink).
+
+import { DOORS, isReleased } from '#lib/data/doors.js';
+
+/** @type {Record<number, {subject: string, headline: string, caution?: string, changePeriod?: string, goal?: string, sourceType: string, cluster?: string, source?: {label: string, url: string}}>} */
+export const STORIES = {
+	1: {
+		subject: 'Renewables overtake coal',
+		headline:
+			'For the first time, the world gets more electricity from [renewables](--color-pistachio) than from [coal](--color-mauve-dark --ink).',
+		caution: 'Strong candidate for Dec 1 or Dec 24.',
+		changePeriod: '2000 → 2025',
+		goal: 'Triple renewable capacity to 11.2 TW by 2030 (COP28)',
+		sourceType: 'Research / NGO',
+		cluster: 'Clean power',
+		source: {
+			label: 'Ember Global Electricity Review 2026',
+			url: 'https://ember-energy.org/data/electricity-data-explorer/'
+		}
+	},
+	2: {
+		subject: 'Child marriage falling in Ethiopia',
+		headline: 'Married before 18: 40% (2016) → 32% (2025)',
+		caution: 'The 2025 value comes from a UNICEF press release; confirm the underlying survey.',
+		changePeriod: '2016 → 2025',
+		goal: 'End child marriage by 2030 (SDG 5.3)',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Women & girls'
+	},
+	3: {
+		subject: 'Trachoma eliminated in more countries',
+		headline: 'People needing treatment: 103M → 92M; 32 countries validated',
+		changePeriod: 'Apr 2025 → Mar 2026',
+		goal: 'Eliminate as a public health problem',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Disease elimination'
+	},
+	4: {
+		subject: '10% of the ocean protected',
+		headline: '10.01% of ocean protected (Apr 2026), up from 8.6% in 2024',
+		caution: 'Aichi target was 10% by 2020: six years late.',
+		changePeriod: '2024 → Apr 2026',
+		goal: '30% of ocean by 2030 (30x30)',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Ocean'
+	},
+	5: {
+		subject: 'Electric cars go mainstream',
+		headline: '20M+ EVs sold in 2025, 1 in 4 new cars',
+		caution: 'Sales dipped in China and US early 2026.',
+		changePeriod: '2024 → 2025',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Clean power'
+	},
+	6: {
+		subject: 'Wild polio cases falling',
+		headline: '99 cases (2024) → 41 (2025); Pakistan: 3 so far in 2026',
+		caution: 'GPEI budget cut ~30% in 2026.',
+		changePeriod: '2024 → 2025',
+		goal: 'Eradication',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Disease elimination'
+	},
+	7: {
+		subject: 'Tropical forest loss drops',
+		headline: 'Primary rainforest loss: 6.7M ha (2024) → 4.3M ha (2025), −36%',
+		caution: '2024 was a record high; still 46% above a decade ago.',
+		changePeriod: '2024 → 2025',
+		goal: 'End forest loss by 2030 (Glasgow pledge)',
+		sourceType: 'Research / NGO',
+		cluster: 'Forests'
+	},
+	8: {
+		subject: 'Record women in parliaments',
+		headline: 'Australia 46% (record), Ecuador 45%',
+		caution: 'Global average barely moved (27.2% → 27.5%).',
+		changePeriod: '2025 → 2026 (global average)',
+		goal: 'Parity (50% women)',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Women & girls'
+	},
+	9: {
+		subject: 'EU wind and solar beat fossil fuels',
+		headline: 'Wind+solar 30% vs fossil 29% (2025); coal at record low 9.2%',
+		caution: 'Gas generation rose in 2025.',
+		changePeriod: '2020 → 2025',
+		sourceType: 'Research / NGO',
+		cluster: 'Clean power'
+	},
+	10: {
+		subject: 'Nepal marriage equality',
+		headline:
+			'Supreme Court directive, Jun 18, 2026; 39 countries had legal same-sex marriage by 2025',
+		caution: 'Legal milestone, not a measured change; government must still implement.',
+		changePeriod: '2000 → 2025',
+		sourceType: 'Court / legal'
+	},
+	11: {
+		subject: 'Neglected tropical diseases eliminated',
+		headline: '63 countries have eliminated ≥1 NTD (Jun 2026), up from 42 at end of 2020',
+		caution: 'Link the WHO Global NTD Report 2026 directly before publishing.',
+		changePeriod: 'end 2020 → Jun 2026',
+		goal: '100 countries by 2030 (WHO NTD road map)',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Disease elimination'
+	},
+	12: {
+		subject: 'High Seas Treaty in force',
+		headline: 'In force Jan 17, 2026; <1.5% of high seas protected today',
+		changePeriod: '2023 → 2026',
+		goal: '30% of ocean by 2030 (30x30)',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Ocean'
+	},
+	13: {
+		subject: 'Solar passes 10% of world power',
+		headline: 'Solar share 8.9% (H1 2025) → just over 10% (H1 2026)',
+		caution: '2026 data, not 2025.',
+		changePeriod: 'H1 2025 → H1 2026',
+		sourceType: 'Research / NGO',
+		cluster: 'Clean power'
+	},
+	14: {
+		subject: 'Healthy diets more affordable',
+		headline: "Can't afford a healthy diet: 2.97B (2021) → 2.69B (2025)",
+		caution: 'Still a third of humanity.',
+		changePeriod: '2021 → 2025',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Food'
+	},
+	15: {
+		subject: 'Guinea worm nearly eradicated',
+		headline: '10 human cases in 2025 (record low), down from ~3.5M a year in 1986',
+		caution: 'OWID series ends 2024; add 2025 from Carter Center.',
+		changePeriod: '1986 → 2025',
+		goal: 'Eradication',
+		sourceType: 'Research / NGO',
+		cluster: 'Disease elimination'
+	},
+	16: {
+		subject: "China's CO2 emissions falling",
+		headline: '−3.1% in Q3 2026, biggest drop since Covid',
+		caution: 'Partly driven by the Hormuz oil shock, not only policy.',
+		changePeriod: 'Q3 2025 → Q3 2026',
+		goal: 'Peak before 2030, neutrality by 2060',
+		sourceType: 'Research / NGO',
+		cluster: 'Emissions'
+	},
+	17: {
+		subject: 'Terrorism deaths lowest since 2007',
+		headline: 'Deaths −28% to 5,582; incidents −22% to 2,944',
+		caution: 'Deaths in the West rose 280% (to 57).',
+		changePeriod: '2024 → 2025',
+		sourceType: 'Research / NGO'
+	},
+	18: {
+		subject: 'Cerrado deforestation record low',
+		headline: '>20% drop to a record low',
+		changePeriod: '1 year (Aug → Jul)',
+		sourceType: 'Government',
+		cluster: 'Forests'
+	},
+	19: {
+		subject: 'HPV vaccine expanding',
+		headline: '15 countries introduced HPV vaccine in 2025, incl. China',
+		caution: 'Only ~1/3 of eligible girls got a dose in 2025.',
+		changePeriod: '2025',
+		goal: '90% of girls vaccinated by age 15 by 2030 (WHO)',
+		sourceType: 'UN / intergovernmental'
+	},
+	20: {
+		subject: 'China and India fossil power falls',
+		headline: 'Fossil generation: China −0.9%, India −3.3% (2025)',
+		caution: 'First fall this century outside 2020.',
+		changePeriod: '2024 → 2025 (India; China −0.9%)',
+		sourceType: 'Research / NGO',
+		cluster: 'Emissions'
+	},
+	21: {
+		subject: 'Tuberculosis deaths down',
+		headline: 'TB deaths −35% since 2015; first End TB milestone reached',
+		caution: 'Milestone reached five years late.',
+		changePeriod: '2015 → 2025',
+		goal: '−90% TB deaths by 2030 vs 2015 (End TB)',
+		sourceType: 'UN / intergovernmental'
+	},
+	22: {
+		subject: 'Battery storage record',
+		headline: 'Record 108 GW of battery storage added globally in 2025, up ~40% from 2024 (IEA)',
+		caution: 'Figures vary by source: BNEF reports 112 GW (+48%).',
+		changePeriod: '2024 → 2025',
+		sourceType: 'Commercial',
+		cluster: 'Clean power'
+	},
+	23: {
+		subject: 'Global hunger falls for 3rd year',
+		headline: '645M people (7.8%) in 2025, down from 8.1% in 2024',
+		caution: 'Africa now has the most hungry people.',
+		changePeriod: '2024 → 2025',
+		goal: 'Zero hunger by 2030 (SDG 2)',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Food'
+	},
+	24: {
+		subject: 'Amazon deforestation record low',
+		headline: '3,335 km² (Aug 2025–Jul 2026), −41.8%, lowest since 1988',
+		caution: 'Strong candidate for Dec 1 or Dec 24.',
+		changePeriod: '1 year (Aug → Jul)',
+		goal: 'Zero deforestation by 2030 (Brazil pledge)',
+		sourceType: 'Government',
+		cluster: 'Forests'
+	}
+};
+
+/** Reserve doors (R1, R2): kept for later, not in the village. */
+export const RESERVES = [
+	{
+		door: 'R1',
+		day: null,
+		theme: 'Reserve',
+		subject: 'Bans on corporal punishment of children',
+		headline: '70 states now fully prohibit it',
+		kind: 'Improving trend',
+		change: null,
+		scope: 'Global',
+		seriesStart: 1979,
+		measure: 'Legal status',
+		certainty: 'Official record',
+		sourceType: 'Research / NGO'
+	},
+	{
+		door: 'R2',
+		day: null,
+		theme: 'Reserve',
+		subject: "Brazil's primary forest loss",
+		headline: '−42% vs 2024; lowest non-fire loss on record',
+		kind: 'Record / first',
+		change: -42,
+		changePeriod: '2024 → 2025',
+		scope: 'Country',
+		seriesStart: 2002,
+		measure: 'Amount',
+		certainty: 'Satellite',
+		sourceType: 'Research / NGO',
+		cluster: 'Forests'
+	}
+];
+
+/** Subjects of the doors released so far, by day (for the village's house labels). */
+export function releasedSubjects(url) {
+	return Object.fromEntries(
+		DOORS.filter((d) => isReleased(d, url)).map((d) => [d.day, STORIES[d.day].subject])
+	);
+}
+
+/** A door with its story, for a page that may show it. */
+export function withStory(door) {
+	return { ...door, ...STORIES[door.day] };
+}

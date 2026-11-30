@@ -9,7 +9,7 @@
 
 {#if isHome}
 	<section class="-mb-6">
-		<Village />
+		<Village subjects={data?.subjects ?? {}} />
 	</section>
 {:else}
 	<article class="mx-auto max-w-3xl space-y-4">
