@@ -7,6 +7,9 @@
 	// Get both `data` (from route load) and `children`
 	const { data, children } = $props();
 
+	// the site's public address, for canonical and share links
+	const SITE = 'https://advent-2026.annemariedufour.com';
+
 	const hasMultiLang = LANGUAGES.length > 1;
 	const currentPath = $derived(page.url.pathname);
 
@@ -48,24 +51,41 @@
 </script>
 
 <svelte:head>
-	{#each LANGUAGES as lang (lang)}
-		<link
-			rel="alternate"
-			hreflang={lang}
-			href={`https://voila.studio/${lang}${page.url.pathname.replace(/^\/[a-z]{2}/, '')}`}
-		/>
-	{/each}
+	<!-- one language: a canonical URL; alternates per language only if more are added -->
+	<link rel="canonical" href={`${SITE}${page.url.pathname}`} />
+	{#if hasMultiLang}
+		{#each LANGUAGES as lang (lang)}
+			<link
+				rel="alternate"
+				hreflang={lang}
+				href={`${SITE}/${lang}${page.url.pathname.replace(/^\/[a-z]{2}/, '')}`}
+			/>
+		{/each}
+	{/if}
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<title>Good News Avdent Calendar 2026</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<title>An Advent Calendar of Good News</title>
 	<meta
 		name="description"
-		content="Ending the year on a positive note with a selection of data visualizations about what actually improved."
+		content="Ending the year on a positive note with a selection of data visualizations about what actually improved in 2026."
 	/>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta property="og:title" content={data?.meta?.title ?? ''} />
-	<meta property="og:description" content={data?.meta?.description ?? ''} />
+	<meta property="og:title" content="An Advent Calendar of Good News" />
+	<meta
+		property="og:description"
+		content="Ending the year on a positive note with a selection of data visualizations about what actually improved in 2026."
+	/>
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={`https://voila.studio${page.url.pathname}`} />
+	<meta property="og:url" content={`${SITE}${page.url.pathname}`} />
+	<meta property="og:image" content={`${SITE}/advent-2026.jpg`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="A hillside village of 24 colourful numbered houses at night, windows glowing, snow falling, with snowy pine trees and a snowman"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="p-6">
