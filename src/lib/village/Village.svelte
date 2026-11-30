@@ -13,6 +13,8 @@
 	import { THEME_COLORS } from './encoding.js';
 	import { PROFILES, profileFor, stackHouses, plantForest, toScene } from './layout.js';
 	import House from './House.svelte';
+	import DateSlider from './DateSlider.svelte';
+	import Legend from './Legend.svelte';
 	import Weather from './Weather.svelte';
 	import Tree from './Tree.svelte';
 	import Prop from './Prop.svelte';
@@ -31,7 +33,7 @@
 		11: 'dog',
 		6: 'hi',
 		3: 'child',
-		5: 'car',
+		4: 'car',
 		19: 'tongue',
 		17: 'lights',
 		23: 'festivus',
@@ -52,7 +54,22 @@
 	/** @type {Date | null} — set on the client so SSR and visitor timezone never disagree */
 	let mounted = $state(false);
 	onMount(() => (mounted = true));
-	const today = $derived(mounted ? resolveToday(page.url) : null);
+	// the real date (dev: ?date=2026-12-12), and the date the village is shown at:
+	// the slider can go back to any earlier day in December, never forward
+	const realToday = $derived(mounted ? resolveToday(page.url) : null);
+	const toDecDay = (d) =>
+		d < new Date(YEAR, 11, 1) ? 0 : d > new Date(YEAR, 11, 24) ? 24 : d.getDate();
+	const maxDay = $derived(realToday ? toDecDay(realToday) : 0);
+	/** @type {number | null} chosen day, null = today */
+	let viewDay = $state(null);
+	const shownDay = $derived(viewDay == null ? maxDay : Math.min(viewDay, maxDay));
+	const today = $derived(
+		!realToday
+			? null
+			: viewDay == null || viewDay >= maxDay
+				? realToday
+				: new Date(YEAR, 11, viewDay)
+	);
 	// 0 on Dec 1 (rain) → 1 on Dec 24 (snow)
 	const progress = $derived(today ? seasonProgress(today) : 0);
 
@@ -169,6 +186,20 @@
 	// Forest along the bottom of the screen, drawn at the same scale as the houses
 	// and spanning the full window width (viewBox in scene units).
 	let stageW = $state(0);
+	let headH = $state(0);
+	let whenH = $state(0); // date slider height: on phone it's fixed to the bottom of the screen
+	// where the village starts on the page, measured, so it can fill exactly the
+	// rest of the screen whatever sits above it
+	/** @type {HTMLDivElement | undefined} */
+	let villageEl = $state();
+	let villageTop = $state(0);
+	function measureTop() {
+		if (villageEl) villageTop = villageEl.getBoundingClientRect().top + window.scrollY;
+	}
+	$effect(() => {
+		(void headH, viewportW, width);
+		measureTop();
+	});
 	let viewportW = $state(0);
 	const scale = $derived(stageW ? stageW / scene.width : 1);
 	const forestH = 140;
@@ -221,6 +252,7 @@
 
 <svelte:window
 	bind:innerWidth={viewportW}
+	onresize={measureTop}
 	onpointerdown={(e) => {
 		// touch: tapping anywhere but a house puts the woken house back to sleep
 		if (e.pointerType === 'touch' && !(e.target instanceof Element && e.target.closest('.house')))
@@ -229,14 +261,48 @@
 />
 <Weather {progress} />
 
-<div class="village" bind:clientWidth={width}>
+<header class="head" bind:clientHeight={headH}>
+	<div class="intro">
+		<h1>An Advent Calendar of Good News</h1>
+		<p class="lede">
+			2026 was rough... Let's at least end it on a positive note. Each house is a piece of good news
+			about our world. A new door opens every day until Christmas Eve.
+		</p>
+		<p class="how">
+			<span class="mouse">Hover a house to wake it up, click it to open its story.</span>
+			<span class="touch">Tap a house once to wake it up, tap again to open its story.</span>
+			Look out for hidden surprises.
+		</p>
+	</div>
+	<!-- right-hand column: date slider, then the colour key (stacked on desktop) -->
+	<div class="side">
+		{#if maxDay >= 2}
+			<div class="when" bind:offsetHeight={whenH}>
+				<DateSlider
+					bind:value={() => shownDay, (v) => (viewDay = v >= maxDay ? null : v)}
+					max={maxDay}
+				/>
+			</div>
+		{/if}
+		<div class="keys">
+			<ul class="legend" aria-label="Colour key">
+				{#each themes as [name, c] (name)}
+					<li><span class="dot" style:background={c}></span>{name}</li>
+				{/each}
+			</ul>
+			<Legend />
+		</div>
+	</div>
+</header>
+
+<div
+	class="village"
+	style:--top={`${villageTop}px`}
+	bind:this={villageEl}
+	style:--room={`${maxDay >= 2 ? whenH + 16 : 0}px`}
+	bind:clientWidth={width}
+>
 	{#if width}
-		<ul class="legend" aria-label="Colour key">
-			{#each themes as [name, c] (name)}
-				<li><span class="dot" style:background={c}></span>{name}</li>
-			{/each}
-		</ul>
-		<p class="hint">Tap a house once to wake it up, tap again to open it</p>
 		<div
 			class="stage"
 			bind:clientWidth={stageW}
@@ -255,10 +321,10 @@
 						<stop offset="1" stop-color="#e6aa68" stop-opacity="0" />
 					</radialGradient>
 					<pattern id="tex-courses" width="10" height="7" patternUnits="userSpaceOnUse">
-						<path d="M0,6.5H10M5,0V3.5" stroke="#000" stroke-opacity="0.09" stroke-width="0.8" />
+						<path d="M0,6.5H10M5,0V3.5" stroke="#000" stroke-opacity="0.2" stroke-width="1.1" />
 					</pattern>
 					<pattern id="tex-dots" width="5" height="5" patternUnits="userSpaceOnUse">
-						<circle cx="2.5" cy="2.5" r="0.7" fill="#000" fill-opacity="0.13" />
+						<circle cx="2.5" cy="2.5" r="1.1" fill="#000" fill-opacity="0.26" />
 					</pattern>
 					<pattern
 						id="tex-hatch"
@@ -267,13 +333,13 @@
 						patternUnits="userSpaceOnUse"
 						patternTransform="rotate(45)"
 					>
-						<path d="M0,0V5" stroke="#000" stroke-opacity="0.09" stroke-width="0.8" />
+						<path d="M0,0V5" stroke="#000" stroke-opacity="0.2" stroke-width="1.1" />
 					</pattern>
 					<pattern id="tex-stipple" width="12" height="12" patternUnits="userSpaceOnUse">
-						<g fill="#000" fill-opacity="0.13">
-							<circle cx="1.5" cy="2" r="0.6" /><circle cx="7" cy="1" r="0.5" />
-							<circle cx="10" cy="6" r="0.7" /><circle cx="4" cy="7.5" r="0.5" />
-							<circle cx="8.5" cy="10.5" r="0.6" /><circle cx="2" cy="11" r="0.4" />
+						<g fill="#000" fill-opacity="0.26">
+							<circle cx="1.5" cy="2" r="0.9" /><circle cx="7" cy="1" r="0.8" />
+							<circle cx="10" cy="6" r="1" /><circle cx="4" cy="7.5" r="0.8" />
+							<circle cx="8.5" cy="10.5" r="0.9" /><circle cx="2" cy="11" r="0.7" />
 						</g>
 					</pattern>
 					<!-- cobblestones for the plazas between houses -->
@@ -374,6 +440,7 @@
 							nopeUp={h.d.day === 24}
 							onhover={(day) => (hoverDay = day)}
 							unlocked={today ? isUnlocked(h.d, today) : false}
+							openable={realToday ? isUnlocked(h.d, realToday) : false}
 							today={today ? isToday(h.d, today) : false}
 							href={resolve('/day/[door]', { door: String(h.d.day) })}
 						/>
@@ -472,12 +539,20 @@
 	{/if}
 </div>
 
+{#if maxDay >= 2}
+	<!-- phone: keeps the bottom of the village clear of the fixed date slider -->
+	<div class="slider-room" style:height={`${whenH + 16}px`} aria-hidden="true"></div>
+{/if}
+
 <style>
 	/* fill the screen so the first row sits on the bottom edge */
 	.village {
 		position: relative;
 		width: 100%;
-		min-height: calc(100svh - 24px); /* minus main top padding */
+		max-width: 72rem;
+		margin: 0 auto;
+		/* exactly the rest of the screen below wherever the village starts */
+		min-height: calc(100svh - var(--top));
 		display: flex;
 		flex-direction: column;
 	}
@@ -488,7 +563,7 @@
 	}
 	/* on tablet/desktop, fit the whole hill in the viewport */
 	.stage.fit {
-		max-width: min(1200px, calc((100svh - 70px) * var(--aspect)));
+		max-width: min(1200px, calc((100svh - var(--top) - 4px) * var(--aspect)));
 	}
 	svg {
 		display: block;
@@ -543,27 +618,132 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 6px 16px;
-		margin: 0 0 16px;
+		gap: 8px 16px;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 		font-family: var(--font-secondary);
-		font-size: 12px;
+		font-size: 13px;
 		color: #f3efe6;
 	}
-	/* touch screens only: how to open a house */
-	.hint {
-		display: none;
-		margin: -8px 0 12px;
-		text-align: center;
-		font-family: var(--font-secondary);
-		font-size: 12px;
+	/* title, intro and instructions on the sky; the date slider to their right */
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+		grid-template-areas:
+			'intro when'
+			'keys keys';
+		gap: 12px 32px;
+		margin: 12px auto 12px;
 		color: #f3efe6;
-		opacity: 0.75;
+		max-width: 1600px;
+		/* above the village: on desktop the colour key floats down over it */
+		position: relative;
+		z-index: 2;
+	}
+	.intro {
+		grid-area: intro;
+	}
+	.when {
+		grid-area: when;
+		align-self: start;
+		padding: 10px 12px 8px;
+		border: 1px solid rgb(243 239 230 / 0.15);
+		border-radius: 12px;
+		background: rgb(15 31 56 / 0.55);
+		backdrop-filter: blur(4px);
+	}
+	.side {
+		display: contents;
+	}
+	.keys {
+		grid-area: keys;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 8px 20px;
+	}
+	/* desktop: the colour key runs down the right side, under the date slider,
+	   floating over the sky so it doesn't push the village down */
+	@media (min-width: 1024px) {
+		.head {
+			grid-template-areas: 'intro side';
+		}
+		.side {
+			display: block;
+			grid-area: side;
+			position: relative;
+		}
+		.keys {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			margin-top: 14px;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 10px;
+		}
+		.keys .legend {
+			flex-direction: column;
+			gap: 8px;
+		}
+	}
+	h1 {
+		margin: 5px 0 12px;
+		font-size: clamp(24px, 3.2vw, 52px);
+		font-weight: 800;
+		line-height: 1.1;
+	}
+	.lede,
+	.how {
+		max-width: 700px;
+		margin: 0 0 10px;
+		line-height: 1.6;
+	}
+	.lede {
+		font-size: 16px;
+	}
+	.how {
+		font-size: 13px;
+		opacity: 0.7;
+		font-family: var(--font-secondary);
+	}
+	.touch {
+		display: none;
 	}
 	@media (hover: none) {
-		.hint {
+		.mouse {
+			display: none;
+		}
+		.touch {
+			display: inline;
+		}
+	}
+	/* phone: everything stacks, and the date slider sticks to the bottom of the screen */
+	.slider-room {
+		display: none;
+	}
+	@media (max-width: 640px) {
+		.slider-room {
 			display: block;
+		}
+		/* the village ends above the fixed date slider, so the front row isn't hidden */
+		.village {
+			min-height: calc(100svh - var(--top) - var(--room));
+		}
+		.head {
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				'intro'
+				'keys';
+		}
+		.when {
+			position: fixed;
+			z-index: 10;
+			left: 8px;
+			right: 8px;
+			bottom: 8px;
 		}
 	}
 	.legend li {

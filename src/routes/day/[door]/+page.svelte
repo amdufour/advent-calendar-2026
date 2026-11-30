@@ -17,9 +17,7 @@
 </script>
 
 <article class="mx-auto max-w-3xl space-y-4">
-	<a href={resolve('/')} class="text-md underline"
-		>← Back to the village</a
-	>
+	<a href={resolve('/')} class="text-md underline">← Back to the village</a>
 
 	<p class="flex items-center gap-2 text-md">
 		<span class="inline-block size-3 rounded-full" style:background={THEME_COLORS[d.theme]}></span>

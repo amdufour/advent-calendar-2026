@@ -8,7 +8,7 @@
 </script>
 
 {#if isHome}
-	<section class="mx-auto -mb-6 max-w-6xl">
+	<section class="-mb-6">
 		<Village />
 	</section>
 {:else}

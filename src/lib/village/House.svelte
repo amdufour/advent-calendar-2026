@@ -18,7 +18,7 @@
 	import Festivus from './eggs/Festivus.svelte';
 	import Nightmare from './eggs/Nightmare.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, openable?: boolean, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
@@ -32,7 +32,8 @@
 		covered = () => false, // is a scene point hidden behind a house in front?
 		nopeUp = false, // "Not yet!" lady at the first upper floor window instead
 		brownout = false, // the light-show house next door is draining the power: windows flicker
-		unlocked,
+		unlocked, // looks open (at the date shown)
+		openable = unlocked, // really open today, so it can be clicked even when the village shows an earlier date
 		today,
 		href
 	} = $props();
@@ -287,7 +288,7 @@
 	let pointer = 'mouse';
 	let armed = false;
 	function handleClick(e) {
-		if (!unlocked) {
+		if (!openable) {
 			nope = true;
 			clearTimeout(nopeTimer);
 			nopeTimer = setTimeout(() => (nope = false), 4300); // NotYet runs 4.2s
@@ -300,7 +301,7 @@
 	}
 
 	const label = $derived(
-		unlocked ? `December ${d.day}: ${d.subject}` : `December ${d.day}: opens on December ${d.day}`
+		openable ? `December ${d.day}: ${d.subject}` : `December ${d.day}: opens on December ${d.day}`
 	);
 </script>
 
@@ -370,13 +371,14 @@
 {/snippet}
 
 <svelte:element
-	this={unlocked ? 'a' : 'g'}
-	href={unlocked ? href : undefined}
+	this={openable ? 'a' : 'g'}
+	href={openable ? href : undefined}
 	class="house"
 	class:unlocked
+	class:openable
 	class:hovered
 	class:locked={!unlocked}
-	role={unlocked ? 'link' : 'img'}
+	role={openable ? 'link' : 'img'}
 	aria-label={label}
 	tabindex="0"
 	transform={`translate(${house.sx},${house.sy}) rotate(${house.tilt ?? 0},${house.w / 2},0)`}
@@ -571,7 +573,7 @@
 			<LightShow strands={lightStrands} active={hovered && unlocked} />
 		{/if}
 
-		{#if (nope || nopePreview) && !unlocked}
+		{#if (nope || nopePreview) && !openable}
 			<!-- clicked before its day: "Not yet!" at the door, or at a window if the door is hidden -->
 			{#if nopeSpot}
 				<NotYet window={nopeSpot} />
@@ -625,7 +627,7 @@
 	.house {
 		outline: none;
 	}
-	.house.unlocked {
+	.house.openable {
 		cursor: pointer;
 	}
 	.body {
@@ -640,9 +642,9 @@
 	.unlocked .paint {
 		filter: brightness(1.06);
 	}
-	.house.unlocked:hover .body,
-	.house.unlocked.hovered .body,
-	.house.unlocked:focus-visible .body {
+	.house.openable:hover .body,
+	.house.openable.hovered .body,
+	.house.openable:focus-visible .body {
 		transform: translateY(-3px);
 	}
 	.focus {
