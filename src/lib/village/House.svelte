@@ -6,7 +6,6 @@
 	import Prop from './Prop.svelte';
 	import Cat from './eggs/Cat.svelte';
 	import Dog from './eggs/Dog.svelte';
-	import Greeter from './eggs/Greeter.svelte';
 	import NotYet from './eggs/NotYet.svelte';
 	import PizzaCar from './eggs/PizzaCar.svelte';
 	import TongueLamp from './eggs/TongueLamp.svelte';
@@ -18,15 +17,19 @@
 	import Nightmare from './eggs/Nightmare.svelte';
 	import DieHard from './eggs/DieHard.svelte';
 	import LoveActually from './eggs/LoveActually.svelte';
+	import MrBean from './eggs/MrBean.svelte';
+	import Friends from './eggs/Friends.svelte';
+	import SantaClause from './eggs/SantaClause.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: cat, dog, hi, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love
+		egg = null, // easter egg on this house: cat, dog, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause
 		hovered = false,
+		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
 		onhover,
 		shoe = false, // St Nicholas: a boot on the windowsill, filled with treats once open
 		nopePreview = false, // dev: show the "Not yet!" hand without clicking
@@ -41,6 +44,9 @@
 		today,
 		href
 	} = $props();
+
+	// the easter egg plays on hover, but only once the house is lit
+	const play = $derived(hovered && awake);
 
 	const d = $derived(house.d);
 	const w = $derived(house.w);
@@ -468,14 +474,14 @@
 
 			{#if egg === 'gremlins' && unlocked}
 				<!-- easter egg (Gremlins): creatures pop up in the windows -->
-				<Gremlins wins={gremlinWins} wh={win[1]} active={hovered} />
+				<Gremlins wins={gremlinWins} wh={win[1]} active={play} />
 			{/if}
 
 			{#if egg === 'grinch'}
 				<!-- easter egg (the Grinch): a furry green arm snatches presents off the ledge -->
 				<g transform={`translate(${grinchWin.cx},${grinchWin.cy + win[1] / 2})`}>
 					<Grinch
-						active={hovered && unlocked}
+						active={play && unlocked}
 						side={grinchWin.side}
 						win={windowPath(shape, 0, -win[1] / 2)}
 						ww={win[0]}
@@ -488,44 +494,49 @@
 				<Festivus
 					pole={festivusPole}
 					win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0], ww: win[0], wh: win[1] }}
-					active={hovered && unlocked}
+					active={play && unlocked}
 				/>
 			{/if}
 
 			{#if shoe}
-				<!-- St Nicholas: a boot left on the windowsill; treats appear once the house opens -->
-				<g transform={`translate(${groundWins[0]},${groundY + win[1] / 2})`}>
+				<!-- St Nicholas: a boot left on the windowsill; treats appear once the house opens.
+				     With The Santa Clause egg, the jolt of Santa landing makes it hop. -->
+				<g
+					transform={`translate(${groundWins[0]},${groundY + win[1] / 2})`}
+					class:jolt={egg === 'santaclause' && play && unlocked}
+				>
 					<rect x="-8" y="0" width="16" height="1.6" rx="0.6" class="sill" />
-					{#if unlocked}
-						<path d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6" class="cane" />
+					<g class="boot-hop">
+						{#if unlocked}
+							<g class="cane-flip">
+								<path d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6" class="cane" />
+								<path
+									d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6"
+									class="cane-stripe"
+								/>
+							</g>
+							<circle cx="-0.6" cy="-6.6" r="2.4" class="clementine" />
+							<circle cx="2.2" cy="-6" r="1.6" class="coin" />
+						{/if}
 						<path
-							d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6"
-							class="cane-stripe"
+							d="M-5,0H5Q6.4,0 6.4,-1.6Q6.4,-3.4 3.4,-3.4H1.6V-7H-4.4Q-5.2,-7 -5.2,-6V0Z"
+							class="boot"
 						/>
-						<circle cx="-0.6" cy="-6.6" r="2.4" class="clementine" />
-						<circle cx="2.2" cy="-6" r="1.6" class="coin" />
-					{/if}
-					<path
-						d="M-5,0H5Q6.4,0 6.4,-1.6Q6.4,-3.4 3.4,-3.4H1.6V-7H-4.4Q-5.2,-7 -5.2,-6V0Z"
-						class="boot"
-					/>
-					<path d="M-4.4,-6.6H1.6" class="boot-cuff" />
-					{#if houseSnow > 0}
-						<ellipse cx="4" cy="-3.4" rx="2.4" ry={0.3 + 0.6 * houseSnow} class="snow" />
-					{/if}
+						<path d="M-4.4,-6.6H1.6" class="boot-cuff" />
+						{#if houseSnow > 0}
+							<ellipse cx="4" cy="-3.4" rx="2.4" ry={0.3 + 0.6 * houseSnow} class="snow" />
+						{/if}
+					</g>
 				</g>
 			{/if}
 
 			<!-- door -->
-			{#if egg === 'hi' && unlocked}
-				<!-- easter egg: the door opens and someone says hi -->
-				<g transform={`translate(${w / 2},0)`}><Greeter active={hovered} /></g>
-			{:else if egg === 'love' && unlocked}
+			{#if egg === 'love' && unlocked}
 				<!-- easter egg (Love Actually): cue cards at the door -->
-				<g transform={`translate(${w / 2},0)`}><LoveActually active={hovered} side={freeSide} /></g>
+				<g transform={`translate(${w / 2},0)`}><LoveActually active={play} side={freeSide} /></g>
 			{:else if egg === 'elf'}
 				<!-- easter egg (Elf): a revolving door that takes an elf for a spin -->
-				<g transform={`translate(${w / 2},0)`}><Elf active={hovered && unlocked} /></g>
+				<g transform={`translate(${w / 2},0)`}><Elf active={play && unlocked} /></g>
 			{:else}
 				<path d={`M${w / 2 - 9},0V-21a9,9 0 0,1 18,0V0Z`} class="door" class:door-open={unlocked} />
 			{/if}
@@ -559,15 +570,14 @@
 			{/if}
 			{#if egg === 'car'}
 				<!-- easter egg (Home Alone): a pizza delivery car knocks the statue over -->
-				<g transform={`translate(${w / 2 - 18},0)`}
-					><PizzaCar active={hovered && unlocked} {snow} /></g
+				<g transform={`translate(${w / 2 - 18},0)`}><PizzaCar active={play && unlocked} {snow} /></g
 				>
 			{/if}
 			{#if egg === 'tongue'}
 				<!-- easter egg (A Christmas Story): a tongue stuck to the frozen lamp post -->
 				<g transform={`translate(${tongueLamp.x},0)`}>
 					<TongueLamp
-						active={hovered && unlocked}
+						active={play && unlocked}
 						lamp={tongueLamp.own}
 						flip={tongueLamp.x > w / 2}
 						{snow}
@@ -579,13 +589,13 @@
 				<Nightmare
 					gift={w / 2 + freeSide * 16}
 					win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0] }}
-					active={hovered && unlocked}
+					active={play && unlocked}
 					{snow}
 				/>
 			{/if}
 			{#if egg === 'dog' && unlocked}
 				<!-- easter egg: a dog that chases its ball when the house is hovered -->
-				<g transform={`translate(${w * 0.5},-1)`}><Dog active={hovered} span={w * 0.32} /></g>
+				<g transform={`translate(${w * 0.5},-1)`}><Dog active={play} span={w * 0.32} /></g>
 			{/if}
 		</g>
 
@@ -626,7 +636,7 @@
 
 		{#if egg === 'lights'}
 			<!-- easter egg (Christmas Vacation): far too many lights -->
-			<LightShow strands={lightStrands} active={hovered && unlocked} />
+			<LightShow strands={lightStrands} active={play && unlocked} />
 		{/if}
 
 		{#if (nope || nopePreview) && !openable}
@@ -638,9 +648,47 @@
 			{/if}
 		{/if}
 
+		{#if egg === 'santaclause'}
+			<!-- easter egg (The Santa Clause): Santa slips off the roof, leaving his suit -->
+			<SantaClause
+				roof={roofTopAt(w * 0.7) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+				stand={w * 0.6}
+				edge={w - 16}
+				sleigh={w * 0.2}
+				win={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
+				glass={windowPath(shape, 0, 0)}
+				active={play && unlocked}
+			/>
+		{/if}
+
+		{#if egg === 'friends'}
+			<!-- easter egg (Friends): the Holiday Armadillo, Santa and Superman at the top windows
+			     (drawn over the window snow) -->
+			<Friends
+				wins={cols.map((cx) => ({ cx, cy: floorsY.at(-1), wh: win[1] }))}
+				glass={windowPath(shape, 0, 0)}
+				active={play && unlocked}
+			/>
+		{/if}
+
+		{#if egg === 'bean'}
+			<!-- easter egg (Mr. Bean): the turkey on his head, leaning out of the middle top-floor
+		     window (drawn over the window snow) -->
+			<MrBean
+				win={{
+					cx: cols[Math.floor(perFloor / 2)],
+					cy: floorsY.at(-1),
+					ww: win[0],
+					wh: win[1]
+				}}
+				glass={windowPath(shape, 0, 0)}
+				active={play && unlocked}
+			/>
+		{/if}
+
 		{#if dieHard}
 			<!-- easter egg (Die Hard): off the roof on a fire hose and through a window -->
-			<DieHard {...dieHard} active={hovered && unlocked} />
+			<DieHard {...dieHard} active={play && unlocked} />
 		{/if}
 
 		{#if egg === 'cat'}
@@ -648,7 +696,7 @@
 			<g
 				transform={`translate(${w * 0.74},${roofTopAt(w * 0.74) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)})`}
 			>
-				<Cat active={hovered} />
+				<Cat active={play} />
 			</g>
 		{/if}
 
@@ -930,8 +978,80 @@
 			opacity: 0.15;
 		}
 	}
+	/* The Santa Clause: when Santa hits the ground (2.45s into the egg) the
+	   jolt runs along the house: the boot hops on its sill, the candy cane
+	   flips out and drops back in, the clementine wobbles */
+	.boot-hop,
+	.cane-flip,
+	.clementine {
+		transform-box: fill-box;
+	}
+	.boot-hop {
+		transform-origin: 50% 100%;
+	}
+	.cane-flip {
+		transform-origin: 50% 50%;
+	}
+	.clementine {
+		transform-origin: 50% 100%;
+	}
+	.jolt .boot-hop {
+		animation: boot-hop 0.55s ease-out 2.45s;
+	}
+	@keyframes boot-hop {
+		0%,
+		100% {
+			transform: translateY(0) rotate(0);
+		}
+		30% {
+			transform: translateY(-3px) rotate(-6deg);
+		}
+		55% {
+			transform: translateY(0) rotate(3deg);
+		}
+		75% {
+			transform: translateY(-1px) rotate(-1deg);
+		}
+	}
+	.jolt .cane-flip {
+		animation: cane-flip 0.9s cubic-bezier(0.3, 0.6, 0.5, 1) 2.5s;
+	}
+	@keyframes cane-flip {
+		0%,
+		100% {
+			transform: translateY(0) rotate(0);
+		}
+		45% {
+			transform: translateY(-11px) rotate(200deg);
+			animation-timing-function: ease-in;
+		}
+		85% {
+			transform: translateY(0.6px) rotate(360deg);
+		}
+	}
+	.jolt .clementine {
+		animation: clementine 0.6s ease-in-out 2.5s;
+	}
+	@keyframes clementine {
+		0%,
+		100% {
+			transform: translateX(0) rotate(0);
+		}
+		25% {
+			transform: translateX(-0.8px) rotate(-12deg);
+		}
+		50% {
+			transform: translateX(0.8px) rotate(10deg);
+		}
+		75% {
+			transform: translateX(-0.4px) rotate(-5deg);
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
-		.glow {
+		.glow,
+		.jolt .boot-hop,
+		.jolt .cane-flip,
+		.jolt .clementine {
 			animation: none;
 		}
 		.body {

@@ -1,5 +1,6 @@
 <script>
-	import { onMount } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import {
@@ -31,7 +32,7 @@
 	const HOUSE_EGGS = {
 		21: 'cat',
 		11: 'dog',
-		6: 'hi',
+		6: 'santaclause',
 		3: 'car',
 		19: 'tongue',
 		17: 'lights',
@@ -41,7 +42,9 @@
 		15: 'elf',
 		1: 'nightmare',
 		2: 'diehard',
-		4: 'love'
+		4: 'love',
+		5: 'bean',
+		7: 'friends'
 	};
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const FOUNTAIN_DAY = 18; // hover → the fountain pours
@@ -119,8 +122,9 @@
 					? 24
 					: today.getDate()
 	);
-	// an egg tied to a day plays only on hover, once that house is open
-	const plays = (day) => hoverDay === day && opened(day);
+	// an egg tied to a day plays only on hover, once that house is open (and lit,
+	// during the page-load intro)
+	const plays = (day) => hoverDay === day && opened(day) && awake(day);
 
 	// Santa takes off from the top of house 24 and flies up and to the right
 	const santa = $derived.by(() => {
@@ -276,6 +280,22 @@
 	});
 	const lampsAt = $derived(introPlan.end + 300);
 	const wreathAt = $derived(lampsAt + 800);
+	// a house's easter egg waits until the intro has lit it (all its floors)
+	const lit = new SvelteSet();
+	$effect(() => {
+		if (!intro) return;
+		untrack(() => lit.clear());
+		const timers = scene.houses
+			.filter((h) => introPlan.wakeAt[h.d.day] != null)
+			.map((h) =>
+				setTimeout(
+					() => lit.add(h.d.day),
+					introPlan.wakeAt[h.d.day] + (h.floors + 1) * introPlan.step + 160
+				)
+			);
+		return () => timers.forEach(clearTimeout);
+	});
+	const awake = (day) => !intro || lit.has(day);
 	// when everything has played, drop the intro classes (end states match the normal look)
 	$effect(() => {
 		if (!intro) return;
@@ -476,6 +496,7 @@
 							roofTree={h.d.day === 23 ? roofTreeAt : null}
 							egg={HOUSE_EGGS[h.d.day] ?? null}
 							hovered={hoverDay === h.d.day}
+							awake={awake(h.d.day)}
 							brownout={plays(LIGHTS_DAY) && h.d.day !== LIGHTS_DAY}
 							shoe={h.d.day === 6}
 							nopePreview={nopeDay === h.d.day}

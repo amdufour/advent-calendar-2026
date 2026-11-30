@@ -95,6 +95,50 @@
 		return () => anims.forEach((a) => a.cancel());
 	});
 
+	// the roof explosion (relative to where it goes off, y up is negative)
+	// fireball puffs: x, y, radius, colour
+	const FIRE = [
+		[-7, -1, 3.2, 'fire'],
+		[7, -2, 3, 'fire'],
+		[-5, -4, 4.5, 'fire'],
+		[5, -5, 4.6, 'fire'],
+		[0, -6, 6, 'fire-hot'],
+		[-2, -11, 4.4, 'fire'],
+		[3, -10, 4, 'fire-hot'],
+		[0, -15, 3.4, 'fire'],
+		[0, -6, 3.2, 'fire-core'],
+		[-2, -10, 2, 'fire-core']
+	];
+	// smoke that rolls up after: x, y, radius
+	const SMOKE = [
+		[-9, -6, 5],
+		[9, -8, 5],
+		[-6, -12, 6],
+		[5, -14, 6.5],
+		[0, -20, 7]
+	];
+	// bits of roof thrown out: sideways, how high, where they fall to, spin
+	const DEBRIS = [
+		[-26, 18, 30, -300],
+		[-14, 26, 40, 240],
+		[10, 24, 36, -200],
+		[22, 16, 28, 320],
+		[-4, 30, 44, 180],
+		[30, 12, 22, -260]
+	];
+	const SPARKS = Array.from({ length: 9 }, (_, i) => {
+		const a = -Math.PI * (0.05 + (0.9 * i) / 8);
+		const r = 16 + (i % 3) * 5;
+		return [Math.cos(a) * r, Math.sin(a) * r];
+	});
+	// a jagged starburst for the flash
+	const FLASH =
+		Array.from({ length: 24 }, (_, i) => {
+			const a = (Math.PI * 2 * i) / 24;
+			const r = i % 2 ? 7 : 15 + (i % 4) * 2;
+			return `${i ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r * 0.85).toFixed(1)}`;
+		}).join('') + 'Z';
+
 	// glass shards: where each one lands, relative to the window centre
 	const SHARDS = [
 		[-9, 14, 120],
@@ -113,15 +157,47 @@
 	style:--hit={`${hit}ms`}
 	style:--hose-end={frames.hose.at(-1).transform}
 >
-	<!-- the roof blows up behind him as he jumps -->
-	<g transform={`translate(${(reel.x + stand.x) / 2},${reel.y - 6})`}>
-		<g class="boom">
-			<circle r="11" class="smoke" />
-			<circle r="9" class="fire" />
-			<circle cx="-4" cy="2" r="6" class="fire-hot" />
-			<circle cx="4" cy="-1" r="5" class="fire-hot" />
-			<circle r="3.5" class="fire-core" />
-		</g>
+	<!-- the roof blows up behind him as he jumps: a flash, a fireball that
+	     billows up and burns out into rolling smoke, debris and sparks -->
+	<g transform={`translate(${(reel.x + stand.x) / 2},${reel.y}) scale(1.35)`} class="boom">
+		<circle cy="-6" r="30" class="blast-light" />
+		{#each SMOKE as [x, y, r], i (i)}
+			<circle
+				cx={x}
+				cy={y}
+				{r}
+				class="smoke"
+				style:--d={`${0.42 + i * 0.06}s`}
+				style:--dx={`${x * 0.5}px`}
+			/>
+		{/each}
+		{#each FIRE as [x, y, r, c], i (i)}
+			<circle
+				cx={x}
+				cy={y}
+				{r}
+				class={`puff ${c}`}
+				style:--d={`${0.3 + (i % 4) * 0.03}s`}
+				style:--dx={`${x * 0.5}px`}
+			/>
+		{/each}
+		<path d={FLASH} transform="translate(0,-5)" class="flash" />
+		{#each SPARKS as [x, y], i (i)}
+			<circle r="0.7" cy="-4" class="spark" style:--dx={`${x}px`} style:--dy={`${y}px`} />
+		{/each}
+		{#each DEBRIS as [dx, up, down, rot], i (i)}
+			<rect
+				x="-1.2"
+				y="-3"
+				width={i % 2 ? 2.6 : 1.8}
+				height="1.4"
+				class="debris"
+				style:--dx={`${dx}px`}
+				style:--up={`${-up}px`}
+				style:--down={`${down}px`}
+				style:--rot={`${rot}deg`}
+			/>
+		{/each}
 	</g>
 
 	<!-- fire hose along the roof, from the reel to the corner -->
@@ -254,10 +330,6 @@
 	.hair {
 		fill: #6b4a32;
 	}
-	.smoke {
-		fill: #5d5a57;
-		opacity: 0.6;
-	}
 	.fire {
 		fill: #f08a24;
 	}
@@ -286,7 +358,6 @@
 
 	/* hidden until hovered */
 	.rig,
-	.boom,
 	.broken,
 	.say {
 		opacity: 0;
@@ -302,23 +373,129 @@
 			opacity: 1;
 		}
 	}
-	.active .boom {
+	/* the explosion, from 0.3s: everything in it starts hidden */
+	.blast-light,
+	.smoke,
+	.puff,
+	.flash,
+	.spark,
+	.debris {
+		opacity: 0;
 		transform-box: fill-box;
 		transform-origin: center;
-		animation: boom 1s ease-out 0.3s forwards;
 	}
-	@keyframes boom {
+	.blast-light {
+		fill: #ffb347;
+	}
+	.smoke {
+		fill: #45413d;
+	}
+	.flash {
+		fill: #fff6cf;
+	}
+	.spark {
+		fill: #ffd166;
+	}
+	.debris {
+		fill: #3c3a38;
+	}
+	.active .blast-light {
+		animation: blast-light 0.7s ease-out 0.3s;
+	}
+	@keyframes blast-light {
 		0% {
-			opacity: 1;
-			transform: scale(0.1);
-		}
-		30% {
-			opacity: 1;
-			transform: scale(1);
+			opacity: 0.3;
 		}
 		100% {
 			opacity: 0;
-			transform: scale(1.4) translateY(-6px);
+		}
+	}
+	.active .flash {
+		animation: flash 0.25s ease-out 0.3s;
+	}
+	@keyframes flash {
+		0% {
+			opacity: 1;
+			transform: scale(0.2) rotate(0);
+		}
+		100% {
+			opacity: 0;
+			transform: scale(1.3) rotate(15deg);
+		}
+	}
+	/* each puff bursts out, billows up and burns out */
+	.active .puff {
+		animation: puff 0.9s ease-out var(--d) forwards;
+	}
+	@keyframes puff {
+		0% {
+			opacity: 1;
+			transform: translate(0, 0) scale(0.2);
+		}
+		25% {
+			opacity: 1;
+			transform: translate(var(--dx), -3px) scale(1.15);
+		}
+		70% {
+			opacity: 0.9;
+			transform: translate(calc(var(--dx) * 1.4), -9px) scale(0.85);
+		}
+		100% {
+			opacity: 0;
+			transform: translate(calc(var(--dx) * 1.6), -14px) scale(0.4);
+		}
+	}
+	/* the smoke rolls up and drifts away well after the fire */
+	.active .smoke {
+		animation: smoke 1.9s ease-out var(--d) forwards;
+	}
+	@keyframes smoke {
+		0% {
+			opacity: 0;
+			transform: translate(0, 0) scale(0.4);
+		}
+		20% {
+			opacity: 0.92;
+			transform: translate(0, -4px) scale(1);
+		}
+		100% {
+			opacity: 0;
+			transform: translate(var(--dx), -26px) scale(1.9);
+		}
+	}
+	.active .spark {
+		animation: spark 0.5s ease-out 0.3s;
+	}
+	@keyframes spark {
+		0% {
+			opacity: 1;
+			transform: translate(0, 0);
+		}
+		100% {
+			opacity: 0;
+			transform: translate(var(--dx), var(--dy));
+		}
+	}
+	/* bits of roof: thrown up and out, then falling back down */
+	.active .debris {
+		animation: debris 1.1s linear 0.3s forwards;
+	}
+	@keyframes debris {
+		0% {
+			opacity: 1;
+			transform: translate(0, 0) rotate(0);
+			animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+		}
+		40% {
+			transform: translate(calc(var(--dx) * 0.5), var(--up)) rotate(calc(var(--rot) * 0.4));
+			animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+		}
+		85% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+			transform: translate(var(--dx), var(--down)) rotate(var(--rot));
 		}
 	}
 
@@ -368,7 +545,7 @@
 			animation: none;
 			opacity: 1;
 		}
-		.active .boom,
+		.active .boom *,
 		.active .shard {
 			animation: none;
 		}
