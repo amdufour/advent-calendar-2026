@@ -1,6 +1,8 @@
 <svelte:options namespace="svg" />
 
 <script>
+	import Speech from './Speech.svelte';
+
 	// A nod to Seinfeld's Festivus (December 23rd): a bare aluminium pole stands
 	// by the door, no tinsel. When `active` Frank Costanza (George's father) pops up at the window,
 	// "A Festivus for the rest of us!", then the Airing of Grievances.
@@ -9,16 +11,6 @@
 	let { pole, win, active = false } = $props();
 	const uid = $props.id();
 </script>
-
-{#snippet bubble(lines, w)}
-	<path
-		d={`M${-w / 2},0H${w / 2}Q${w / 2 + 3},0 ${w / 2 + 3},3V${lines.length * 7 + 3}Q${w / 2 + 3},${lines.length * 7 + 6} ${w / 2},${lines.length * 7 + 6}H4L0,${lines.length * 7 + 10}L-1,${lines.length * 7 + 6}H${-w / 2}Q${-w / 2 - 3},${lines.length * 7 + 6} ${-w / 2 - 3},${lines.length * 7 + 3}V3Q${-w / 2 - 3},0 ${-w / 2},0Z`}
-		class="speech"
-	/>
-	{#each lines as line, i (i)}
-		<text x="0" y={8 + i * 7} text-anchor="middle" class="txt">{line}</text>
-	{/each}
-{/snippet}
 
 <g aria-hidden="true" class:active>
 	<!-- the Festivus pole: plain aluminium on a little stand, with a glint -->
@@ -68,9 +60,9 @@
 				</g>
 			</g>
 		</g>
-		<g transform={`translate(0,${-win.wh / 2 - 26})`}>
-			<g class="say one">{@render bubble(['A Festivus', 'for the rest of us!'], 56)}</g>
-			<g class="say two">{@render bubble(['I got a lot of problems', 'with you people!'], 70)}</g>
+		<g transform={`translate(0,${-win.wh / 2 - 2})`}>
+			<g class="say one"><Speech lines={['A Festivus', 'for the rest of us!']} /></g>
+			<g class="say two"><Speech lines={['I got a lot of problems', 'with you people!']} /></g>
 		</g>
 	</g>
 </g>
@@ -212,17 +204,6 @@
 		to {
 			transform: rotate(10deg);
 		}
-	}
-	.speech {
-		fill: #fffbf3;
-		stroke: rgb(0 0 0 / 0.15);
-		stroke-width: 0.5;
-	}
-	.txt {
-		font-family: var(--font-secondary);
-		font-size: 5.2px;
-		font-weight: 700;
-		fill: #0f1f38;
 	}
 	.say {
 		opacity: 0;

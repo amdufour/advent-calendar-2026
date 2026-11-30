@@ -32,15 +32,16 @@
 		21: 'cat',
 		11: 'dog',
 		6: 'hi',
-		3: 'child',
-		4: 'car',
+		3: 'car',
 		19: 'tongue',
 		17: 'lights',
 		23: 'festivus',
 		20: 'grinch',
 		8: 'gremlins',
 		15: 'elf',
-		1: 'nightmare'
+		1: 'nightmare',
+		2: 'diehard',
+		4: 'love'
 	};
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const FOUNTAIN_DAY = 18; // hover → the fountain pours

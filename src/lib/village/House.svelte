@@ -7,7 +7,6 @@
 	import Cat from './eggs/Cat.svelte';
 	import Dog from './eggs/Dog.svelte';
 	import Greeter from './eggs/Greeter.svelte';
-	import Child from './eggs/Child.svelte';
 	import NotYet from './eggs/NotYet.svelte';
 	import PizzaCar from './eggs/PizzaCar.svelte';
 	import TongueLamp from './eggs/TongueLamp.svelte';
@@ -17,6 +16,8 @@
 	import Elf from './eggs/Elf.svelte';
 	import Festivus from './eggs/Festivus.svelte';
 	import Nightmare from './eggs/Nightmare.svelte';
+	import DieHard from './eggs/DieHard.svelte';
+	import LoveActually from './eggs/LoveActually.svelte';
 
 	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
 	let {
@@ -24,7 +25,7 @@
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: cat, dog, hi, child, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare
+		egg = null, // easter egg on this house: cat, dog, hi, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love
 		hovered = false,
 		onhover,
 		shoe = false, // St Nicholas: a boot on the windowsill, filled with treats once open
@@ -263,6 +264,23 @@
 		}));
 	});
 
+	// Easter egg (Die Hard): a hose reel on the roof; he swings off the right-hand
+	// corner (over the neighbour drawn underneath) into a window one floor below the top
+	const dieHard = $derived.by(() => {
+		if (egg !== 'diehard') return null;
+		const lift = houseSnow > 0 ? 1 + 3 * houseSnow : 0;
+		const at = (x) => ({ x, y: roofTopAt(x) - lift });
+		const cx = cols.at(-1);
+		const cy = floorsY[Math.max(0, house.floors - 2)];
+		return {
+			reel: at(w * 0.2),
+			pivot: { x: w + 1, y: roofTopAt(w) - lift },
+			stand: at(w - 11),
+			win: { cx, cy, ww: win[0], wh: win[1] },
+			glass: windowPath(shape, cx, cy)
+		};
+	});
+
 	// Where the "Not yet!" lady appears: at the door, or (when houses in front hide
 	// the door, and always on house 24) at a window one floor up
 	const nopeSpot = $derived.by(() => {
@@ -498,15 +516,13 @@
 				</g>
 			{/if}
 
-			{#if egg === 'child' && unlocked}
-				<!-- easter egg: a child drawing on the glass -->
-				<Child cx={cols[Math.floor(perFloor / 2)]} cy={floorsY[0]} h={win[1]} active={hovered} />
-			{/if}
-
 			<!-- door -->
 			{#if egg === 'hi' && unlocked}
 				<!-- easter egg: the door opens and someone says hi -->
 				<g transform={`translate(${w / 2},0)`}><Greeter active={hovered} /></g>
+			{:else if egg === 'love' && unlocked}
+				<!-- easter egg (Love Actually): cue cards at the door -->
+				<g transform={`translate(${w / 2},0)`}><LoveActually active={hovered} side={freeSide} /></g>
 			{:else if egg === 'elf'}
 				<!-- easter egg (Elf): a revolving door that takes an elf for a spin -->
 				<g transform={`translate(${w / 2},0)`}><Elf active={hovered && unlocked} /></g>
@@ -620,6 +636,11 @@
 			{:else}
 				<g transform={`translate(${w / 2},0)`}><NotYet /></g>
 			{/if}
+		{/if}
+
+		{#if dieHard}
+			<!-- easter egg (Die Hard): off the roof on a fire hose and through a window -->
+			<DieHard {...dieHard} active={hovered && unlocked} />
 		{/if}
 
 		{#if egg === 'cat'}

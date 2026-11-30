@@ -1,10 +1,11 @@
 // One row per advent door. Source: "Good News 2026 Advent Calendar.xlsx".
 // `change` is a signed percentage (null when not applicable).
+// `source` ({ label, url }) is shown at the bottom of the door's page.
 // Reserve rows (R1, R2) are kept for later but excluded from the village.
 
 export const YEAR = 2026;
 
-/** @type {Array<{door:number|string, day:number|null, moment?:string, theme:string, subject:string, headline:string, caution?:string, kind:string, change:number|null, changePeriod?:string, scope:string, seriesStart:number|null, goal?:string, measure:string, certainty:string, sourceType:string, cluster?:string}>} */
+/** @type {Array<{door:number|string, day:number|null, moment?:string, theme:string, subject:string, headline:string, caution?:string, kind:string, change:number|null, changePeriod?:string, scope:string, seriesStart:number|null, goal?:string, measure:string, certainty:string, sourceType:string, cluster?:string, source?:{label:string, url:string}}>} */
 export const DOORS = [
 	{
 		door: 1,
@@ -479,15 +480,34 @@ export function isToday(door, today) {
 	return today.getFullYear() === YEAR && today.getMonth() === 11 && today.getDate() === door.day;
 }
 
-/** Today's date. In development only, overridable with ?date=2026-12-09 for previewing. */
-export function resolveToday(url) {
+/** In development only, a ?date=2026-12-09 override for previewing (local midnight), else null. */
+function devDateOverride(url) {
 	const override = import.meta.env.DEV ? url?.searchParams?.get('date') : null;
 	if (override && /^\d{4}-\d{2}-\d{2}$/.test(override)) {
 		const [y, m, d] = override.split('-').map(Number);
 		return new Date(y, m - 1, d);
 	}
+	return null;
+}
+
+/** Today's date. In development only, overridable with ?date=2026-12-09 for previewing. */
+export function resolveToday(url) {
+	const override = devDateOverride(url);
+	if (override) return override;
 	const now = new Date();
 	return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+/**
+ * Server-side gate: may the server send this door's content yet?
+ * The server doesn't know the visitor's time zone, so a door is released once its
+ * day has started anywhere on Earth (UTC+14, Kiritimati). The page then still waits
+ * for the visitor's own local date before showing it.
+ */
+export function isReleased(door, url) {
+	const override = devDateOverride(url);
+	if (override) return isUnlocked(door, override);
+	return Date.now() >= Date.UTC(YEAR, 11, door.day) - 14 * 3600 * 1000;
 }
 
 /** How far through the calendar we are: 0 up to Dec 1, 1 from Dec 24 on. */
