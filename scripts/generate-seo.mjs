@@ -12,7 +12,7 @@ const __dirname = path.dirname(__filename);
 const STATIC_DIR = path.join(__dirname, '../static');
 
 // Configure your production site URL here or via env
-const SITE_URL = process.env.SITE_URL || 'https://chezvoila.com/';
+const SITE_URL = process.env.SITE_URL || 'https://annemariedufour.com/';
 
 async function ensureStaticDir() {
 	await fs.mkdir(STATIC_DIR, { recursive: true });
