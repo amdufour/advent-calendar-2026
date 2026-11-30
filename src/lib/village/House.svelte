@@ -18,7 +18,7 @@
 	import Festivus from './eggs/Festivus.svelte';
 	import Nightmare from './eggs/Nightmare.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, openable?: boolean, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
@@ -33,6 +33,9 @@
 		nopeUp = false, // "Not yet!" lady at the first upper floor window instead
 		brownout = false, // the light-show house next door is draining the power: windows flicker
 		unlocked, // looks open (at the date shown)
+		wake = null, // page-load intro: ms before this house's ground floor lights up
+		floorStep = 100, // page-load intro: ms between one floor lighting up and the next
+		wreathAt = null, // page-load intro: ms before today's wreath pops in
 		openable = unlocked, // really open today, so it can be clicked even when the village shows an earlier date
 		today,
 		href
@@ -305,15 +308,33 @@
 	);
 </script>
 
-{#snippet windowAt(cx, cy, boxed)}
+{#snippet windowAt(cx, cy, boxed, level)}
 	{@const [ww, wh] = win}
 	{#if unlocked}
 		<!-- warm light spilling out onto the wall -->
-		<ellipse {cx} {cy} rx={ww * 1.7} ry={wh * 1.3} fill="url(#window-glow)" class="spill" />
+		<ellipse
+			{cx}
+			{cy}
+			rx={ww * 1.7}
+			ry={wh * 1.3}
+			fill="url(#window-glow)"
+			class="spill"
+			style:--lit={`${(wake ?? 0) + level * floorStep}ms`}
+		/>
 		<!-- open shutters swung to each side -->
-		<rect x={cx - ww / 2 - ww / 2 - 1} y={cy - wh / 2} width={ww / 2} height={wh} class="shutter" />
-		<rect x={cx + ww / 2 + 1} y={cy - wh / 2} width={ww / 2} height={wh} class="shutter" />
-		<path d={windowPath(shape, cx, cy)} class="glass" />
+		<rect
+			x={cx - ww / 2 - ww / 2 - 1}
+			y={cy - wh / 2}
+			width={ww / 2}
+			height={wh}
+			class="shutter side"
+		/>
+		<rect x={cx + ww / 2 + 1} y={cy - wh / 2} width={ww / 2} height={wh} class="shutter side" />
+		<path
+			d={windowPath(shape, cx, cy)}
+			class="glass"
+			style:--lit={`${(wake ?? 0) + level * floorStep}ms`}
+		/>
 	{:else}
 		<path d={windowPath(shape, cx, cy)} class="shutter" />
 		<path d={windowPath(shape, cx, cy)} fill="url(#slats)" />
@@ -337,7 +358,7 @@
 			width={ww / 2 + 0.8}
 			height={t + 0.4}
 			rx={t / 2}
-			class="snow"
+			class="snow side"
 		/>
 		<rect
 			x={cx + ww / 2 + 0.6}
@@ -345,7 +366,7 @@
 			width={ww / 2 + 0.8}
 			height={t + 0.4}
 			rx={t / 2}
-			class="snow"
+			class="snow side"
 		/>
 	{:else}
 		<rect
@@ -376,6 +397,10 @@
 	class="house"
 	class:unlocked
 	class:openable
+	class:waking={wake != null && unlocked}
+	style:--wake={`${wake ?? 0}ms`}
+	style:--step={`${floorStep}ms`}
+	style:--floors={house.floors + 1}
 	class:hovered
 	class:locked={!unlocked}
 	role={openable ? 'link' : 'img'}
@@ -414,13 +439,13 @@
 			<!-- upper floors -->
 			{#each floorsY as cy, fi (fi)}
 				{#each cols as cx, ci (ci)}
-					{@render windowAt(cx, cy, hasBox(fi, ci))}
+					{@render windowAt(cx, cy, hasBox(fi, ci), fi + 1)}
 				{/each}
 			{/each}
 
 			<!-- ground floor -->
 			{#each groundWins as cx, gi (gi)}
-				{@render windowAt(cx, groundY, false)}
+				{@render windowAt(cx, groundY, false, 0)}
 			{/each}
 
 			{#if egg === 'gremlins' && unlocked}
@@ -546,11 +571,6 @@
 				<!-- easter egg: a dog that chases its ball when the house is hovered -->
 				<g transform={`translate(${w * 0.5},-1)`}><Dog active={hovered} span={w * 0.32} /></g>
 			{/if}
-			{#if today}
-				<circle cx={w / 2} cy="-17" r="9" class="glow" />
-				<circle cx={w / 2} cy="-17" r="5" class="wreath" />
-				<path d={`M${w / 2 - 3},-12.5l3,-2l3,2l-1,2.5l-2,-1.5l-2,1.5Z`} class="bow" />
-			{/if}
 		</g>
 
 		<!-- snow on the roof: outside the darkening so it stays bright on unopened houses -->
@@ -566,6 +586,26 @@
 			{#each groundWins as cx, gi (gi)}
 				{@render windowSnow(cx, groundY, false)}
 			{/each}
+		{/if}
+
+		{#if today}
+			<!-- today's house: a big wreath at the top (in the gable, on the dome or
+			     hanging on the parapet), so it shows even when the door is hidden -->
+			<g
+				transform={`translate(${w / 2},${roof.shape === 'flat' ? -wallH - roof.h / 2 - 1 : -wallH - roof.h * 0.42})`}
+			>
+				<g class="wreath-pop" class:intro={wreathAt != null} style:--at={`${wreathAt ?? 0}ms`}>
+					<circle r="16" class="glow" />
+					<circle r="7.4" class="wreath" />
+					<circle r="7.4" class="wreath-light" />
+					{#each [[-4.6, -5.4], [5.6, -3.6], [-6.4, 2.6], [3.4, 6.2], [0.6, -7.4]] as [bx, by], i (i)}
+						<circle cx={bx} cy={by} r="1.1" class="berry" />
+					{/each}
+					<path d="M0,6.6l-4.4,-2.6v5.6ZM0,6.6l4.4,-2.6v5.6Z" class="bow" />
+					<path d="M-0.6,7.4l-2.4,5h1.8l1.2,-3.4ZM0.6,7.4l2.4,5h-1.8l-1.2,-3.4Z" class="bow" />
+					<circle cy="6.6" r="1.3" class="bow" />
+				</g>
+			</g>
 		{/if}
 
 		{#if egg === 'lights'}
@@ -789,15 +829,80 @@
 	.wreath {
 		fill: none;
 		stroke: #2f6b3a;
-		stroke-width: 2.6;
+		stroke-width: 3.8;
+	}
+	.wreath-light {
+		fill: none;
+		stroke: #4f8f4a;
+		stroke-width: 1.4;
+		stroke-dasharray: 2 2.6;
+	}
+	.berry {
+		fill: #e23b3b;
 	}
 	.bow {
-		fill: #d36135;
+		fill: #e23b3b;
 	}
 	.glow {
-		fill: #e6aa68;
-		opacity: 0.45;
+		fill: #ffd166;
+		opacity: 0.4;
 		animation: pulse 2.4s ease-in-out infinite;
+	}
+	/* page-load intro: the wreath pops in last */
+	.wreath-pop.intro {
+		animation: wreath-pop 750ms cubic-bezier(0.3, 1.6, 0.5, 1) var(--at) both;
+	}
+	@keyframes wreath-pop {
+		from {
+			transform: scale(0);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	/* page-load intro: each open house starts dark with its windows unlit; then
+	   the lights snap on one floor at a time, ground floor first (--lit), as if
+	   someone were walking upstairs flicking the switches, and the house
+	   brightens over that time */
+	.waking .paint {
+		animation: paint-wake calc(var(--floors) * var(--step)) ease-out var(--wake) both;
+	}
+	@keyframes paint-wake {
+		from {
+			filter: brightness(0.5) saturate(0.7);
+		}
+		to {
+			filter: brightness(1.06);
+		}
+	}
+	.waking .glass {
+		animation: switch-on 160ms linear var(--lit) both;
+	}
+	@keyframes switch-on {
+		0%,
+		30% {
+			fill: #3d3239;
+		}
+		45% {
+			fill: #f9dcb3;
+		}
+		60% {
+			fill: #8a7a6a;
+		}
+		100% {
+			fill: #f9dcb3;
+		}
+	}
+	.waking .spill {
+		animation: fade-in 250ms ease-out calc(var(--lit) + 60ms) both;
+	}
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
 	}
 	@keyframes pulse {
 		50% {

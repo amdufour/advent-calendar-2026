@@ -81,11 +81,11 @@
 		</g>
 	{:else if prop.kind === 'lamp'}
 		<!-- street lamp with a warm glow -->
-		<circle cx="0" cy="-29" r="11" fill="url(#window-glow)" />
+		<circle cx="0" cy="-29" r="11" fill="url(#window-glow)" class="glowing" />
 		<rect x="-1" y="-26" width="2" height="26" class="iron" />
 		<rect x="-3" y="-1.5" width="6" height="1.5" class="iron" />
 		<path d="M-3.5,-26H3.5L2.5,-32H-2.5Z" class="iron" />
-		<rect x="-2" y="-31" width="4" height="4" class="flame" />
+		<rect x="-2" y="-31" width="4" height="4" class="flame glowing" />
 		{#if snow > 0}
 			<ellipse cx="0" cy="-32.3" rx="3.2" ry={cap * 0.4} class="snow" />
 		{/if}
@@ -107,12 +107,12 @@
 		<path d="M0,-25L-6,-12H6Z" class="needles-light" />
 		{#each [[-3, -8, 0], [3, -10, 1], [-1, -15, 2], [2, -6, 3], [-5, -5, 5], [1, -19, 4]] as [bx, by, ci], i (i)}
 			{#if lit}
-				<circle cx={bx} cy={by} r="3" fill={PALETTE[ci]} opacity="0.3" />
+				<circle cx={bx} cy={by} r="3" fill={PALETTE[ci]} fill-opacity="0.3" class="glowing" />
 			{/if}
 			<circle cx={bx} cy={by} r="1.3" fill={PALETTE[ci]} class="bauble" class:unlit={!lit} />
 		{/each}
 		{#if lit}
-			<circle cx="0" cy="-26" r="6" fill="#ffd166" opacity="0.3" />
+			<circle cx="0" cy="-26" r="6" fill="#ffd166" fill-opacity="0.3" class="glowing" />
 		{/if}
 		<path
 			d="M0,-29.5L1,-26.8L3.8,-26.8L1.5,-25.2L2.4,-22.6L0,-24.2L-2.4,-22.6L-1.5,-25.2L-3.8,-26.8L-1,-26.8Z"

@@ -248,6 +248,39 @@
 	};
 
 	const themes = Object.entries(THEME_COLORS);
+
+	// Page-load intro, on every load: the open houses wake up in calendar order
+	// (shutters open, lights on), then the street lamps, string lights and
+	// decorated trees flicker on, then today's wreath pops in. Skipped with
+	// reduced motion; never blocks hovering or clicking.
+	let intro = $state(false);
+	onMount(() => {
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) intro = true;
+	});
+	const INTRO_START = 1300; // 1s pause, then the first house wakes
+	// one house at a time in calendar order, one floor at a time within each
+	// house; the per-floor step shrinks when many floors are lit (~3s in all)
+	const introPlan = $derived.by(() => {
+		const open = scene.houses.filter((h) => h.d.day <= shownDay).sort((a, b) => a.d.day - b.d.day);
+		const floors = open.reduce((n, h) => n + h.floors + 1, 0);
+		const step = Math.max(45, Math.min(120, 3000 / Math.max(1, floors)));
+		/** @type {Record<number, number>} */
+		const wakeAt = {};
+		let t = INTRO_START;
+		for (const h of open) {
+			wakeAt[h.d.day] = t;
+			t += (h.floors + 1) * step + step / 2; // a short beat between houses
+		}
+		return { wakeAt, step, end: t };
+	});
+	const lampsAt = $derived(introPlan.end + 300);
+	const wreathAt = $derived(lampsAt + 800);
+	// when everything has played, drop the intro classes (end states match the normal look)
+	$effect(() => {
+		if (!intro) return;
+		const t = setTimeout(() => (intro = false), wreathAt + 900);
+		return () => clearTimeout(t);
+	});
 </script>
 
 <svelte:window
@@ -308,6 +341,8 @@
 			bind:clientWidth={stageW}
 			style:--aspect={scene.width / scene.height}
 			class:fit={profile !== 'phone'}
+			class:waking={intro}
+			style:--lamps-at={`${lampsAt}ms`}
 		>
 			<svg
 				viewBox={`0 0 ${scene.width} ${scene.height}`}
@@ -414,8 +449,15 @@
 						class="wire"
 					/>
 					{#each bulbs(l) as [bx, by], j (j)}
-						<circle cx={bx} cy={by} r="3.2" fill={LIGHTS[j % LIGHTS.length]} opacity="0.25" />
-						<circle cx={bx} cy={by} r="1.5" fill={LIGHTS[j % LIGHTS.length]} />
+						<circle
+							cx={bx}
+							cy={by}
+							r="3.2"
+							fill={LIGHTS[j % LIGHTS.length]}
+							fill-opacity="0.25"
+							class="glowing"
+						/>
+						<circle cx={bx} cy={by} r="1.5" fill={LIGHTS[j % LIGHTS.length]} class="glowing" />
 					{/each}
 				{/each}
 
@@ -440,6 +482,9 @@
 							nopeUp={h.d.day === 24}
 							onhover={(day) => (hoverDay = day)}
 							unlocked={today ? isUnlocked(h.d, today) : false}
+							wake={intro ? (introPlan.wakeAt[h.d.day] ?? null) : null}
+							floorStep={introPlan.step}
+							wreathAt={intro ? wreathAt : null}
 							openable={realToday ? isUnlocked(h.d, realToday) : false}
 							today={today ? isToday(h.d, today) : false}
 							href={resolve('/day/[door]', { door: String(h.d.day) })}
@@ -586,6 +631,30 @@
 	}
 	.shift {
 		transition: transform 600ms ease;
+	}
+	/* page-load intro: lamps, string lights and decorated trees flicker on */
+	.waking :global(.glowing) {
+		animation: flicker-on 900ms linear var(--lamps-at) backwards;
+	}
+	@keyframes flicker-on {
+		0% {
+			opacity: 0;
+		}
+		20% {
+			opacity: 0.9;
+		}
+		30% {
+			opacity: 0.1;
+		}
+		50% {
+			opacity: 1;
+		}
+		60% {
+			opacity: 0.3;
+		}
+		100% {
+			opacity: 1;
+		}
 	}
 	.ground-snow {
 		fill: #f4f7fb;

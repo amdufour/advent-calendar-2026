@@ -8,7 +8,7 @@
 
 <g class="yard" class:active style:--span={`${span}px`} aria-hidden="true">
 	<g class="ball">
-		<circle cx="0" cy="-2" r="2" fill="#F87575" />
+		<circle cx="0" cy="-2" r="2" fill="#ffd166" stroke="#c99a2e" stroke-width="0.3" />
 		<path d="M-2,-2H2" stroke="#fff" stroke-width="0.5" />
 	</g>
 	<g class="dog">

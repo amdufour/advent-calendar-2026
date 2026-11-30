@@ -479,9 +479,9 @@ export function isToday(door, today) {
 	return today.getFullYear() === YEAR && today.getMonth() === 11 && today.getDate() === door.day;
 }
 
-/** Today's date, overridable with ?date=2026-12-09 for previewing. */
+/** Today's date. In development only, overridable with ?date=2026-12-09 for previewing. */
 export function resolveToday(url) {
-	const override = url?.searchParams?.get('date');
+	const override = import.meta.env.DEV ? url?.searchParams?.get('date') : null;
 	if (override && /^\d{4}-\d{2}-\d{2}$/.test(override)) {
 		const [y, m, d] = override.split('-').map(Number);
 		return new Date(y, m - 1, d);
