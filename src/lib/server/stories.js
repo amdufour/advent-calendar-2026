@@ -3,14 +3,14 @@
 // read early in the site's JavaScript. Pages get a story through their server load,
 // and only once the door is released (see isReleased in doors.js).
 // Source: "Good News 2026 Advent Calendar.xlsx".
-// `source` ({ label, url }) is shown at the bottom of the door's page.
+// `source` ({ label, url }, or a list of them) is shown at the bottom of the door's page.
 // In `headline`, [words](--css-colour-variable) show as a pill in that colour, to match the
 // chart, e.g. [renewables](--color-pistachio). Text is dark unless a second variable sets it:
 // [coal](--color-mauve-dark --ink).
 
 import { DOORS, isReleased } from '#lib/data/doors.js';
 
-/** @type {Record<number, {subject: string, headline: string, caution?: string, changePeriod?: string, goal?: string, sourceType: string, cluster?: string, source?: {label: string, url: string}}>} */
+/** @type {Record<number, {subject: string, headline: string, caution?: string, changePeriod?: string, goal?: string, sourceType: string, cluster?: string, source?: {label: string, url: string} | {label: string, url: string}[]}>} */
 export const STORIES = {
 	1: {
 		subject: 'Renewables overtake coal',
@@ -27,13 +27,35 @@ export const STORIES = {
 		}
 	},
 	2: {
-		subject: 'Child marriage falling in Ethiopia',
-		headline: 'Married before 18: 40% (2016) → 32% (2025)',
+		subject: 'Child marriage keeps falling',
+		headline: 'The percentage of women married before 18 fell from 22% (2015) to 18.5% (2025).',
 		caution: 'The 2025 value comes from a UNICEF press release; confirm the underlying survey.',
 		changePeriod: '2016 → 2025',
 		goal: 'End child marriage by 2030 (SDG 5.3)',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Women & girls'
+		cluster: 'Women & girls',
+		source: [
+			{
+				label: 'Our World in Data',
+				url: 'https://ourworldindata.org/grapher/women-married-by-age-18?tab=line&tableFilter=all'
+			},
+			{
+				label: 'UN SDG Global Database (UNICEF estimates, world)',
+				url: 'https://unstats.un.org/sdgs/dataportal/database'
+			},
+			{
+				label: 'UNICEF Ethiopia (2025 figure)',
+				url: 'https://www.unicef.org/ethiopia/press-releases/ethiopia-advances-efforts-end-child-marriage'
+			},
+			{
+				label: 'UNICEF Nepal (MICS 2024–25)',
+				url: 'https://www.unicef.org/nepal/press-releases/nepal-makes-significant-progress-reducing-child-marriage-girls-poorest-households'
+			},
+			{
+				label: 'OneIndia (India NFHS-6, 2023–24)',
+				url: 'https://www.oneindia.com/india/child-marriage-rate-drops-in-india-national-family-health-survey-8103343.html'
+			}
+		]
 	},
 	3: {
 		subject: 'Trachoma eliminated in more countries',

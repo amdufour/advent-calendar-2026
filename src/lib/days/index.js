@@ -3,5 +3,6 @@
 
 /** @type {Record<number, () => Promise<{ default: import('svelte').Component }>>} */
 export const DAYS = {
-	1: () => import('./day1/Day1.svelte')
+	1: () => import('./day1/Day1.svelte'),
+	2: () => import('./day2/Day2.svelte')
 };

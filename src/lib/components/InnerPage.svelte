@@ -12,11 +12,14 @@
 	 * @type {{
 	 *   title: string,
 	 *   description?: string,
-	 *   source?: { label: string, url: string } | null,
+	 *   source?: { label: string, url: string } | { label: string, url: string }[] | null,
 	 *   children?: import('svelte').Snippet
 	 * }}
 	 */
 	const { title, description, source = null, children } = $props();
+
+	// one source or several, shown at the bottom
+	const sources = $derived(source ? [source].flat() : []);
 
 	// Description markup: [words](--colour-variable) becomes a pill in that colour, so a
 	// headline can name what the chart shows in the chart's colours. Rendered as text only.
@@ -80,14 +83,15 @@
 		<div class="flex min-h-0 flex-1 flex-col">{@render children()}</div>
 	{/if}
 
-	{#if source}
+	{#if sources.length}
 		<footer class="border-t border-current/15 pt-4 text-sm">
-			Source:
-			<!-- external URL: nothing for resolve() to do -->
-			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-			<a href={source.url} target="_blank" rel="noopener noreferrer" class="underline">
-				{source.label}
-			</a>
+			{sources.length > 1 ? 'Sources:' : 'Source:'}
+			{#each sources as s, i (s.url)}
+				{#if i > 0}<span aria-hidden="true">&nbsp;·</span>{/if}
+				<!-- external URL: nothing for resolve() to do -->
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={s.url} target="_blank" rel="noopener noreferrer" class="underline">{s.label}</a>
+			{/each}
 		</footer>
 	{/if}
 </article>
