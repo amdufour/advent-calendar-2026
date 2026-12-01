@@ -749,7 +749,7 @@
 		transition: filter 400ms ease;
 	}
 	.locked .paint {
-		filter: brightness(0.5) saturate(0.7);
+		filter: brightness(0.32) saturate(0.6);
 	}
 	.unlocked .paint {
 		filter: brightness(1.06);
@@ -944,7 +944,7 @@
 	}
 	@keyframes paint-wake {
 		from {
-			filter: brightness(0.5) saturate(0.7);
+			filter: brightness(0.32) saturate(0.6);
 		}
 		to {
 			filter: brightness(1.06);

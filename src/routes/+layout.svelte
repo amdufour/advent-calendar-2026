@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { LANGUAGES, DEFAULT_LANG } from '#lib/config/i18n.js';
+	import AiDisclaimer from '#lib/components/AiDisclaimer.svelte';
 
 	// Get both `data` (from route load) and `children`
 	const { data, children } = $props();
@@ -88,6 +89,21 @@
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<main class="p-6">
-	{@render children()}
-</main>
+<!-- the wrapper anchors the footer to the bottom of the page, not of the first screen -->
+<div class="relative">
+	<main class="p-6">
+		{@render children()}
+	</main>
+
+	<!-- bottom-right corner, over the village's ground; on phones the date slider is fixed
+	     at the bottom of the screen, so the link sits in the flow below the village instead -->
+	<footer
+		class="relative z-10 px-6 pt-6 pb-6 text-center font-secondary text-sm text-[#f3efe6] min-[641px]:absolute min-[641px]:right-3 min-[641px]:bottom-3 min-[641px]:p-0"
+	>
+		<span
+			class="inline-block rounded-full border border-[#f3efe6]/15 bg-[#0f1f38]/70 px-2.5 py-1 backdrop-blur-sm"
+		>
+			<AiDisclaimer />
+		</span>
+	</footer>
+</div>

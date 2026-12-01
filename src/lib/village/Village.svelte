@@ -228,7 +228,16 @@
 		const bird = perch ? { x: perch.x, y: -perch.base - perch.h * 0.94 + 1 } : null;
 		// wolf: in the right-hand trees, out past the snowman (at rowR + 28)
 		const room = to - rowR;
-		const wolfX = room > 50 ? rowR + Math.min(105, Math.max(room / 2, room - 40)) : null;
+		// ...and clear of the "How AI was used" link in the bottom-right corner (~165px wide
+		// on screen, plus the wolf's half-width). It must also clear the snowman (at rowR + 28,
+		// ~27 units to the tip of its stick arms; the wolf reaches ~13 to its left, + a gap),
+		// so at least rowR + 72; if there's no room for that, no wolf.
+		const linkEdge = viewportW > 640 ? to - 165 / scale - 22 : to;
+		const wolfAt = Math.max(
+			rowR + 72,
+			Math.min(rowR + Math.min(105, Math.max(room / 2, room - 40)), linkEdge)
+		);
+		const wolfX = room > 50 && wolfAt <= linkEdge && wolfAt + 22 <= to ? wolfAt : null;
 		// snowball fight: two kids in front of the left-hand trees, next to house 1
 		const roomL = rowL - from;
 		const kids =
@@ -249,12 +258,33 @@
 		);
 		return { from, wu, trees, rowL, rowR, to, bird, wolfX, kids, snowmanX, saplings };
 	});
-	// on hover over the right-hand trees, those near the wolf part to let it through
-	const treeShift = (t) => {
-		if (forestHover !== 'right' || forest.wolfX == null) return 0;
-		const dx = t.x - forest.wolfX;
-		return Math.abs(dx) < 45 ? Math.sign(dx || 1) * 12 : 0;
-	};
+	// On hover over the right-hand trees, those near the wolf part to let it through.
+	// Only the front trees are drawn over the wolf. The two nearest on each side part
+	// together, far enough that the nearest one's lower branches (full width w) clear the
+	// wolf: ~13 units to its left, ~22 to its right (the tail). Always at least a little nudge.
+	const WOLF_LEFT = 13;
+	const WOLF_RIGHT = 22;
+	const wolfParting = $derived.by(() => {
+		// shift per tree, by its index in forest.trees
+		const shifts = forest.trees.map(() => 0);
+		if (forest.wolfX == null) return shifts;
+		const front = forest.trees.filter((t) => t.depth === 0);
+		const sides = [
+			{ dir: -1, reach: WOLF_LEFT, trees: front.filter((t) => t.x < forest.wolfX) },
+			{ dir: 1, reach: WOLF_RIGHT, trees: front.filter((t) => t.x >= forest.wolfX) }
+		];
+		for (const { dir, reach, trees } of sides) {
+			const near = trees
+				.sort((a, b) => Math.abs(a.x - forest.wolfX) - Math.abs(b.x - forest.wolfX))
+				.slice(0, 2);
+			if (!near.length) continue;
+			const clear = near[0].w / 2 + reach - Math.abs(near[0].x - forest.wolfX);
+			const shift = dir * Math.max(8, clear);
+			for (const t of near) shifts[forest.trees.indexOf(t)] = shift;
+		}
+		return shifts;
+	});
+	const treeShift = (t) => (forestHover === 'right' ? wolfParting[forest.trees.indexOf(t)] : 0);
 
 	const themes = Object.entries(THEME_COLORS);
 
@@ -787,7 +817,6 @@
 	}
 	h1 {
 		margin: 5px 0 12px;
-		font-size: clamp(24px, 3.2vw, 52px);
 		font-weight: 800;
 		line-height: 1.1;
 	}
