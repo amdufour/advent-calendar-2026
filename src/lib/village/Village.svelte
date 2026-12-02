@@ -1,3 +1,8 @@
+<script module>
+	// set once the page-load intro has played; lasts until a full reload
+	let introPlayed = false;
+</script>
+
 <script>
 	import { SvelteSet } from 'svelte/reactivity';
 	import { onMount, untrack } from 'svelte';
@@ -310,12 +315,15 @@
 
 	const themes = Object.entries(THEME_COLORS);
 
-	// Page-load intro, on every load: the open houses wake up in calendar order
-	// (shutters open, lights on), then the street lamps, string lights and
-	// decorated trees flicker on, then today's wreath pops in. Skipped with
-	// reduced motion; never blocks hovering or clicking.
+	// Page-load intro: the open houses wake up in calendar order (shutters open,
+	// lights on), then the street lamps, string lights and decorated trees
+	// flicker on, then today's wreath pops in. Only once per page load: coming
+	// back from a day page shows the village already lit. Skipped with reduced
+	// motion; never blocks hovering or clicking.
 	let intro = $state(false);
 	onMount(() => {
+		if (introPlayed) return;
+		introPlayed = true;
 		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) intro = true;
 	});
 	const INTRO_START = 1300; // 1s pause, then the first house wakes

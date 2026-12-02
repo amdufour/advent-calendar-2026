@@ -8,6 +8,7 @@
 	import Dog from './eggs/Dog.svelte';
 	import NotYet from './eggs/NotYet.svelte';
 	import PizzaCar from './eggs/PizzaCar.svelte';
+	import WetBandits from './eggs/WetBandits.svelte';
 	import TongueLamp from './eggs/TongueLamp.svelte';
 	import LightShow from './eggs/LightShow.svelte';
 	import Grinch from './eggs/Grinch.svelte';
@@ -501,6 +502,18 @@
 				{@render windowAt(cx, groundY, false, 0)}
 			{/each}
 
+			{#if egg === 'car' && unlocked}
+				<!-- easter egg (Home Alone): the burglars creep past the first-floor windows -->
+				<WetBandits
+					wins={cols}
+					cy={floorsY[0]}
+					ww={win[0]}
+					wh={win[1]}
+					glass={cols.map((cx) => windowPath(shape, cx, floorsY[0]))}
+					active={play}
+				/>
+			{/if}
+
 			{#if egg === 'gremlins' && unlocked}
 				<!-- easter egg (Gremlins): creatures pop up in the windows -->
 				<Gremlins wins={gremlinWins} wh={win[1]} active={play} />
@@ -774,7 +787,7 @@
 	}
 	/* playing its easter egg: the house grows from its base so it's easier to see */
 	.body.zoom {
-		--zoom: 1.3;
+		--zoom: 1.5;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.body {
