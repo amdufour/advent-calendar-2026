@@ -149,11 +149,33 @@
 		return { ...c, dir: Math.sign(dx) || 1, dist: Math.max(60, Math.abs(dx) + 10) };
 	};
 
-	const drawOrder = $derived(
+	const depthOrder = $derived(
 		[
 			...scene.houses.map((h) => ({ key: `h${h.d.day}`, base: h.base, z: h.z, house: h })),
 			...scenery.carts.map((c, i) => ({ key: `c${i}`, base: c.base, z: 0, cart: c }))
 		].sort((a, b) => b.base - a.base || a.z - b.z)
+	);
+	// while a house plays its own easter egg it grows and comes to the front
+	const zoomDay = $derived(
+		hoverDay != null && HOUSE_EGGS[hoverDay] && plays(hoverDay) ? hoverDay : null
+	);
+	// it comes to the front at once, but only goes back once it has shrunk again (400ms)
+	/** @type {number | null} */
+	let frontDay = $state(null);
+	let backTimer;
+	$effect(() => {
+		const day = zoomDay;
+		clearTimeout(backTimer);
+		if (day != null) frontDay = day;
+		else backTimer = setTimeout(() => (frontDay = null), 420);
+	});
+	const drawOrder = $derived(
+		frontDay == null
+			? depthOrder
+			: [
+					...depthOrder.filter((i) => i.house?.d.day !== frontDay),
+					...depthOrder.filter((i) => i.house?.d.day === frontDay)
+				]
 	);
 
 	// Is a point (scene coords) hidden behind a house drawn after `day`'s house?
@@ -168,7 +190,7 @@
 		return top - o.roof.h * Math.sqrt(Math.max(0, 1 - (t / half) ** 2));
 	}
 	const inFront = $derived.by(() => {
-		const order = drawOrder.filter((i) => i.house).map((i) => i.house);
+		const order = depthOrder.filter((i) => i.house).map((i) => i.house);
 		return Object.fromEntries(order.map((h, i) => [h.d.day, order.slice(i + 1)]));
 	});
 	const coveredFor = (day) => (x, y) =>
@@ -531,6 +553,8 @@
 							egg={HOUSE_EGGS[h.d.day] ?? null}
 							hovered={hoverDay === h.d.day}
 							awake={awake(h.d.day)}
+							zoom={zoomDay === h.d.day}
+							front={frontDay === h.d.day}
 							brownout={plays(LIGHTS_DAY) && h.d.day !== LIGHTS_DAY}
 							shoe={h.d.day === 6}
 							nopePreview={nopeDay === h.d.day}

@@ -21,7 +21,7 @@
 	import Friends from './eggs/Friends.svelte';
 	import SantaClause from './eggs/SantaClause.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
@@ -30,6 +30,8 @@
 		egg = null, // easter egg on this house: cat, dog, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause
 		hovered = false,
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
+		zoom = false, // its easter egg is playing: the house grows
+		front = false, // drawn in front of the others (while growing, grown or shrinking)
 		onhover,
 		shoe = false, // St Nicholas: a boot on the windowsill, filled with treats once open
 		nopePreview = false, // dev: show the "Not yet!" hand without clicking
@@ -313,6 +315,21 @@
 	// Touch: the first tap wakes the house up (lift + easter egg), a second tap
 	// on the same house opens the day's page. `armed` is read at pointerdown,
 	// before the tap's focus event marks the house as hovered.
+	let el = $state();
+	// when the house last came to the front or went back (moved in the DOM)
+	let movedAt = -Infinity;
+	$effect.pre(() => {
+		void front;
+		movedAt = performance.now();
+	});
+	// grow a couple of frames after coming to the front: a node moved in the DOM
+	// skips its CSS transition, so it would jump to full size
+	let grown = $state(false);
+	$effect(() => {
+		if (!zoom) return void (grown = false);
+		let raf = requestAnimationFrame(() => (raf = requestAnimationFrame(() => (grown = true))));
+		return () => cancelAnimationFrame(raf);
+	});
 	let pointer = 'mouse';
 	let armed = false;
 	function handleClick(e) {
@@ -441,10 +458,19 @@
 	onpointerenter={(e) => e.pointerType !== 'touch' && onhover?.(d.day)}
 	onpointerleave={(e) => e.pointerType !== 'touch' && onhover?.(null)}
 	onclick={handleClick}
+	bind:this={el}
 	onfocus={() => onhover?.(d.day)}
-	onblur={() => onhover?.(null)}
+	onblur={() =>
+		// coming to the front moves the house in the DOM, which drops its focus
+		// (the blur fires mid-move, so check once the move is done): take it back
+		setTimeout(() => {
+			const dropped = !document.activeElement || document.activeElement === document.body;
+			if (dropped && performance.now() - movedAt < 250 && el?.isConnected)
+				el.focus({ preventScroll: true });
+			else if (document.activeElement !== el) onhover?.(null);
+		})}
 >
-	<g class="body">
+	<g class="body" class:zoom={grown} style:transform-origin={`${house.w / 2}px 0px`}>
 		<!-- darkened until the house opens; the number plaque stays readable -->
 		<g class="paint" class:brownout>
 			<!-- roof behind wall so the parapet/cornice reads on top -->
@@ -743,7 +769,17 @@
 		cursor: pointer;
 	}
 	.body {
-		transition: transform 180ms ease;
+		transform: translateY(var(--lift, 0px)) scale(var(--zoom, 1));
+		transition: transform 400ms ease-in-out;
+	}
+	/* playing its easter egg: the house grows from its base so it's easier to see */
+	.body.zoom {
+		--zoom: 1.3;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.body {
+			transition: none;
+		}
 	}
 	.paint {
 		transition: filter 400ms ease;
@@ -757,7 +793,7 @@
 	.house.openable:hover .body,
 	.house.openable.hovered .body,
 	.house.openable:focus-visible .body {
-		transform: translateY(-3px);
+		--lift: -3px;
 	}
 	.focus {
 		fill: none;
