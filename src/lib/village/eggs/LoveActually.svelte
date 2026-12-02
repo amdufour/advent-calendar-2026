@@ -3,7 +3,7 @@
 <script>
 	// A nod to Love Actually: when `active` Mark walks up from outside with a
 	// boombox and a pile of cue cards, sets the boombox down to play carols, and
-	// Juliet opens the door from inside. He turns over his cards one by one,
+	// Juliet opens the door from inside, under the mistletoe. He turns over his cards one by one,
 	// dropping each, until "Merry Christmas" and a heart.
 	// Origin: bottom centre of the door (same shape as the regular door).
 	// side = which side of the door Mark stands on (1 right, -1 left).
@@ -38,6 +38,25 @@
 	</g>
 	<!-- the door itself, hinged on the side away from Mark -->
 	<path d={DOOR} class="panel" style:transform-origin={side > 0 ? '0% 50%' : '100% 50%'} />
+
+	<!-- mistletoe hanging in the doorway, under the number plaque -->
+	<g class="mistletoe">
+		<path d="M0,-32V-29.4" class="string" />
+		<path d="M-0.9,-29.6L0,-30.2L0.9,-29.6L0,-29Z" class="ribbon" />
+		<ellipse
+			cx="-1.5"
+			cy="-27.8"
+			rx="0.8"
+			ry="1.9"
+			transform="rotate(40 -1.5 -27.8)"
+			class="leaf"
+		/>
+		<ellipse cx="1.5" cy="-27.8" rx="0.8" ry="1.9" transform="rotate(-40 1.5 -27.8)" class="leaf" />
+		<ellipse cx="0" cy="-27.2" rx="0.7" ry="1.7" class="leaf" />
+		<circle cx="-0.6" cy="-28.6" r="0.55" class="berry" />
+		<circle cx="0.6" cy="-28.6" r="0.55" class="berry" />
+		<circle cx="0" cy="-28" r="0.55" class="berry" />
+	</g>
 
 	<!-- Mark: long dark coat, scarf, a boombox and his cue cards -->
 	<g transform={`translate(${mark},0)`}>
@@ -198,6 +217,53 @@
 		transform-origin: center;
 	}
 
+	.string {
+		stroke: #c41e3a;
+		stroke-width: 0.35;
+	}
+	.ribbon {
+		fill: #c41e3a;
+	}
+	.leaf {
+		fill: #4f7a3a;
+		stroke: #35562a;
+		stroke-width: 0.2;
+	}
+	.berry {
+		fill: #fbf7ef;
+	}
+	/* the mistletoe drops in on its string, and sways once the door opens */
+	.mistletoe {
+		opacity: 0;
+		transform-box: fill-box;
+		transform-origin: 50% 0%;
+	}
+	.active .mistletoe {
+		animation:
+			hang 0.5s ease-out 0.3s both,
+			sway 1.2s ease-in-out 1.9s infinite alternate;
+	}
+	@keyframes hang {
+		from {
+			opacity: 0;
+			transform: scaleY(0.2);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes sway {
+		from {
+			opacity: 1;
+			transform: rotate(-10deg);
+		}
+		to {
+			opacity: 1;
+			transform: rotate(10deg);
+		}
+	}
+
 	/* Mark only comes out when the house is hovered: he walks in from outside */
 	.walker {
 		opacity: 0;
@@ -304,6 +370,7 @@
 		.juliet {
 			transition: none;
 		}
+		.active .mistletoe,
 		.active .walker,
 		.active .bob,
 		.active .boombox-at,
@@ -313,6 +380,7 @@
 		.active .heart {
 			animation: none;
 		}
+		.active .mistletoe,
 		.active .walker,
 		.active .pile,
 		.active .heart {

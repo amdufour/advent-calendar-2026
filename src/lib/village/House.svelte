@@ -19,6 +19,8 @@
 	import DieHard from './eggs/DieHard.svelte';
 	import LoveActually from './eggs/LoveActually.svelte';
 	import MrBean from './eggs/MrBean.svelte';
+	import BeanMini from './eggs/BeanMini.svelte';
+	import LoveWindows from './eggs/LoveWindows.svelte';
 	import Friends from './eggs/Friends.svelte';
 	import SantaClause from './eggs/SantaClause.svelte';
 
@@ -610,6 +612,10 @@
 					{/if}
 				</g>
 			{/if}
+			{#if egg === 'bean' && unlocked}
+				<!-- easter egg (Mr. Bean): his Mini drives up with a huge tree tied on the roof -->
+				<g transform={`translate(${w / 2 - 27},0)`}><BeanMini active={play} {snow} /></g>
+			{/if}
 			{#if egg === 'car'}
 				<!-- easter egg (Home Alone): a pizza delivery car knocks the statue over -->
 				<g transform={`translate(${w / 2 - 18},0)`}><PizzaCar active={play && unlocked} {snow} /></g
@@ -708,6 +714,17 @@
 			     (drawn over the window snow) -->
 			<Friends
 				wins={cols.map((cx) => ({ cx, cy: floorsY.at(-1), wh: win[1] }))}
+				glass={windowPath(shape, 0, 0)}
+				active={play && unlocked}
+			/>
+		{/if}
+
+		{#if egg === 'love'}
+			<!-- easter egg (Love Actually): a Billy Mack poster and the first lobster at the
+			     top-floor windows (drawn over the window snow) -->
+			<LoveWindows
+				lobster={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
+				poster={{ cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] }}
 				glass={windowPath(shape, 0, 0)}
 				active={play && unlocked}
 			/>

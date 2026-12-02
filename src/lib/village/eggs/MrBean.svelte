@@ -76,14 +76,24 @@
 </g>
 
 <style>
-	/* Timeline: he pops up (0.2s) staggering blind with the turkey on his
+	/* Timeline: once his Mini has parked below, he pops up (1.8s) staggering blind with the turkey on his
 	   head, arms flailing, and keeps tottering while the house is hovered. */
 	.room {
 		fill: #6b5a48;
 		opacity: 0;
 	}
+	/* an animation, not a transition: the house is moved in the DOM as it
+	   comes to the front, which skips transitions */
 	.active .room {
-		opacity: 1;
+		animation: room-on 0.2s ease 1.6s both;
+	}
+	@keyframes room-on {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
 	}
 	.jacket {
 		fill: #7d6243;
@@ -124,7 +134,7 @@
 		transform: translateY(22px);
 	}
 	.active .man {
-		animation: rise 0.35s ease-out 0.2s forwards;
+		animation: rise 0.35s ease-out 1.8s forwards;
 	}
 	@keyframes rise {
 		to {
@@ -137,7 +147,7 @@
 		transform-origin: 50% 100%;
 	}
 	.active .stagger {
-		animation: stagger 1.1s ease-in-out 0.3s infinite;
+		animation: stagger 1.1s ease-in-out 1.9s infinite;
 	}
 	@keyframes stagger {
 		0%,
@@ -161,10 +171,10 @@
 		transform-origin: 0% 100%;
 	}
 	.active .arm.left {
-		animation: flail-left 0.45s ease-in-out infinite alternate;
+		animation: flail-left 0.45s ease-in-out 1.8s infinite alternate;
 	}
 	.active .arm.right {
-		animation: flail-right 0.45s ease-in-out 0.2s infinite alternate;
+		animation: flail-right 0.45s ease-in-out 2s infinite alternate;
 	}
 	@keyframes flail-left {
 		to {
@@ -182,6 +192,10 @@
 		.active .stagger,
 		.active .arm {
 			animation: none;
+		}
+		.active .room {
+			animation: none;
+			opacity: 1;
 		}
 		.active .man {
 			transform: none;

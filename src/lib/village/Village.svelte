@@ -160,7 +160,7 @@
 			...scenery.carts.map((c, i) => ({ key: `c${i}`, base: c.base, z: 0, cart: c }))
 		].sort((a, b) => b.base - a.base || a.z - b.z)
 	);
-	// while a house plays its own easter egg it grows and comes to the front
+	// while a house plays its own easter egg it grows and comes to the front...
 	const zoomDay = $derived(
 		hoverDay != null && HOUSE_EGGS[hoverDay] && plays(hoverDay) ? hoverDay : null
 	);
@@ -174,14 +174,16 @@
 		if (day != null) frontDay = day;
 		else backTimer = setTimeout(() => (frontDay = null), 420);
 	});
-	const drawOrder = $derived(
-		frontDay == null
-			? depthOrder
-			: [
-					...depthOrder.filter((i) => i.house?.d.day !== frontDay),
-					...depthOrder.filter((i) => i.house?.d.day === frontDay)
-				]
-	);
+	// ...in front of its own row and the rows behind, but still behind the rows
+	// further down the hill
+	const drawOrder = $derived.by(() => {
+		const item = depthOrder.find((i) => i.house?.d.day === frontDay);
+		if (!item) return depthOrder;
+		// just after the last house of its row or a row behind (row 0 = the front)
+		const rest = depthOrder.filter((i) => i !== item);
+		const at = rest.findLastIndex((i) => i.house && i.house.row >= item.house.row);
+		return [...rest.slice(0, at + 1), item, ...rest.slice(at + 1)];
+	});
 
 	// Is a point (scene coords) hidden behind a house drawn after `day`'s house?
 	// Used to decide whether the "Not yet!" lady comes to the door or a window.
@@ -360,6 +362,13 @@
 		return () => timers.forEach(clearTimeout);
 	});
 	const awake = (day) => !intro || lit.has(day);
+	// Coming to the front moves a house in the DOM, which restarts its CSS
+	// animations: so a lit house drops its intro timings (its end state is the
+	// normal look), and a house that has been in front skips the wreath's pop-in.
+	const movedUp = new SvelteSet();
+	$effect(() => {
+		if (intro && frontDay != null) untrack(() => movedUp.add(frontDay));
+	});
 	// when everything has played, drop the intro classes (end states match the normal look)
 	$effect(() => {
 		if (!intro) return;
@@ -570,9 +579,9 @@
 							nopeUp={h.d.day === 24}
 							onhover={(day) => (hoverDay = day)}
 							unlocked={today ? isUnlocked(h.d, today) : false}
-							wake={intro ? (introPlan.wakeAt[h.d.day] ?? null) : null}
+							wake={intro && !lit.has(h.d.day) ? (introPlan.wakeAt[h.d.day] ?? null) : null}
 							floorStep={introPlan.step}
-							wreathAt={intro ? wreathAt : null}
+							wreathAt={intro && !movedUp.has(h.d.day) ? wreathAt : null}
 							openable={realToday ? isUnlocked(h.d, realToday) : false}
 							today={today ? isToday(h.d, today) : false}
 							href={resolve('/day/[door]', { door: String(h.d.day) })}
