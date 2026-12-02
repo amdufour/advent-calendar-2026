@@ -6,7 +6,7 @@
 // `source` ({ label, url }, or a list of them) is shown at the bottom of the door's page.
 // In `headline`, [words](--css-colour-variable) show as a pill in that colour, to match the
 // chart, e.g. [renewables](--color-pistachio). Text is dark unless a second variable sets it:
-// [coal](--color-mauve-dark --ink).
+// [coal](--color-mauve-dark --ink). A blank line (\n\n) starts a new paragraph.
 
 import { DOORS, isReleased } from '#lib/data/doors.js';
 
@@ -58,12 +58,36 @@ export const STORIES = {
 		]
 	},
 	3: {
-		subject: 'Trachoma eliminated in more countries',
-		headline: 'People needing treatment: 103M → 92M; 32 countries validated',
+		subject: 'Trachoma eliminated in more and more countries',
+		headline:
+			'Trachoma, a contagious bacterial eye infection, is the leading infectious cause of blindness worldwide. Thanks to coordinated efforts, WHO reports accelerated progress toward the 2030 target to eliminate trachoma as a public health problem.\n\n' +
+			'[33 countries](--color-pistachio) are now validated as having eliminated trachoma as a public health problem, up from 3 in 2017.',
 		changePeriod: 'Apr 2025 → Mar 2026',
 		goal: 'Eliminate as a public health problem',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Disease elimination'
+		cluster: 'Disease elimination',
+		source: [
+			{
+				label: 'WHO Weekly Epidemiological Record (2017, 2019, 2020, 2021, 2022)',
+				url: 'https://www.who.int/publications/i/item/who-wer9731-353-364'
+			},
+			{
+				label: 'Our World in Data (2024)',
+				url: 'https://archive.ourworldindata.org/20250903-083611/grapher/status-of-trachoma-as-a-public-health-problem.html'
+			},
+			{
+				label: 'GET2020 Alliance (2025)',
+				url: 'https://a.storyblok.com/f/274450/x/1c713c4c47/get2020_2025_global_vf.pdf'
+			},
+			{
+				label: 'Trachoma Coalition (2026)',
+				url: 'https://www.trachomacoalition.org/news-blogs/global-progress-towards-trachoma-elimination-continues-who-reports'
+			},
+			{
+				label: 'WHO validation announcements',
+				url: 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/status-of-elimination-of-trachoma-as-a-public-health-problem'
+			}
+		]
 	},
 	4: {
 		subject: '10% of the ocean protected',

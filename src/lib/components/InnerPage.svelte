@@ -25,21 +25,24 @@
 	// headline can name what the chart shows in the chart's colours. Rendered as text only.
 	// An optional second variable sets the text colour: [coal](--color-mauve-dark --ink)
 	const PILL = /\[([^\]]+)\]\((--[\w-]+)(?:\s+(--[\w-]+))?\)/g;
-	const parts = $derived.by(() => {
-		if (!description) return [];
+	// A blank line in the description ("\n\n") starts a new paragraph.
+	function parse(text) {
 		const out = [];
 		let last = 0;
-		for (const m of description.matchAll(PILL)) {
-			if (m.index > last) out.push({ text: description.slice(last, m.index) });
+		for (const m of text.matchAll(PILL)) {
+			if (m.index > last) out.push({ text: text.slice(last, m.index) });
 			const end = m.index + m[0].length;
 			// punctuation right after a pill stays on its line
-			const after = description.slice(end).match(/^[.,;:!?)]+/)?.[0] ?? '';
+			const after = text.slice(end).match(/^[.,;:!?)]+/)?.[0] ?? '';
 			out.push({ text: m[1], color: `var(${m[2]})`, ink: m[3] ? `var(${m[3]})` : null, after });
 			last = end + after.length;
 		}
-		if (last < description.length) out.push({ text: description.slice(last) });
+		if (last < text.length) out.push({ text: text.slice(last) });
 		return out;
-	});
+	}
+	const paragraphs = $derived(
+		description ? description.split(/\n\s*\n/).map((p) => parse(p.trim())) : []
+	);
 
 	// Same night sky and weather as the calendar shows today (rain early in December,
 	// snow later). Worked out in the browser, from the visitor's own date.
@@ -69,13 +72,17 @@
 	<header>
 		<h1>{title}</h1>
 		{#if description}
-			<p class="my-2.5 text-md md:text-lg">
-				{#each parts as part, i (i)}{#if part.color}<span class="whitespace-nowrap"
-							><span class="pill" style:background={part.color} style:color={part.ink}
-								>{part.text}</span
-							>{part.after}</span
-						>{:else}{part.text}{/if}{/each}
-			</p>
+			<div class="my-2.5 flex max-w-[88ch] flex-col gap-2 text-md md:text-lg">
+				{#each paragraphs as parts, p (p)}
+					<p class="m-0">
+						{#each parts as part, i (i)}{#if part.color}<span class="whitespace-nowrap"
+									><span class="pill" style:background={part.color} style:color={part.ink}
+										>{part.text}</span
+									>{part.after}</span
+								>{:else}{part.text}{/if}{/each}
+					</p>
+				{/each}
+			</div>
 		{/if}
 	</header>
 
@@ -84,7 +91,7 @@
 	{/if}
 
 	{#if sources.length}
-		<footer class="border-t border-current/15 pt-4 text-sm">
+		<footer class="border-t border-current/15 pt-4 text-sm leading-7">
 			{sources.length > 1 ? 'Sources:' : 'Source:'}
 			{#each sources as s, i (s.url)}
 				{#if i > 0}<span aria-hidden="true">&nbsp;·</span>{/if}

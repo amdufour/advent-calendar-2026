@@ -67,6 +67,12 @@
 		line-height: 1;
 		font-weight: 700;
 	}
+	h3 {
+		margin: 1rem 0;
+		font-size: var(--text-lg);
+		line-height: 1.25;
+		font-weight: 700;
+	}
 
 	p {
 		margin: 1rem 0;
@@ -78,6 +84,9 @@
 		}
 		h2 {
 			font-size: var(--text-2xl);
+		}
+		h3 {
+			font-size: var(--text-xl);
 		}
 	}
 }
