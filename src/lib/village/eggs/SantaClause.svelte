@@ -14,7 +14,7 @@
 
 	let { roof, stand, edge, sleigh, win, glass, active = false } = $props();
 	const uid = $props.id();
-	const K = 1.6; // Scott and Santa are drawn bigger than life, so they read
+	const K = 1.85; // characters are drawn bigger than life, at the same scale on every house
 </script>
 
 <g aria-hidden="true" class:active style:--edge={`${edge - stand}px`} style:--drop={`${-roof}px`}>
@@ -85,7 +85,7 @@
 	</g>
 
 	<!-- where he lands: a puff, then only the suit is left, and the card drifts down -->
-	<g transform={`translate(${edge - 6},-1) scale(1.6)`}>
+	<g transform={`translate(${edge - 6},-1) scale(${K})`}>
 		<g class="poof">
 			<circle cx="-3" cy="-5" r="3.4" class="puff" />
 			<circle cx="3" cy="-6" r="3" class="puff" />

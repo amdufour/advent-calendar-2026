@@ -9,7 +9,7 @@
 	// window's outline drawn around (0, 0).
 	let { lobster, poster, glass, active = false } = $props();
 	const uid = $props.id();
-	const K = 1.3; // the kid is drawn a bit bigger than life, so it reads
+	const K = 1.85; // characters are drawn bigger than life, at the same scale on every house
 	const BANNER = 38; // banner length, from the top-floor sill down past the floor below
 </script>
 

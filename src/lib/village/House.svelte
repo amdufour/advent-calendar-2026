@@ -23,14 +23,15 @@
 	import LoveWindows from './eggs/LoveWindows.svelte';
 	import Friends from './eggs/Friends.svelte';
 	import SantaClause from './eggs/SantaClause.svelte';
+	import Klaus from './eggs/Klaus.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: cat, dog, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause
+		egg = null, // easter egg on this house: cat, dog, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus
 		hovered = false,
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
 		zoom = false, // its easter egg is playing: the house grows
@@ -47,6 +48,8 @@
 		floorStep = 100, // page-load intro: ms between one floor lighting up and the next
 		wreathAt = null, // page-load intro: ms before today's wreath pops in
 		bounceAt = null, // page-load intro: ms before today's house bounces
+		chimneyAt = null, // a brick chimney on the roof, at this fraction of the width
+		marguHere = false, // Klaus: no snowman on screen, so Márgu comes to the window instead
 		openable = unlocked, // really open today, so it can be clicked even when the village shows an earlier date
 		today,
 		href
@@ -294,6 +297,28 @@
 		};
 	});
 
+	// A brick chimney on the roof (the roof covers its foot)
+	const chimney = $derived.by(() => {
+		if (chimneyAt == null) return null;
+		const x = w * chimneyAt;
+		const cw = 9;
+		const [a, b] = [roofTopAt(x - cw / 2), roofTopAt(x + cw / 2)];
+		return { x, w: cw, top: Math.min(a, b) - 10, bottom: Math.max(a, b) + 1 };
+	});
+
+	// Easter egg (Klaus): a mailbox on the wall left of the top floor (always
+	// there), Jesper at the top-right window, a toy down the chimney
+	const klaus = $derived.by(() => {
+		if (egg !== 'klaus' || !chimney) return null;
+		const lift = houseSnow > 0 ? 1 + 3 * houseSnow : 0;
+		return {
+			box: { x: (cols[0] - win[0] - 1) / 2, y: floorsY.at(-1) },
+			sky: roofTopAt(w / 2) - lift,
+			jesper: { cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] },
+			margu: { cx: cols[0], cy: floorsY.at(-1), wh: win[1] }
+		};
+	});
+
 	// Where the "Not yet!" lady appears: at the door, or (when houses in front hide
 	// the door, and always on house 24) at a window one floor up
 	const nopeSpot = $derived.by(() => {
@@ -484,6 +509,22 @@
 		<g class="body" class:zoom={grown} style:transform-origin={`${house.w / 2}px 0px`}>
 			<!-- darkened until the house opens; the number plaque stays readable -->
 			<g class="paint" class:brownout>
+				{#if chimney}
+					<!-- a brick chimney: the roof covers its foot -->
+					{@const c = chimney}
+					<rect x={c.x - c.w / 2} y={c.top} width={c.w} height={c.bottom - c.top} class="chimney" />
+					<path
+						d={`M${c.x - c.w / 2},${c.top + 4}h${c.w}M${c.x - c.w / 2},${c.top + 7}h${c.w}M${c.x},${c.top + 1.5}v2.5M${c.x - 2},${c.top + 4}v3M${c.x + 2.4},${c.top + 4}v3`}
+						class="mortar"
+					/>
+					<rect
+						x={c.x - c.w / 2 - 1}
+						y={c.top - 1.6}
+						width={c.w + 2}
+						height="2.2"
+						class="chimney-cap"
+					/>
+				{/if}
 				<!-- roof behind wall so the parapet/cornice reads on top -->
 				<path d={roofPath(roof)} class={`roof roof-${roof.shape}`} style:--wall={color} />
 
@@ -506,6 +547,15 @@
 						{@render windowAt(cx, cy, hasBox(fi, ci), fi + 1)}
 					{/each}
 				{/each}
+
+				{#if klaus}
+					<!-- the mailbox on the wall (Klaus): its flap bursts open on hover -->
+					<g transform={`translate(${klaus.box.x},${klaus.box.y})`}>
+						<rect x="-4" y="-5" width="8" height="10" rx="1.4" class="mailbox" />
+						<rect x="-3" y="-3.7" width="6" height="1.4" rx="0.5" class="mailbox-flap" />
+						<circle cx="0" cy="1.6" r="1.2" class="mailbox-horn" />
+					</g>
+				{/if}
 
 				<!-- ground floor -->
 				{#each groundWins as cx, gi (gi)}
@@ -720,6 +770,48 @@
 					edge={w - 16}
 					sleigh={w * 0.2}
 					win={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
+					glass={windowPath(shape, 0, 0)}
+					active={play && unlocked}
+				/>
+			{/if}
+
+			{#if chimney}
+				{#if houseSnow > 0}
+					<!-- snow on the chimney cap -->
+					<rect
+						x={chimney.x - chimney.w / 2 - 1}
+						y={chimney.top - 1.6 - (0.8 + 2 * houseSnow)}
+						width={chimney.w + 2}
+						height={1 + 2 * houseSnow}
+						rx="1"
+						class="snow"
+						opacity={0.55 + 0.45 * houseSnow}
+					/>
+				{/if}
+				{#if unlocked}
+					<!-- a fire's lit inside: wisps of smoke drift up -->
+					<g
+						transform={`translate(${chimney.x},${chimney.top - 3})`}
+						class="smoke"
+						aria-hidden="true"
+					>
+						{#each [0, 1.3, 2.6] as at (at)}
+							<circle r="2.2" style:--at={`${at}s`} />
+						{/each}
+					</g>
+				{/if}
+			{/if}
+
+			{#if klaus}
+				<!-- easter egg (Klaus): letters burst from the mailbox, drawings over the roof,
+			     Jesper at the window, a toy down the chimney -->
+				<Klaus
+					box={klaus.box}
+					{chimney}
+					sky={klaus.sky}
+					{w}
+					jesper={klaus.jesper}
+					margu={marguHere ? klaus.margu : null}
 					glass={windowPath(shape, 0, 0)}
 					active={play && unlocked}
 				/>
@@ -1002,6 +1094,51 @@
 		fill: #ffd166;
 		opacity: 0.4;
 		animation: pulse 2.4s ease-in-out infinite;
+	}
+	.chimney {
+		fill: #9a4a3a;
+	}
+	.mortar {
+		fill: none;
+		stroke: #7a3529;
+		stroke-width: 0.5;
+	}
+	.chimney-cap {
+		fill: #6e3226;
+	}
+	.smoke circle {
+		fill: #d9dde4;
+		opacity: 0;
+		animation: smoke 3.9s ease-out var(--at) infinite;
+	}
+	@keyframes smoke {
+		0% {
+			opacity: 0;
+			transform: translate(0, 0) scale(0.5);
+		}
+		15% {
+			opacity: 0.55;
+		}
+		100% {
+			opacity: 0;
+			transform: translate(7px, -22px) scale(2);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.smoke circle {
+			animation: none;
+		}
+	}
+	.mailbox {
+		fill: #b8322a;
+		stroke: #7e1f1a;
+		stroke-width: 0.4;
+	}
+	.mailbox-flap {
+		fill: #8e231d;
+	}
+	.mailbox-horn {
+		fill: #e0b54a;
 	}
 	/* page-load intro: today's house swells, then springs back to its size */
 	.bounce.intro {

@@ -49,8 +49,24 @@
 		2: 'diehard',
 		4: 'love',
 		5: 'bean',
-		7: 'friends'
+		7: 'friends',
+		9: 'klaus'
 	};
+	// houses with a brick chimney on the roof, at this fraction of the width:
+	// only where it hides no window of a house behind in any layout, and clear of
+	// the roof eggs (Santa takes off from the middle of 24, the cat sits at 0.74 on 21)
+	const CHIMNEYS = {
+		1: 0.7,
+		3: 0.3,
+		5: 0.7,
+		9: 0.3,
+		10: 0.66, // on tablet it just covers the corner of house 13's ground-floor window
+		18: 0.74,
+		21: 0.5,
+		22: 0.26,
+		24: 0.26
+	};
+	const KLAUS_DAY = 9; // hover → Márgu plays with the snowman (or comes to the window)
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const FOUNTAIN_DAY = 18; // hover → the fountain pours
 	const SNOWBALL_DAY = 16; // hover → kids have a snowball fight in the left forest
@@ -590,6 +606,8 @@
 							wake={intro && !lit.has(h.d.day) ? (introPlan.wakeAt[h.d.day] ?? null) : null}
 							floorStep={introPlan.stepAt[h.d.day] ?? 100}
 							wreathAt={intro && !movedUp.has(h.d.day) ? wreathAt : null}
+							chimneyAt={CHIMNEYS[h.d.day] ?? null}
+							marguHere={forest.snowmanX == null}
 							bounceAt={intro && !movedUp.has(h.d.day) && today && isToday(h.d, today)
 								? introPlan.bounceAt
 								: null}
@@ -641,7 +659,12 @@
 					{/if}
 				{/each}
 				{#if forest.snowmanX != null}
-					<Snowman x={forest.snowmanX} day={decemberDay} />
+					<Snowman
+						x={forest.snowmanX}
+						day={decemberDay}
+						popAt={intro ? lampsAt + 300 : null}
+						margu={plays(KLAUS_DAY)}
+					/>
 				{/if}
 				<Saplings xs={forest.saplings} active={plays(SAPLING_DAY)} />
 				{#if forest.kids}
