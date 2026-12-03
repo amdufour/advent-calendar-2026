@@ -1,0 +1,785 @@
+Country,Year,Sales
+Australia,2011,49
+Australia,2012,250
+Australia,2013,290
+Australia,2014,1320
+Australia,2015,1760
+Australia,2016,1370
+Australia,2017,2300
+Australia,2018,3600
+Australia,2019,9200
+Australia,2020,6900
+Australia,2021,20400
+Australia,2022,38900
+Australia,2023,98000
+Australia,2024,114000
+Australia,2025,133000
+Austria,2013,650
+Austria,2014,1700
+Austria,2015,2800
+Austria,2016,5000
+Austria,2017,7100
+Austria,2018,9100
+Austria,2019,11500
+Austria,2020,23600
+Austria,2021,48000
+Austria,2022,47000
+Austria,2023,65000
+Austria,2024,62000
+Austria,2025,90000
+Belgium,2010,56
+Belgium,2011,296
+Belgium,2012,910
+Belgium,2013,560
+Belgium,2014,1950
+Belgium,2015,3900
+Belgium,2016,9200
+Belgium,2017,14700
+Belgium,2018,13200
+Belgium,2019,17700
+Belgium,2020,47000
+Belgium,2021,71000
+Belgium,2022,97000
+Belgium,2023,193000
+Belgium,2024,197000
+Belgium,2025,180000
+Brazil,2010,10
+Brazil,2011,8
+Brazil,2012,40
+Brazil,2013,72
+Brazil,2014,61
+Brazil,2015,89
+Brazil,2016,177
+Brazil,2017,430
+Brazil,2018,410
+Brazil,2019,1940
+Brazil,2020,2600
+Brazil,2021,13900
+Brazil,2022,18500
+Brazil,2023,52000
+Brazil,2024,126000
+Brazil,2025,178000
+Bulgaria,2015,21
+Bulgaria,2016,13
+Bulgaria,2017,106
+Bulgaria,2018,216
+Bulgaria,2019,236
+Bulgaria,2020,181
+Bulgaria,2021,550
+Bulgaria,2022,1140
+Bulgaria,2023,2160
+Bulgaria,2024,2170
+Bulgaria,2025,2970
+Cambodia,2021,42
+Cambodia,2022,290
+Cambodia,2023,500
+Cambodia,2024,2230
+Cambodia,2025,4210
+Canada,2011,520
+Canada,2012,1920
+Canada,2013,3100
+Canada,2014,5100
+Canada,2015,6800
+Canada,2016,11600
+Canada,2017,16700
+Canada,2018,44000
+Canada,2019,51000
+Canada,2020,51000
+Canada,2021,87000
+Canada,2022,115000
+Canada,2023,171000
+Canada,2024,252000
+Canada,2025,168000
+Chile,2011,6
+Chile,2012,5
+Chile,2013,5
+Chile,2014,19
+Chile,2015,36
+Chile,2016,31
+Chile,2017,135
+Chile,2018,198
+Chile,2019,305
+Chile,2020,239
+Chile,2021,860
+Chile,2022,1770
+Chile,2023,2110
+Chile,2024,5600
+Chile,2025,8700
+China,2010,1440
+China,2011,5120
+China,2012,9860
+China,2013,15730
+China,2014,74000
+China,2015,211000
+China,2016,339000
+China,2017,580000
+China,2018,1090000
+China,2019,1070000
+China,2020,1150000
+China,2021,3250000
+China,2022,6000000
+China,2023,8200000
+China,2024,11300000
+China,2025,13300000
+Colombia,2011,1
+Colombia,2012,26
+Colombia,2013,23
+Colombia,2014,27
+Colombia,2015,42
+Colombia,2016,53
+Colombia,2017,148
+Colombia,2018,570
+Colombia,2019,1210
+Colombia,2020,1140
+Colombia,2021,2540
+Colombia,2022,4300
+Colombia,2023,5600
+Colombia,2024,13100
+Colombia,2025,21700
+Costa Rica,2015,12
+Costa Rica,2016,107
+Costa Rica,2017,34
+Costa Rica,2018,284
+Costa Rica,2019,381
+Costa Rica,2020,606
+Costa Rica,2021,1130
+Costa Rica,2022,2661
+Costa Rica,2023,6337
+Costa Rica,2024,11062
+Costa Rica,2025,12190
+Croatia,2019,257
+Croatia,2020,670
+Croatia,2021,1800
+Croatia,2022,2240
+Croatia,2023,2590
+Croatia,2024,3200
+Croatia,2025,3800
+Cyprus,2019,23
+Cyprus,2020,125
+Cyprus,2021,182
+Cyprus,2022,630
+Cyprus,2023,1300
+Cyprus,2024,1860
+Cyprus,2025,2270
+Czech Republic,2015,300
+Czech Republic,2016,200
+Czech Republic,2017,390
+Czech Republic,2018,980
+Czech Republic,2019,1230
+Czech Republic,2020,5300
+Czech Republic,2021,6400
+Czech Republic,2022,7500
+Czech Republic,2023,12000
+Czech Republic,2024,15800
+Czech Republic,2025,25000
+Denmark,2011,422
+Denmark,2012,502
+Denmark,2013,510
+Denmark,2014,1690
+Denmark,2015,4720
+Denmark,2016,1870
+Denmark,2017,1330
+Denmark,2018,4600
+Denmark,2019,9400
+Denmark,2020,32000
+Denmark,2021,65000
+Denmark,2022,57000
+Denmark,2023,80000
+Denmark,2024,96100
+Denmark,2025,134700
+Estonia,2015,34
+Estonia,2016,35
+Estonia,2017,46
+Estonia,2018,118
+Estonia,2019,97
+Estonia,2020,415
+Estonia,2021,720
+Estonia,2022,1160
+Estonia,2023,1960
+Estonia,2024,2600
+Estonia,2025,2270
+Finland,2011,30
+Finland,2012,181
+Finland,2013,220
+Finland,2014,440
+Finland,2015,660
+Finland,2016,1420
+Finland,2017,3100
+Finland,2018,5680
+Finland,2019,7900
+Finland,2020,17200
+Finland,2021,30000
+Finland,2022,31000
+Finland,2023,48000
+Finland,2024,37000
+Finland,2025,42000
+France,2010,272
+France,2011,2656
+France,2012,6360
+France,2013,9750
+France,2014,13100
+France,2015,23800
+France,2016,30600
+France,2017,38000
+France,2018,48000
+France,2019,64000
+France,2020,185000
+France,2021,310000
+France,2022,340000
+France,2023,470000
+France,2024,450000
+France,2025,450000
+Germany,2010,140
+Germany,2011,1640
+Germany,2012,3400
+Germany,2013,6800
+Germany,2014,13500
+Germany,2015,23000
+Germany,2016,24000
+Germany,2017,54000
+Germany,2018,67000
+Germany,2019,108000
+Germany,2020,390000
+Germany,2021,690000
+Germany,2022,830000
+Germany,2023,700000
+Germany,2024,570000
+Germany,2025,860000
+Greece,2013,3
+Greece,2014,39
+Greece,2015,57
+Greece,2016,97
+Greece,2017,190
+Greece,2018,298
+Greece,2019,480
+Greece,2020,2180
+Greece,2021,7000
+Greece,2022,8300
+Greece,2023,17000
+Greece,2024,17000
+Greece,2025,20900
+Hungary,2015,135
+Hungary,2016,340
+Hungary,2017,1190
+Hungary,2018,2070
+Hungary,2019,2900
+Hungary,2020,6000
+Hungary,2021,8500
+Hungary,2022,9600
+Hungary,2023,11300
+Hungary,2024,14300
+Hungary,2025,18100
+Iceland,2012,26
+Iceland,2013,103
+Iceland,2014,229
+Iceland,2015,560
+Iceland,2016,1160
+Iceland,2017,3040
+Iceland,2018,3680
+Iceland,2019,3100
+Iceland,2020,4900
+Iceland,2021,9100
+Iceland,2022,12000
+Iceland,2023,12400
+Iceland,2024,5000
+Iceland,2025,10200
+India,2010,450
+India,2011,1400
+India,2012,190
+India,2013,410
+India,2014,1000
+India,2015,450
+India,2016,730
+India,2017,920
+India,2018,920
+India,2019,687
+India,2020,3143
+India,2021,12050
+India,2022,48023
+India,2023,82270
+India,2024,92095
+India,2025,170100
+Indonesia,2011,2
+Indonesia,2013,2
+Indonesia,2017,27
+Indonesia,2018,2
+Indonesia,2019,91
+Indonesia,2020,363
+Indonesia,2021,761
+Indonesia,2022,11079
+Indonesia,2023,17160
+Indonesia,2024,49150
+Indonesia,2025,115300
+Ireland,2015,590
+Ireland,2016,690
+Ireland,2017,950
+Ireland,2018,1940
+Ireland,2019,4700
+Ireland,2020,6500
+Ireland,2021,16500
+Ireland,2022,23700
+Ireland,2023,33000
+Ireland,2024,30000
+Ireland,2025,43000
+Israel,2011,3
+Israel,2012,601
+Israel,2013,477
+Israel,2014,58
+Israel,2015,68
+Israel,2016,68
+Israel,2017,1630
+Israel,2018,3730
+Israel,2019,4750
+Israel,2020,6900
+Israel,2021,24000
+Israel,2022,43000
+Israel,2023,65000
+Israel,2024,76400
+Israel,2025,90000
+Italy,2010,40
+Italy,2011,110
+Italy,2012,460
+Italy,2013,1040
+Italy,2014,1340
+Italy,2015,2240
+Italy,2016,2700
+Italy,2017,4900
+Italy,2018,9700
+Italy,2019,17500
+Italy,2020,60000
+Italy,2021,138000
+Italy,2022,114000
+Italy,2023,136000
+Italy,2024,118000
+Italy,2025,193000
+Japan,2010,2400
+Japan,2011,13015
+Japan,2012,24000
+Japan,2013,29000
+Japan,2014,32000
+Japan,2015,24000
+Japan,2016,24400
+Japan,2017,54000
+Japan,2018,50000
+Japan,2019,39000
+Japan,2020,30000
+Japan,2021,45000
+Japan,2022,97000
+Japan,2023,140000
+Japan,2024,103000
+Japan,2025,102000
+Jordan,2017,217
+Jordan,2018,195
+Jordan,2019,380
+Jordan,2020,354
+Jordan,2021,1240
+Jordan,2022,1500
+Jordan,2023,2091
+Jordan,2024,5472
+Jordan,2025,2941
+Korea,2010,61
+Korea,2011,270
+Korea,2012,510
+Korea,2013,600
+Korea,2014,1300
+Korea,2015,3350
+Korea,2016,5030
+Korea,2017,14670
+Korea,2018,59400
+Korea,2019,35700
+Korea,2020,39700
+Korea,2021,91000
+Korea,2022,131000
+Korea,2023,132000
+Korea,2024,127900
+Korea,2025,217000
+Lao PDR,2022,180
+Lao PDR,2023,560
+Lao PDR,2024,2630
+Lao PDR,2025,6150
+Latvia,2015,26
+Latvia,2016,40
+Latvia,2017,40
+Latvia,2018,90
+Latvia,2019,98
+Latvia,2020,383
+Latvia,2021,550
+Latvia,2022,1400
+Latvia,2023,2050
+Latvia,2024,2100
+Latvia,2025,4300
+Lithuania,2015,37
+Lithuania,2016,64
+Lithuania,2017,52
+Lithuania,2018,140
+Lithuania,2019,160
+Lithuania,2020,450
+Lithuania,2021,1600
+Lithuania,2022,2070
+Lithuania,2023,3200
+Lithuania,2024,3500
+Lithuania,2025,7600
+Luxembourg,2019,1900
+Luxembourg,2020,5200
+Luxembourg,2021,9000
+Luxembourg,2022,10200
+Luxembourg,2023,15800
+Luxembourg,2024,16800
+Luxembourg,2025,16700
+Malaysia,2012,10
+Malaysia,2013,2
+Malaysia,2014,15
+Malaysia,2015,37
+Malaysia,2016,110
+Malaysia,2017,8240
+Malaysia,2018,8062
+Malaysia,2019,2542
+Malaysia,2020,667
+Malaysia,2021,1250
+Malaysia,2022,3200
+Malaysia,2023,11100
+Malaysia,2024,23300
+Malaysia,2025,54500
+Mexico,2011,3
+Mexico,2012,88
+Mexico,2013,12
+Mexico,2014,48
+Mexico,2015,99
+Mexico,2016,770
+Mexico,2017,1200
+Mexico,2018,1800
+Mexico,2019,1690
+Mexico,2020,3800
+Mexico,2021,6500
+Mexico,2022,8400
+Mexico,2023,16100
+Mexico,2024,27200
+Mexico,2025,90000
+Nepal,2021,1153
+Nepal,2022,2596
+Nepal,2023,7491
+Nepal,2024,12054
+Nepal,2025,13063
+Netherlands,2010,120
+Netherlands,2011,877
+Netherlands,2012,5090
+Netherlands,2013,22600
+Netherlands,2014,14700
+Netherlands,2015,15400
+Netherlands,2016,43000
+Netherlands,2017,26000
+Netherlands,2018,27600
+Netherlands,2019,66500
+Netherlands,2020,87000
+Netherlands,2021,94000
+Netherlands,2022,107000
+Netherlands,2023,156000
+Netherlands,2024,182000
+Netherlands,2025,228000
+New Zealand,2010,10
+New Zealand,2011,15
+New Zealand,2012,27
+New Zealand,2013,36
+New Zealand,2014,320
+New Zealand,2015,500
+New Zealand,2016,1540
+New Zealand,2017,3440
+New Zealand,2018,5600
+New Zealand,2019,6900
+New Zealand,2020,5400
+New Zealand,2021,10300
+New Zealand,2022,28200
+New Zealand,2023,30000
+New Zealand,2024,9700
+New Zealand,2025,11600
+Norway,2010,360
+Norway,2011,2000
+Norway,2012,4220
+Norway,2013,8240
+Norway,2014,21700
+Norway,2015,33900
+Norway,2016,45000
+Norway,2017,62000
+Norway,2018,73000
+Norway,2019,79000
+Norway,2020,106000
+Norway,2021,148000
+Norway,2022,156000
+Norway,2023,110000
+Norway,2024,113500
+Norway,2025,172800
+Philippines,2017,16
+Philippines,2018,4
+Philippines,2019,353
+Philippines,2020,276
+Philippines,2021,281
+Philippines,2022,312
+Philippines,2023,349
+Philippines,2024,3200
+Philippines,2025,30000
+Poland,2010,16
+Poland,2011,43
+Poland,2012,48
+Poland,2013,37
+Poland,2014,201
+Poland,2015,220
+Poland,2016,510
+Poland,2017,1080
+Poland,2018,1380
+Poland,2019,2700
+Poland,2020,8200
+Poland,2021,16300
+Poland,2022,25000
+Poland,2023,30000
+Poland,2024,37000
+Poland,2025,84000
+Portugal,2010,13
+Portugal,2011,172
+Portugal,2012,84
+Portugal,2013,185
+Portugal,2014,288
+Portugal,2015,1100
+Portugal,2016,1800
+Portugal,2017,4400
+Portugal,2018,8200
+Portugal,2019,12600
+Portugal,2020,19800
+Portugal,2021,29000
+Portugal,2022,34000
+Portugal,2023,63000
+Portugal,2024,70000
+Portugal,2025,86000
+Romania,2015,24
+Romania,2016,74
+Romania,2017,190
+Romania,2018,600
+Romania,2019,1500
+Romania,2020,3800
+Romania,2021,6300
+Romania,2022,12000
+Romania,2023,15000
+Romania,2024,9800
+Romania,2025,8800
+Russia,2011,41
+Russia,2012,49
+Russia,2015,165
+Russia,2016,372
+Russia,2017,142
+Russia,2018,1140
+Russia,2019,1250
+Russia,2020,1490
+Russia,2021,2040
+Russia,2022,797
+Russia,2023,5260
+Russia,2024,40000
+Russia,2025,31000
+Seychelles,2015,3
+Seychelles,2016,12
+Seychelles,2017,30
+Seychelles,2018,32
+Seychelles,2019,37
+Seychelles,2020,26
+Seychelles,2021,61
+Seychelles,2022,37
+Seychelles,2023,100
+Singapore,2016,2
+Singapore,2017,680
+Singapore,2018,950
+Singapore,2019,1490
+Singapore,2020,1100
+Singapore,2021,3260
+Singapore,2022,3680
+Singapore,2023,5090
+Singapore,2024,12590
+Singapore,2025,20580
+Slovakia,2015,52
+Slovakia,2016,59
+Slovakia,2017,210
+Slovakia,2018,290
+Slovakia,2019,360
+Slovakia,2020,1780
+Slovakia,2021,2300
+Slovakia,2022,3000
+Slovakia,2023,5300
+Slovakia,2024,4400
+Slovakia,2025,8500
+Slovenia,2016,186
+Slovenia,2017,460
+Slovenia,2018,660
+Slovenia,2019,218
+Slovenia,2020,1639
+Slovenia,2021,2010
+Slovenia,2022,2890
+Slovenia,2023,5500
+Slovenia,2024,4300
+Slovenia,2025,8300
+South Africa,2013,34
+South Africa,2014,15
+South Africa,2015,240
+South Africa,2016,380
+South Africa,2017,198
+South Africa,2018,148
+South Africa,2019,232
+South Africa,2020,242
+South Africa,2021,271
+South Africa,2022,620
+South Africa,2023,1080
+South Africa,2024,1940
+South Africa,2025,3800
+Spain,2010,76
+Spain,2011,398
+Spain,2012,540
+Spain,2013,882
+Spain,2014,1730
+Spain,2015,2080
+Spain,2016,3500
+Spain,2017,7400
+Spain,2018,11600
+Spain,2019,17400
+Spain,2020,42000
+Spain,2021,67000
+Spain,2022,82000
+Spain,2023,122000
+Spain,2024,128000
+Spain,2025,230000
+Sweden,2010,4
+Sweden,2011,180
+Sweden,2012,930
+Sweden,2013,1530
+Sweden,2014,4600
+Sweden,2015,8700
+Sweden,2016,12900
+Sweden,2017,20400
+Sweden,2018,29100
+Sweden,2019,41000
+Sweden,2020,94000
+Sweden,2021,135000
+Sweden,2022,163000
+Sweden,2023,171000
+Sweden,2024,157000
+Sweden,2025,173000
+Switzerland,2011,441
+Switzerland,2012,740
+Switzerland,2013,1370
+Switzerland,2014,2900
+Switzerland,2015,5700
+Switzerland,2016,6100
+Switzerland,2017,8400
+Switzerland,2018,9500
+Switzerland,2019,17300
+Switzerland,2020,34000
+Switzerland,2021,54000
+Switzerland,2022,59000
+Switzerland,2023,76000
+Switzerland,2024,67000
+Switzerland,2025,79000
+Thailand,2010,1
+Thailand,2011,9
+Thailand,2012,7
+Thailand,2013,13
+Thailand,2014,69
+Thailand,2015,37
+Thailand,2016,39
+Thailand,2017,167
+Thailand,2018,8610
+Thailand,2019,10300
+Thailand,2020,9100
+Thailand,2021,9000
+Thailand,2022,20900
+Thailand,2023,89000
+Thailand,2024,80400
+Thailand,2025,138000
+Turkiye,2012,92
+Turkiye,2013,1
+Turkiye,2014,68
+Turkiye,2015,230
+Turkiye,2016,127
+Turkiye,2017,111
+Turkiye,2018,235
+Turkiye,2019,324
+Turkiye,2020,1290
+Turkiye,2021,3920
+Turkiye,2022,7540
+Turkiye,2023,67500
+Turkiye,2024,104900
+Turkiye,2025,237000
+United Arab Emirates,2012,200
+United Arab Emirates,2013,139
+United Arab Emirates,2014,49
+United Arab Emirates,2015,85
+United Arab Emirates,2016,58
+United Arab Emirates,2017,479
+United Arab Emirates,2018,270
+United Arab Emirates,2019,231
+United Arab Emirates,2020,691
+United Arab Emirates,2021,5100
+United Arab Emirates,2022,13700
+United Arab Emirates,2023,16900
+United Arab Emirates,2024,23900
+United Arab Emirates,2025,37000
+United Kingdom,2010,261
+United Kingdom,2011,1207
+United Kingdom,2012,2570
+United Kingdom,2013,3700
+United Kingdom,2014,14500
+United Kingdom,2015,29000
+United Kingdom,2016,39000
+United Kingdom,2017,49000
+United Kingdom,2018,62000
+United Kingdom,2019,75000
+United Kingdom,2020,178000
+United Kingdom,2021,310000
+United Kingdom,2022,370000
+United Kingdom,2023,450000
+United Kingdom,2024,550000
+United Kingdom,2025,700000
+Uruguay,2017,33
+Uruguay,2018,27
+Uruguay,2019,21
+Uruguay,2020,111
+Uruguay,2021,860
+Uruguay,2022,1590
+Uruguay,2023,2430
+Uruguay,2024,5600
+Uruguay,2025,13800
+USA,2010,1200
+USA,2011,17800
+USA,2012,54000
+USA,2013,97000
+USA,2014,118000
+USA,2015,114000
+USA,2016,160000
+USA,2017,194000
+USA,2018,360000
+USA,2019,325000
+USA,2020,294000
+USA,2021,630000
+USA,2022,990000
+USA,2023,1390000
+USA,2024,1520000
+USA,2025,1530000
+Uzbekistan,2023,9960
+Uzbekistan,2024,22600
+Uzbekistan,2025,30000
+Viet Nam,2018,3
+Viet Nam,2021,85
+Viet Nam,2022,7319
+Viet Nam,2023,32064
+Viet Nam,2024,69084
+Viet Nam,2025,180077
+World,2010,7450
+World,2011,49000
+World,2012,119000
+World,2013,201000
+World,2014,330000
+World,2015,520000
+World,2016,780000
+World,2017,1200000
+World,2018,2050000
+World,2019,2080000
+World,2020,2980000
+World,2021,6600000
+World,2022,10200000
+World,2023,13700000
+World,2024,17500000
+World,2025,21200000

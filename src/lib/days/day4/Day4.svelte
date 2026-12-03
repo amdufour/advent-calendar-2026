@@ -5,9 +5,9 @@
 	import { onMount, untrack } from 'svelte';
 	import { asset } from '$app/paths';
 	import { page } from '$app/state';
-	import { replaceState } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import Glyph from './Glyph.svelte';
-	import Dropdown from './Dropdown.svelte';
+	import Dropdown from '#lib/components/Dropdown.svelte';
 	import { changeArrow } from './arrow.js';
 	import { grouped, parse, formatArea, pct, TARGET, CONTINENTS } from './data.js';
 
@@ -90,9 +90,10 @@
 		set('target', reached ? '30' : null);
 		if (url.search === location.search) return;
 		const state = untrack(() => page.state);
-		// the same page, only its query changes: nothing for resolve() to do
+		// the same page, only its query changes (shallow: nothing reloads, scroll and focus
+		// stay where they are); nothing for resolve() to do
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		replaceState(url, state);
+		goto(url, { state, shallow: true, replace: true });
 	});
 	const SORTS = [
 		{ key: 'size', label: 'Largest waters first' },
@@ -411,7 +412,7 @@
 		{/if}
 		{#if data}
 			<form
-				class="filters flex flex-wrap items-end gap-x-4 gap-y-4 text-sm"
+				class="filters flex flex-wrap items-end gap-x-4 gap-y-4 text-sm lg:gap-y-2"
 				onsubmit={(e) => e.preventDefault()}
 				aria-label="Filter and sort the countries"
 			>
@@ -662,100 +663,6 @@
 </div>
 
 <style>
-	.field {
-		background: var(--panel);
-		border: 1px solid rgb(243 239 230 / 0.2);
-		border-radius: 6px;
-		padding: 6px 10px;
-		color: var(--ink);
-	}
-	.field:focus-visible,
-	.chip:focus-visible {
-		outline: 2px solid var(--color-pistachio);
-		outline-offset: 1px;
-	}
-	.chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 5px;
-		border: 1px solid rgb(243 239 230 / 0.2);
-		border-radius: 999px;
-		padding: 3px 12px;
-		color: var(--ink-soft);
-		transition:
-			background 0.15s,
-			color 0.15s;
-	}
-	/* phones: the button that opens the continent and order dropdowns */
-	.more-toggle {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		width: 100%; /* its own row, like the dropdowns it opens */
-		border: 1px solid rgb(243 239 230 / 0.2);
-		border-radius: 6px;
-		padding: 6px 10px;
-		color: var(--ink);
-	}
-	.more-toggle:focus-visible {
-		outline: 2px solid var(--color-pistachio);
-		outline-offset: 1px;
-	}
-	.more-toggle .chevron {
-		transition: transform 0.15s;
-	}
-	.more-toggle[aria-expanded='true'] .chevron {
-		transform: rotate(180deg);
-	}
-	.badge {
-		display: inline-grid;
-		place-items: center;
-		min-width: 18px;
-		height: 18px;
-		border-radius: 999px;
-		background: var(--color-pistachio);
-		color: var(--color-base);
-		font-size: 11px;
-		font-weight: 600;
-	}
-	.more {
-		display: none;
-	}
-	.more.open {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 8px;
-		width: 100%;
-	}
-	/* wider screens: always shown, in the filter row */
-	@media (min-width: 640px) {
-		.more-toggle {
-			display: none;
-		}
-		.more,
-		.more.open {
-			display: contents;
-		}
-	}
-	/* the small heading over each chip group */
-	.caption {
-		display: block;
-		margin-top: -4px;
-		margin-bottom: 4px;
-		font-size: 10px;
-		letter-spacing: 4%;
-		text-transform: uppercase;
-		color: var(--ink-soft);
-	}
-	.chip:hover {
-		color: var(--ink);
-	}
-	/* selected: a light wash, not a solid fill, so the green and red icons stay visible */
-	.chip.on {
-		background: rgb(243 239 230 / 0.16);
-		border-color: var(--ink);
-		color: var(--ink);
-	}
 	.side {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 230px;

@@ -21,6 +21,7 @@
 	--color-mist: #ded3de;
 	--color-caramel: #e6aa68;
 	--color-paprika: #d36135;
+	--color-cream: #f1f3cf; /* the top of Dec 5's ramp: the most electric cars sold */
 
 	/* Fonts (families) */
 	--font-body: 'IBM Plex Sans', sans-serif;
@@ -116,5 +117,117 @@
 	}
 	.pill.pill-white {
 		background: var(--ink);
+	}
+}
+
+/* the filter bar over a page's chart (Dec 4, Dec 5): search field, chips, chip-group captions,
+   and on phones a button that folds away the dropdowns (#lib/components/Dropdown) */
+@layer components {
+	.filters .field {
+		background: var(--panel);
+		border: 1px solid rgb(243 239 230 / 0.2);
+		border-radius: 6px;
+		padding: 6px 10px;
+		color: var(--ink);
+	}
+	/* the search field's clear button: the browser's own grey one swapped for an × in the
+	   ink (a mask, so it takes the colour) */
+	.filters input[type='search']::-webkit-search-cancel-button {
+		appearance: none;
+		width: 14px;
+		height: 14px;
+		margin-left: 6px;
+		background-color: var(--ink);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		cursor: pointer;
+	}
+	.filters .field:focus-visible,
+	.filters .chip:focus-visible {
+		outline: 2px solid var(--color-pistachio);
+		outline-offset: 1px;
+	}
+	.filters .chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		border: 1px solid rgb(243 239 230 / 0.2);
+		border-radius: 999px;
+		padding: 3px 12px;
+		color: var(--ink-soft);
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+	.filters .chip:hover {
+		color: var(--ink);
+	}
+	/* selected: a light wash, not a solid fill, so green and red icons stay visible */
+	.filters .chip.on {
+		background: rgb(243 239 230 / 0.16);
+		border-color: var(--ink);
+		color: var(--ink);
+	}
+	/* the small heading over each chip group */
+	.filters .caption {
+		display: block;
+		margin-top: -4px;
+		margin-bottom: 4px;
+		font-size: 10px;
+		letter-spacing: 4%;
+		text-transform: uppercase;
+		color: var(--ink-soft);
+	}
+	/* phones: the button that opens the dropdowns, on its own row */
+	.filters .more-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+		border: 1px solid rgb(243 239 230 / 0.2);
+		border-radius: 6px;
+		padding: 6px 10px;
+		color: var(--ink);
+	}
+	.filters .more-toggle:focus-visible {
+		outline: 2px solid var(--color-pistachio);
+		outline-offset: 1px;
+	}
+	.filters .more-toggle .chevron {
+		transition: transform 0.15s;
+	}
+	.filters .more-toggle[aria-expanded='true'] .chevron {
+		transform: rotate(180deg);
+	}
+	/* how many of the folded dropdowns are off their default */
+	.filters .badge {
+		display: inline-grid;
+		place-items: center;
+		min-width: 18px;
+		height: 18px;
+		border-radius: 999px;
+		background: var(--color-pistachio);
+		color: var(--color-base);
+		font-size: 11px;
+		font-weight: 600;
+	}
+	.filters .more {
+		display: none;
+	}
+	.filters .more.open {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 8px;
+		width: 100%;
+	}
+	/* wider screens: the dropdowns always shown, in the filter row */
+	@media (min-width: 640px) {
+		.filters .more-toggle {
+			display: none;
+		}
+		.filters .more,
+		.filters .more.open {
+			display: contents;
+		}
 	}
 }

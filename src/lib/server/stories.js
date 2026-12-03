@@ -113,11 +113,21 @@ export const STORIES = {
 	},
 	5: {
 		subject: 'Electric cars go mainstream',
-		headline: '20M+ EVs sold in 2025, 1 in 4 new cars',
+		headline: '[20M+](--color-cream) EVs were sold in 2025, 1 in 4 new cars',
 		caution: 'Sales dipped in China and US early 2026.',
 		changePeriod: '2024 → 2025',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Clean power'
+		cluster: 'Clean power',
+		source: [
+			{
+				label: 'IEA, Global EV Data Explorer (electric car sales, 2025)',
+				url: 'https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer'
+			},
+			{
+				label: 'Our World in Data, from the IEA (share of new cars that are electric)',
+				url: 'https://ourworldindata.org/grapher/electric-car-sales-share'
+			}
+		]
 	},
 	6: {
 		subject: 'Wild polio cases falling',
