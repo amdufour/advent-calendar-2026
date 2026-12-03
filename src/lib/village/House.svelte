@@ -24,7 +24,7 @@
 	import Friends from './eggs/Friends.svelte';
 	import SantaClause from './eggs/SantaClause.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
@@ -46,6 +46,7 @@
 		wake = null, // page-load intro: ms before this house's ground floor lights up
 		floorStep = 100, // page-load intro: ms between one floor lighting up and the next
 		wreathAt = null, // page-load intro: ms before today's wreath pops in
+		bounceAt = null, // page-load intro: ms before today's house bounces
 		openable = unlocked, // really open today, so it can be clicked even when the village shows an earlier date
 		today,
 		href
@@ -473,321 +474,337 @@
 			else if (document.activeElement !== el) onhover?.(null);
 		})}
 >
-	<g class="body" class:zoom={grown} style:transform-origin={`${house.w / 2}px 0px`}>
-		<!-- darkened until the house opens; the number plaque stays readable -->
-		<g class="paint" class:brownout>
-			<!-- roof behind wall so the parapet/cornice reads on top -->
-			<path d={roofPath(roof)} class={`roof roof-${roof.shape}`} style:--wall={color} />
+	<!-- page-load intro: today's house bounces once its lights are all on -->
+	<g
+		class="bounce"
+		class:intro={bounceAt != null}
+		style:--bounce-at={`${bounceAt ?? 0}ms`}
+		style:transform-origin={`${house.w / 2}px 0px`}
+	>
+		<g class="body" class:zoom={grown} style:transform-origin={`${house.w / 2}px 0px`}>
+			<!-- darkened until the house opens; the number plaque stays readable -->
+			<g class="paint" class:brownout>
+				<!-- roof behind wall so the parapet/cornice reads on top -->
+				<path d={roofPath(roof)} class={`roof roof-${roof.shape}`} style:--wall={color} />
 
-			<!-- wall -->
-			<rect x="0" y={-wallH} width={w} height={wallH} fill={color} />
-			{#if texture}
-				<rect x="0" y={-wallH} width={w} height={wallH} fill={`url(#tex-${texture})`} />
-			{/if}
-			<!-- soft side shading -->
-			<rect x={w - 5} y={-wallH} width="5" height={wallH} fill="#000" opacity="0.07" />
-			{#if roof.shape === 'flat'}
-				<rect x="-2" y={-wallH - 2} width={w + 4} height="3" class="cornice" />
-			{/if}
-			<!-- ground floor string course -->
-			<rect x="0" y={-G.ground - 1} width={w} height="2" fill="#000" opacity="0.08" />
+				<!-- wall -->
+				<rect x="0" y={-wallH} width={w} height={wallH} fill={color} />
+				{#if texture}
+					<rect x="0" y={-wallH} width={w} height={wallH} fill={`url(#tex-${texture})`} />
+				{/if}
+				<!-- soft side shading -->
+				<rect x={w - 5} y={-wallH} width="5" height={wallH} fill="#000" opacity="0.07" />
+				{#if roof.shape === 'flat'}
+					<rect x="-2" y={-wallH - 2} width={w + 4} height="3" class="cornice" />
+				{/if}
+				<!-- ground floor string course -->
+				<rect x="0" y={-G.ground - 1} width={w} height="2" fill="#000" opacity="0.08" />
 
-			<!-- upper floors -->
-			{#each floorsY as cy, fi (fi)}
-				{#each cols as cx, ci (ci)}
-					{@render windowAt(cx, cy, hasBox(fi, ci), fi + 1)}
+				<!-- upper floors -->
+				{#each floorsY as cy, fi (fi)}
+					{#each cols as cx, ci (ci)}
+						{@render windowAt(cx, cy, hasBox(fi, ci), fi + 1)}
+					{/each}
 				{/each}
-			{/each}
 
-			<!-- ground floor -->
-			{#each groundWins as cx, gi (gi)}
-				{@render windowAt(cx, groundY, false, 0)}
-			{/each}
+				<!-- ground floor -->
+				{#each groundWins as cx, gi (gi)}
+					{@render windowAt(cx, groundY, false, 0)}
+				{/each}
 
-			{#if egg === 'car' && unlocked}
-				<!-- easter egg (Home Alone): the burglars creep past the first-floor windows -->
-				<WetBandits
-					wins={cols}
-					cy={floorsY[0]}
-					ww={win[0]}
-					wh={win[1]}
-					glass={cols.map((cx) => windowPath(shape, cx, floorsY[0]))}
-					active={play}
-				/>
-			{/if}
-
-			{#if egg === 'gremlins' && unlocked}
-				<!-- easter egg (Gremlins): creatures pop up in the windows -->
-				<Gremlins wins={gremlinWins} wh={win[1]} active={play} />
-			{/if}
-
-			{#if egg === 'grinch'}
-				<!-- easter egg (the Grinch): a furry green arm snatches presents off the ledge -->
-				<g transform={`translate(${grinchWin.cx},${grinchWin.cy + win[1] / 2})`}>
-					<Grinch
-						active={play && unlocked}
-						side={grinchWin.side}
-						win={windowPath(shape, 0, -win[1] / 2)}
+				{#if egg === 'car' && unlocked}
+					<!-- easter egg (Home Alone): the burglars creep past the first-floor windows -->
+					<WetBandits
+						wins={cols}
+						cy={floorsY[0]}
 						ww={win[0]}
+						wh={win[1]}
+						glass={cols.map((cx) => windowPath(shape, cx, floorsY[0]))}
+						active={play}
 					/>
-				</g>
-			{/if}
+				{/if}
 
-			{#if egg === 'festivus'}
-				<!-- easter egg (Seinfeld): a Festivus pole and the Airing of Grievances -->
-				<Festivus
-					pole={festivusPole}
-					win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0], ww: win[0], wh: win[1] }}
-					active={play && unlocked}
-				/>
-			{/if}
+				{#if egg === 'gremlins' && unlocked}
+					<!-- easter egg (Gremlins): creatures pop up in the windows -->
+					<Gremlins wins={gremlinWins} wh={win[1]} active={play} />
+				{/if}
 
-			{#if shoe}
-				<!-- St Nicholas: a boot left on the windowsill; treats appear once the house opens.
-				     With The Santa Clause egg, the jolt of Santa landing makes it hop. -->
-				<g
-					transform={`translate(${groundWins[0]},${groundY + win[1] / 2})`}
-					class:jolt={egg === 'santaclause' && play && unlocked}
-				>
-					<rect x="-8" y="0" width="16" height="1.6" rx="0.6" class="sill" />
-					<g class="boot-hop">
-						{#if unlocked}
-							<g class="cane-flip">
-								<path d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6" class="cane" />
-								<path
-									d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6"
-									class="cane-stripe"
-								/>
-							</g>
-							<circle cx="-0.6" cy="-6.6" r="2.4" class="clementine" />
-							<circle cx="2.2" cy="-6" r="1.6" class="coin" />
-						{/if}
-						<path
-							d="M-5,0H5Q6.4,0 6.4,-1.6Q6.4,-3.4 3.4,-3.4H1.6V-7H-4.4Q-5.2,-7 -5.2,-6V0Z"
-							class="boot"
+				{#if egg === 'grinch'}
+					<!-- easter egg (the Grinch): a furry green arm snatches presents off the ledge -->
+					<g transform={`translate(${grinchWin.cx},${grinchWin.cy + win[1] / 2})`}>
+						<Grinch
+							active={play && unlocked}
+							side={grinchWin.side}
+							win={windowPath(shape, 0, -win[1] / 2)}
+							ww={win[0]}
 						/>
-						<path d="M-4.4,-6.6H1.6" class="boot-cuff" />
-						{#if houseSnow > 0}
-							<ellipse cx="4" cy="-3.4" rx="2.4" ry={0.3 + 0.6 * houseSnow} class="snow" />
+					</g>
+				{/if}
+
+				{#if egg === 'festivus'}
+					<!-- easter egg (Seinfeld): a Festivus pole and the Airing of Grievances -->
+					<Festivus
+						pole={festivusPole}
+						win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0], ww: win[0], wh: win[1] }}
+						active={play && unlocked}
+					/>
+				{/if}
+
+				{#if shoe}
+					<!-- St Nicholas: a boot left on the windowsill; treats appear once the house opens.
+				     With The Santa Clause egg, the jolt of Santa landing makes it hop. -->
+					<g
+						transform={`translate(${groundWins[0]},${groundY + win[1] / 2})`}
+						class:jolt={egg === 'santaclause' && play && unlocked}
+					>
+						<rect x="-8" y="0" width="16" height="1.6" rx="0.6" class="sill" />
+						<g class="boot-hop">
+							{#if unlocked}
+								<g class="cane-flip">
+									<path
+										d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6"
+										class="cane"
+									/>
+									<path
+										d="M-2.6,-4.6L-2.2,-12.6Q-2,-14.4 -0.2,-14.2Q1.2,-14 1,-12.6"
+										class="cane-stripe"
+									/>
+								</g>
+								<circle cx="-0.6" cy="-6.6" r="2.4" class="clementine" />
+								<circle cx="2.2" cy="-6" r="1.6" class="coin" />
+							{/if}
+							<path
+								d="M-5,0H5Q6.4,0 6.4,-1.6Q6.4,-3.4 3.4,-3.4H1.6V-7H-4.4Q-5.2,-7 -5.2,-6V0Z"
+								class="boot"
+							/>
+							<path d="M-4.4,-6.6H1.6" class="boot-cuff" />
+							{#if houseSnow > 0}
+								<ellipse cx="4" cy="-3.4" rx="2.4" ry={0.3 + 0.6 * houseSnow} class="snow" />
+							{/if}
+						</g>
+					</g>
+				{/if}
+
+				<!-- door -->
+				{#if egg === 'love' && unlocked}
+					<!-- easter egg (Love Actually): cue cards at the door -->
+					<g transform={`translate(${w / 2},0)`}><LoveActually active={play} side={freeSide} /></g>
+				{:else if egg === 'elf'}
+					<!-- easter egg (Elf): a revolving door that takes an elf for a spin -->
+					<g transform={`translate(${w / 2},0)`}><Elf active={play && unlocked} /></g>
+				{:else}
+					<path
+						d={`M${w / 2 - 9},0V-21a9,9 0 0,1 18,0V0Z`}
+						class="door"
+						class:door-open={unlocked}
+					/>
+				{/if}
+				<!-- doorstep where the footpath arrives -->
+				<rect x={w / 2 - 13} y="-2" width="26" height="3" rx="1" class="step" />
+				<!-- a tree and/or a lamp beside the door when it opens onto a square (signed offsets) -->
+				{#if decor.tree}
+					<Tree
+						tree={{ sx: w / 2 + decor.tree, sy: 0, h: 34, w: 18, flip: decor.tree > 0 }}
+						progress={0.2 + 0.8 * snow}
+					/>
+				{/if}
+				{#if decor.lamp}
+					<Prop prop={{ kind: 'lamp', x: w / 2 + decor.lamp, y: 0 }} {snow} />
+				{/if}
+				{#if bush}
+					<g transform={`translate(${bush.x},0)`}>
+						<circle cx={-bush.r * 0.7} cy={-bush.r * 0.8} r={bush.r * 0.8} class="bush" />
+						<circle cx={bush.r * 0.7} cy={-bush.r * 0.8} r={bush.r * 0.75} class="bush" />
+						<circle cx="0" cy={-bush.r * 1.2} r={bush.r} class="bush" />
+						{#if snow > 0}
+							<ellipse
+								cx="0"
+								cy={-bush.r * 1.95}
+								rx={bush.r * (0.4 + 0.5 * snow)}
+								ry={bush.r * (0.15 + 0.3 * snow)}
+								class="snow"
+							/>
 						{/if}
+					</g>
+				{/if}
+				{#if egg === 'bean' && unlocked}
+					<!-- easter egg (Mr. Bean): his Mini drives up with a huge tree tied on the roof -->
+					<g transform={`translate(${w / 2 - 27},0)`}><BeanMini active={play} {snow} /></g>
+				{/if}
+				{#if egg === 'car'}
+					<!-- easter egg (Home Alone): a pizza delivery car knocks the statue over -->
+					<g transform={`translate(${w / 2 - 18},0)`}
+						><PizzaCar active={play && unlocked} {snow} /></g
+					>
+				{/if}
+				{#if egg === 'tongue'}
+					<!-- easter egg (A Christmas Story): a tongue stuck to the frozen lamp post -->
+					<g transform={`translate(${tongueLamp.x},0)`}>
+						<TongueLamp
+							active={play && unlocked}
+							lamp={tongueLamp.own}
+							flip={tongueLamp.x > w / 2}
+							{snow}
+						/>
+					</g>
+				{/if}
+				{#if egg === 'nightmare'}
+					<!-- easter egg (The Nightmare Before Christmas): a spooky present and a ghost dog -->
+					<Nightmare
+						gift={w / 2 + freeSide * 16}
+						win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0] }}
+						active={play && unlocked}
+						{snow}
+					/>
+				{/if}
+				{#if egg === 'dog' && unlocked}
+					<!-- easter egg: a dog that chases its ball when the house is hovered -->
+					<g transform={`translate(${w * 0.5},-1)`}><Dog active={play} span={w * 0.32} /></g>
+				{/if}
+			</g>
+
+			<!-- snow on the roof: outside the darkening so it stays bright on unopened houses -->
+			{#if houseSnow > 0}
+				<path d={roofSnow} class="snow" opacity={0.55 + 0.45 * houseSnow} />
+			{/if}
+			{#if houseSnow > 0}
+				{#each floorsY as cy, fi (fi)}
+					{#each cols as cx, ci (ci)}
+						{@render windowSnow(cx, cy, hasBox(fi, ci))}
+					{/each}
+				{/each}
+				{#each groundWins as cx, gi (gi)}
+					{@render windowSnow(cx, groundY, false)}
+				{/each}
+			{/if}
+
+			{#if today}
+				<!-- today's house: a big wreath at the top (in the gable, on the dome or
+			     hanging on the parapet), so it shows even when the door is hidden -->
+				<g
+					transform={`translate(${w / 2},${roof.shape === 'flat' ? -wallH - roof.h / 2 - 1 : -wallH - roof.h * 0.42})`}
+				>
+					<g class="wreath-pop" class:intro={wreathAt != null} style:--at={`${wreathAt ?? 0}ms`}>
+						<circle r="16" class="glow" />
+						<circle r="7.4" class="wreath" />
+						<circle r="7.4" class="wreath-light" />
+						{#each [[-4.6, -5.4], [5.6, -3.6], [-6.4, 2.6], [3.4, 6.2], [0.6, -7.4]] as [bx, by], i (i)}
+							<circle cx={bx} cy={by} r="1.1" class="berry" />
+						{/each}
+						<path d="M0,6.6l-4.4,-2.6v5.6ZM0,6.6l4.4,-2.6v5.6Z" class="bow" />
+						<path d="M-0.6,7.4l-2.4,5h1.8l1.2,-3.4ZM0.6,7.4l2.4,5h-1.8l-1.2,-3.4Z" class="bow" />
+						<circle cy="6.6" r="1.3" class="bow" />
 					</g>
 				</g>
 			{/if}
 
-			<!-- door -->
-			{#if egg === 'love' && unlocked}
-				<!-- easter egg (Love Actually): cue cards at the door -->
-				<g transform={`translate(${w / 2},0)`}><LoveActually active={play} side={freeSide} /></g>
-			{:else if egg === 'elf'}
-				<!-- easter egg (Elf): a revolving door that takes an elf for a spin -->
-				<g transform={`translate(${w / 2},0)`}><Elf active={play && unlocked} /></g>
-			{:else}
-				<path d={`M${w / 2 - 9},0V-21a9,9 0 0,1 18,0V0Z`} class="door" class:door-open={unlocked} />
+			{#if egg === 'lights'}
+				<!-- easter egg (Christmas Vacation): far too many lights -->
+				<LightShow strands={lightStrands} active={play && unlocked} />
 			{/if}
-			<!-- doorstep where the footpath arrives -->
-			<rect x={w / 2 - 13} y="-2" width="26" height="3" rx="1" class="step" />
-			<!-- a tree and/or a lamp beside the door when it opens onto a square (signed offsets) -->
-			{#if decor.tree}
-				<Tree
-					tree={{ sx: w / 2 + decor.tree, sy: 0, h: 34, w: 18, flip: decor.tree > 0 }}
-					progress={0.2 + 0.8 * snow}
-				/>
+
+			{#if (nope || nopePreview) && !openable}
+				<!-- clicked before its day: "Not yet!" at the door, or at a window if the door is hidden -->
+				{#if nopeSpot}
+					<NotYet window={nopeSpot} />
+				{:else}
+					<g transform={`translate(${w / 2},0)`}><NotYet /></g>
+				{/if}
 			{/if}
-			{#if decor.lamp}
-				<Prop prop={{ kind: 'lamp', x: w / 2 + decor.lamp, y: 0 }} {snow} />
-			{/if}
-			{#if bush}
-				<g transform={`translate(${bush.x},0)`}>
-					<circle cx={-bush.r * 0.7} cy={-bush.r * 0.8} r={bush.r * 0.8} class="bush" />
-					<circle cx={bush.r * 0.7} cy={-bush.r * 0.8} r={bush.r * 0.75} class="bush" />
-					<circle cx="0" cy={-bush.r * 1.2} r={bush.r} class="bush" />
-					{#if snow > 0}
-						<ellipse
-							cx="0"
-							cy={-bush.r * 1.95}
-							rx={bush.r * (0.4 + 0.5 * snow)}
-							ry={bush.r * (0.15 + 0.3 * snow)}
-							class="snow"
-						/>
-					{/if}
-				</g>
-			{/if}
-			{#if egg === 'bean' && unlocked}
-				<!-- easter egg (Mr. Bean): his Mini drives up with a huge tree tied on the roof -->
-				<g transform={`translate(${w / 2 - 27},0)`}><BeanMini active={play} {snow} /></g>
-			{/if}
-			{#if egg === 'car'}
-				<!-- easter egg (Home Alone): a pizza delivery car knocks the statue over -->
-				<g transform={`translate(${w / 2 - 18},0)`}><PizzaCar active={play && unlocked} {snow} /></g
-				>
-			{/if}
-			{#if egg === 'tongue'}
-				<!-- easter egg (A Christmas Story): a tongue stuck to the frozen lamp post -->
-				<g transform={`translate(${tongueLamp.x},0)`}>
-					<TongueLamp
-						active={play && unlocked}
-						lamp={tongueLamp.own}
-						flip={tongueLamp.x > w / 2}
-						{snow}
-					/>
-				</g>
-			{/if}
-			{#if egg === 'nightmare'}
-				<!-- easter egg (The Nightmare Before Christmas): a spooky present and a ghost dog -->
-				<Nightmare
-					gift={w / 2 + freeSide * 16}
-					win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0] }}
+
+			{#if egg === 'santaclause'}
+				<!-- easter egg (The Santa Clause): Santa slips off the roof, leaving his suit -->
+				<SantaClause
+					roof={roofTopAt(w * 0.7) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					stand={w * 0.6}
+					edge={w - 16}
+					sleigh={w * 0.2}
+					win={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
+					glass={windowPath(shape, 0, 0)}
 					active={play && unlocked}
-					{snow}
 				/>
 			{/if}
-			{#if egg === 'dog' && unlocked}
-				<!-- easter egg: a dog that chases its ball when the house is hovered -->
-				<g transform={`translate(${w * 0.5},-1)`}><Dog active={play} span={w * 0.32} /></g>
-			{/if}
-		</g>
 
-		<!-- snow on the roof: outside the darkening so it stays bright on unopened houses -->
-		{#if houseSnow > 0}
-			<path d={roofSnow} class="snow" opacity={0.55 + 0.45 * houseSnow} />
-		{/if}
-		{#if houseSnow > 0}
-			{#each floorsY as cy, fi (fi)}
-				{#each cols as cx, ci (ci)}
-					{@render windowSnow(cx, cy, hasBox(fi, ci))}
-				{/each}
-			{/each}
-			{#each groundWins as cx, gi (gi)}
-				{@render windowSnow(cx, groundY, false)}
-			{/each}
-		{/if}
-
-		{#if today}
-			<!-- today's house: a big wreath at the top (in the gable, on the dome or
-			     hanging on the parapet), so it shows even when the door is hidden -->
-			<g
-				transform={`translate(${w / 2},${roof.shape === 'flat' ? -wallH - roof.h / 2 - 1 : -wallH - roof.h * 0.42})`}
-			>
-				<g class="wreath-pop" class:intro={wreathAt != null} style:--at={`${wreathAt ?? 0}ms`}>
-					<circle r="16" class="glow" />
-					<circle r="7.4" class="wreath" />
-					<circle r="7.4" class="wreath-light" />
-					{#each [[-4.6, -5.4], [5.6, -3.6], [-6.4, 2.6], [3.4, 6.2], [0.6, -7.4]] as [bx, by], i (i)}
-						<circle cx={bx} cy={by} r="1.1" class="berry" />
-					{/each}
-					<path d="M0,6.6l-4.4,-2.6v5.6ZM0,6.6l4.4,-2.6v5.6Z" class="bow" />
-					<path d="M-0.6,7.4l-2.4,5h1.8l1.2,-3.4ZM0.6,7.4l2.4,5h-1.8l-1.2,-3.4Z" class="bow" />
-					<circle cy="6.6" r="1.3" class="bow" />
-				</g>
-			</g>
-		{/if}
-
-		{#if egg === 'lights'}
-			<!-- easter egg (Christmas Vacation): far too many lights -->
-			<LightShow strands={lightStrands} active={play && unlocked} />
-		{/if}
-
-		{#if (nope || nopePreview) && !openable}
-			<!-- clicked before its day: "Not yet!" at the door, or at a window if the door is hidden -->
-			{#if nopeSpot}
-				<NotYet window={nopeSpot} />
-			{:else}
-				<g transform={`translate(${w / 2},0)`}><NotYet /></g>
-			{/if}
-		{/if}
-
-		{#if egg === 'santaclause'}
-			<!-- easter egg (The Santa Clause): Santa slips off the roof, leaving his suit -->
-			<SantaClause
-				roof={roofTopAt(w * 0.7) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
-				stand={w * 0.6}
-				edge={w - 16}
-				sleigh={w * 0.2}
-				win={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
-				glass={windowPath(shape, 0, 0)}
-				active={play && unlocked}
-			/>
-		{/if}
-
-		{#if egg === 'friends'}
-			<!-- easter egg (Friends): the Holiday Armadillo, Santa and Superman at the top windows
+			{#if egg === 'friends'}
+				<!-- easter egg (Friends): the Holiday Armadillo, Santa and Superman at the top windows
 			     (drawn over the window snow) -->
-			<Friends
-				wins={cols.map((cx) => ({ cx, cy: floorsY.at(-1), wh: win[1] }))}
-				glass={windowPath(shape, 0, 0)}
-				active={play && unlocked}
-			/>
-		{/if}
+				<Friends
+					wins={cols.map((cx) => ({ cx, cy: floorsY.at(-1), wh: win[1] }))}
+					glass={windowPath(shape, 0, 0)}
+					active={play && unlocked}
+				/>
+			{/if}
 
-		{#if egg === 'love'}
-			<!-- easter egg (Love Actually): a Billy Mack poster and the first lobster at the
+			{#if egg === 'love'}
+				<!-- easter egg (Love Actually): a Billy Mack poster and the first lobster at the
 			     top-floor windows (drawn over the window snow) -->
-			<LoveWindows
-				lobster={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
-				poster={{ cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] }}
-				glass={windowPath(shape, 0, 0)}
-				active={play && unlocked}
-			/>
-		{/if}
+				<LoveWindows
+					lobster={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
+					poster={{ cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] }}
+					glass={windowPath(shape, 0, 0)}
+					active={play && unlocked}
+				/>
+			{/if}
 
-		{#if egg === 'bean'}
-			<!-- easter egg (Mr. Bean): the turkey on his head, leaning out of the middle top-floor
+			{#if egg === 'bean'}
+				<!-- easter egg (Mr. Bean): the turkey on his head, leaning out of the middle top-floor
 		     window (drawn over the window snow) -->
-			<MrBean
-				win={{
-					cx: cols[Math.floor(perFloor / 2)],
-					cy: floorsY.at(-1),
-					ww: win[0],
-					wh: win[1]
-				}}
-				glass={windowPath(shape, 0, 0)}
-				active={play && unlocked}
-			/>
-		{/if}
+				<MrBean
+					win={{
+						cx: cols[Math.floor(perFloor / 2)],
+						cy: floorsY.at(-1),
+						ww: win[0],
+						wh: win[1]
+					}}
+					glass={windowPath(shape, 0, 0)}
+					active={play && unlocked}
+				/>
+			{/if}
 
-		{#if dieHard}
-			<!-- easter egg (Die Hard): off the roof on a fire hose and through a window -->
-			<DieHard {...dieHard} active={play && unlocked} />
-		{/if}
+			{#if dieHard}
+				<!-- easter egg (Die Hard): off the roof on a fire hose and through a window -->
+				<DieHard {...dieHard} active={play && unlocked} />
+			{/if}
 
-		{#if egg === 'cat'}
-			<!-- easter egg: a cat on the roof that licks its paw when the house is hovered -->
-			<g
-				transform={`translate(${w * 0.74},${roofTopAt(w * 0.74) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)})`}
-			>
-				<Cat active={play} />
+			{#if egg === 'cat'}
+				<!-- easter egg: a cat on the roof that licks its paw when the house is hovered -->
+				<g
+					transform={`translate(${w * 0.74},${roofTopAt(w * 0.74) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)})`}
+				>
+					<Cat active={play} />
+				</g>
+			{/if}
+
+			<!-- a decorated Christmas tree on the roof (roofTree = position across it), lit once the house opens -->
+			{#if roofTree != null}
+				<Prop
+					prop={{
+						kind: 'xmas',
+						x: w * roofTree,
+						y: roofTopAt(w * roofTree) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0),
+						scale: 1.6
+					}}
+					{snow}
+					lit={unlocked}
+				/>
+			{/if}
+
+			<!-- door number plaque -->
+			<g transform={`translate(${w / 2},-38)`}>
+				<rect x="-9" y="-7" width="18" height="13" rx="3" class="plaque" />
+				<text y="3.4" text-anchor="middle" class="num">{d.day}</text>
 			</g>
-		{/if}
 
-		<!-- a decorated Christmas tree on the roof (roofTree = position across it), lit once the house opens -->
-		{#if roofTree != null}
-			<Prop
-				prop={{
-					kind: 'xmas',
-					x: w * roofTree,
-					y: roofTopAt(w * roofTree) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0),
-					scale: 1.6
-				}}
-				{snow}
-				lit={unlocked}
+			<!-- focus ring -->
+			<rect
+				x="-3"
+				y={-wallH - roof.h - 3}
+				width={w + 6}
+				height={wallH + roof.h + 3}
+				rx="4"
+				class="focus"
 			/>
-		{/if}
-
-		<!-- door number plaque -->
-		<g transform={`translate(${w / 2},-38)`}>
-			<rect x="-9" y="-7" width="18" height="13" rx="3" class="plaque" />
-			<text y="3.4" text-anchor="middle" class="num">{d.day}</text>
 		</g>
-
-		<!-- focus ring -->
-		<rect
-			x="-3"
-			y={-wallH - roof.h - 3}
-			width={w + 6}
-			height={wallH + roof.h + 3}
-			rx="4"
-			class="focus"
-		/>
 	</g>
 </svelte:element>
 
@@ -985,6 +1002,27 @@
 		fill: #ffd166;
 		opacity: 0.4;
 		animation: pulse 2.4s ease-in-out infinite;
+	}
+	/* page-load intro: today's house swells, then springs back to its size */
+	.bounce.intro {
+		animation: house-bounce 700ms ease-in-out var(--bounce-at);
+	}
+	@keyframes house-bounce {
+		0% {
+			transform: scale(1);
+		}
+		30% {
+			transform: scale(1.18);
+		}
+		55% {
+			transform: scale(0.95);
+		}
+		75% {
+			transform: scale(1.04);
+		}
+		100% {
+			transform: scale(1);
+		}
 	}
 	/* page-load intro: the wreath pops in last */
 	.wreath-pop.intro {

@@ -328,24 +328,32 @@
 		introPlayed = true;
 		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) intro = true;
 	});
-	const INTRO_START = 1300; // 1s pause, then the first house wakes
+	const INTRO_START = 400; // a short pause, then the first house wakes
 	// one house at a time in calendar order, one floor at a time within each
-	// house; the per-floor step shrinks when many floors are lit (~3s in all)
+	// house, speeding up as it goes (the last houses light ~3x faster than the
+	// first), ~2.2s in all; today's house then bounces
 	const introPlan = $derived.by(() => {
 		const open = scene.houses.filter((h) => h.d.day <= shownDay).sort((a, b) => a.d.day - b.d.day);
-		const floors = open.reduce((n, h) => n + h.floors + 1, 0);
-		const step = Math.max(45, Math.min(120, 3000 / Math.max(1, floors)));
+		const pace = (i) => 1 - 0.65 * (open.length > 1 ? i / (open.length - 1) : 0);
+		const units = open.reduce((n, h, i) => n + (h.floors + 1.5) * pace(i), 0);
+		const base = Math.min(140, 2200 / Math.max(1, units));
 		/** @type {Record<number, number>} */
 		const wakeAt = {};
+		/** @type {Record<number, number>} */
+		const stepAt = {};
 		let t = INTRO_START;
-		for (const h of open) {
+		open.forEach((h, i) => {
+			const step = base * pace(i);
 			wakeAt[h.d.day] = t;
+			stepAt[h.d.day] = step;
 			t += (h.floors + 1) * step + step / 2; // a short beat between houses
-		}
-		return { wakeAt, step, end: t };
+		});
+		const last = open.at(-1);
+		const bounceAt = last ? wakeAt[last.d.day] + (last.floors + 1) * stepAt[last.d.day] : 0;
+		return { wakeAt, stepAt, bounceAt, end: Math.max(t, bounceAt + 300) };
 	});
-	const lampsAt = $derived(introPlan.end + 300);
-	const wreathAt = $derived(lampsAt + 800);
+	const lampsAt = $derived(introPlan.end + 200);
+	const wreathAt = $derived(lampsAt + 600);
 	// a house's easter egg waits until the intro has lit it (all its floors)
 	const lit = new SvelteSet();
 	$effect(() => {
@@ -356,7 +364,7 @@
 			.map((h) =>
 				setTimeout(
 					() => lit.add(h.d.day),
-					introPlan.wakeAt[h.d.day] + (h.floors + 1) * introPlan.step + 160
+					introPlan.wakeAt[h.d.day] + (h.floors + 1) * introPlan.stepAt[h.d.day] + 160
 				)
 			);
 		return () => timers.forEach(clearTimeout);
@@ -580,8 +588,11 @@
 							onhover={(day) => (hoverDay = day)}
 							unlocked={today ? isUnlocked(h.d, today) : false}
 							wake={intro && !lit.has(h.d.day) ? (introPlan.wakeAt[h.d.day] ?? null) : null}
-							floorStep={introPlan.step}
+							floorStep={introPlan.stepAt[h.d.day] ?? 100}
 							wreathAt={intro && !movedUp.has(h.d.day) ? wreathAt : null}
+							bounceAt={intro && !movedUp.has(h.d.day) && today && isToday(h.d, today)
+								? introPlan.bounceAt
+								: null}
 							openable={realToday ? isUnlocked(h.d, realToday) : false}
 							today={today ? isToday(h.d, today) : false}
 							href={resolve('/day/[door]', { door: String(h.d.day) })}

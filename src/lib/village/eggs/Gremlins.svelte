@@ -4,17 +4,21 @@
 	// A nod to Gremlins: when `active` a cute, big-eared furball pops up in a
 	// window, gets splashed with water (~1s)… and mischievous green creatures
 	// pop up in the other windows one after another, grinning.
-	// wins = [{ cx, cy, clip }] in house coordinates (clip = the window's path);
+	// wins = [{ cx, cy, clip }] in house coordinates (clip = the window's path, unused now they lean out);
 	// the first window gets the cute one. wh = window height.
 	let { wins = [], wh = 14, active = false } = $props();
 	const uid = $props.id();
+	const K = 1.3; // drawn bigger than life, so they read
 </script>
 
 <g aria-hidden="true" class:active>
 	{#each wins as wnd, i (i)}
-		<clipPath id={`gw-${uid}-${i}`}><path d={wnd.clip} /></clipPath>
+		<!-- they lean out, so they're only cut off at the sill -->
+		<clipPath id={`gw-${uid}-${i}`}
+			><rect x={wnd.cx - 30} y={wnd.cy - 60} width="60" height={60 + wh / 2} /></clipPath
+		>
 		<g clip-path={`url(#gw-${uid}-${i})`}>
-			<g transform={`translate(${wnd.cx},${wnd.cy + wh / 2})`}>
+			<g transform={`translate(${wnd.cx},${wnd.cy + wh / 2}) scale(${K})`}>
 				<g
 					class={i === 0 ? 'pop cute' : 'pop gremlin'}
 					style:--d={`${i === 0 ? 0.1 : 1.3 + (i - 1) * 0.22}s`}
@@ -72,7 +76,7 @@
 	{/each}
 	{#if wins.length}
 		<!-- a splash of water over the cute one -->
-		<g transform={`translate(${wins[0].cx},${wins[0].cy - wh / 2})`} class="splash">
+		<g transform={`translate(${wins[0].cx},${wins[0].cy + wh / 2 - 9 * K})`} class="splash">
 			{#each [-4, -1.5, 1.5, 4] as dx, k (k)}
 				<path
 					d={`M${dx},${-1 - (k % 2) * 1.5}q0.9,1.6 0,2.2q-0.9,-0.6 0,-2.2Z`}

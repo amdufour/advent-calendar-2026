@@ -14,11 +14,12 @@
 
 	let { roof, stand, edge, sleigh, win, glass, active = false } = $props();
 	const uid = $props.id();
+	const K = 1.6; // Scott and Santa are drawn bigger than life, so they read
 </script>
 
 <g aria-hidden="true" class:active style:--edge={`${edge - stand}px`} style:--drop={`${-roof}px`}>
 	<!-- the sleigh, parked on the roof -->
-	<g transform={`translate(${sleigh},${roof})`} class="show">
+	<g transform={`translate(${sleigh},${roof}) scale(${K})`} class="show">
 		<path d="M-10,0H8Q11,0 11,-3" class="runner" />
 		<path d="M-8,-1.4H-6V-0.2M5,-1.4V-0.2" class="runner" />
 		<circle cx="-4.6" cy="-6.6" r="3.2" class="sack" />
@@ -28,10 +29,13 @@
 
 	<!-- Scott Calvin at the window: "Hey!" -->
 	<g transform={`translate(${win.cx},${win.cy})`}>
-		<clipPath id={`sc-${uid}`}><path d={glass} /></clipPath>
+		<!-- he leans out, so he's only cut off at the sill -->
+		<clipPath id={`sc-${uid}`}
+			><rect x="-30" y="-60" width="60" height={60 + win.wh / 2} /></clipPath
+		>
 		<path d={glass} class="room" />
 		<g clip-path={`url(#sc-${uid})`}>
-			<g transform={`translate(0,${win.wh / 2})`}>
+			<g transform={`translate(0,${win.wh / 2}) scale(${K})`}>
 				<g class="scott">
 					<path d="M-5,0V-4Q-5,-7 0,-7Q5,-7 5,-4V0Z" class="robe" />
 					<path d="M-1.6,-7L0,-3L1.6,-7" class="robe-edge" />
@@ -46,7 +50,7 @@
 				</g>
 			</g>
 		</g>
-		<g transform={`translate(0,${-win.wh / 2 - 2})`}>
+		<g transform={`translate(0,${win.wh / 2 - 13.6 * K - 2})`}>
 			<g class="say"><Speech lines={['Hey!']} /></g>
 		</g>
 	</g>
@@ -55,7 +59,7 @@
 	<g transform={`translate(${stand},${roof})`}>
 		<g class="path">
 			<g class="tumble">
-				<g class="santa">
+				<g class="santa" transform={`scale(${K})`}>
 					<rect x="-3" y="-1.6" width="2.6" height="1.6" rx="0.4" class="boot" />
 					<rect x="0.4" y="-1.6" width="2.6" height="1.6" rx="0.4" class="boot" />
 					<rect x="-2.6" y="-6" width="2.2" height="4.6" class="suit" />
