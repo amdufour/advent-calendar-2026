@@ -37,15 +37,16 @@
 }
 
 @layer base {
+	/* clip, not hidden: hidden makes body a scroll container, which breaks position: sticky */
 	html {
 		font-family: var(--font-body);
-		overflow-x: hidden;
+		overflow-x: clip;
 	}
 
 	body {
 		background-color: var(--color-base-2);
 		color: var(--color-base);
-		overflow-x: hidden;
+		overflow-x: clip;
 	}
 }
 
@@ -57,6 +58,7 @@
 /* Utilities for custom font families */
 @layer utilities {
 	h1 {
+		margin: 0 0 1rem;
 		font-size: var(--text-2xl);
 		line-height: 1;
 		font-weight: 700;
@@ -94,5 +96,25 @@
 @layer components {
 	button {
 		cursor: pointer;
+	}
+
+	/* a word or number on a coloured tab, in the page intros, tooltips and labels; the
+	   background (and ink, on light pills) is set where it's used */
+	.pill {
+		display: inline-block;
+		padding: 1px 4px 3px;
+		border-radius: 4px;
+		color: var(--color-base);
+		font-weight: 600;
+		line-height: 1;
+		white-space: nowrap;
+		letter-spacing: 0.5px;
+		background: var(--color-pistachio);
+	}
+	.pill.worse {
+		background: var(--color-grapefruit);
+	}
+	.pill.pill-white {
+		background: var(--ink);
 	}
 }

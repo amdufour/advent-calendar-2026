@@ -104,16 +104,6 @@
 </article>
 
 <style>
-	.pill {
-		display: inline-block;
-		padding: 1px 6px 3px;
-		border-radius: 4px;
-		color: var(--color-base);
-		font-weight: 600;
-		line-height: 1;
-		white-space: nowrap;
-		letter-spacing: 0.5px;
-	}
 	.back {
 		transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 	}

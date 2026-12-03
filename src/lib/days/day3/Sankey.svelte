@@ -485,16 +485,10 @@
 	.tooltip .sub {
 		font-size: 13px;
 	}
+	/* the shared .pill (app.css), a touch smaller */
 	.tooltip .pill {
-		display: inline-block;
 		padding: 1px 4px 3px;
-		border-radius: 4px;
-		color: var(--color-base);
 		font-size: 13px;
-		font-weight: 600;
-		line-height: 1;
-		white-space: nowrap;
-		letter-spacing: 0.5px;
 	}
 	.tooltip .names {
 		margin-top: 0.15rem;

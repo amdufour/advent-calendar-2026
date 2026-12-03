@@ -90,13 +90,26 @@ export const STORIES = {
 		]
 	},
 	4: {
-		subject: '10% of the ocean protected',
-		headline: '10.01% of ocean protected (Apr 2026), up from 8.6% in 2024',
+		subject: 'We keep protecting our waters more',
 		caution: 'Aichi target was 10% by 2020: six years late.',
 		changePeriod: '2024 → Apr 2026',
 		goal: '30% of ocean by 2030 (30x30)',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Ocean'
+		cluster: 'Ocean',
+		source: [
+			{
+				label: 'Our World in Data, from the World Bank and UNEP-WCMC (2025)',
+				url: 'https://ourworldindata.org/grapher/marine-protected-areas'
+			},
+			{
+				label: 'Marine Regions, Maritime Boundaries v12 (waters area)',
+				url: 'https://www.marineregions.org/eez.php'
+			},
+			{
+				label: 'Natural Earth (maps)',
+				url: 'https://www.naturalearthdata.com/'
+			}
+		]
 	},
 	5: {
 		subject: 'Electric cars go mainstream',
