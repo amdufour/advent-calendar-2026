@@ -205,7 +205,12 @@
 	}
 	.note {
 		font-size: 5px;
-		fill: #ffd166;
+		/* red with a cream outline: reads on the yellow wall and the night sky */
+		fill: #c41e3a;
+		stroke: #fffbf3;
+		stroke-width: 0.6;
+		stroke-linejoin: round;
+		paint-order: stroke;
 		opacity: 0;
 	}
 	.heart {

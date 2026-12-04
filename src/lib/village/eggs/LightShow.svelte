@@ -40,7 +40,7 @@
 		opacity: 0;
 	}
 	.core {
-		filter: brightness(0.35) saturate(0.5);
+		filter: url(#dim-bulb);
 	}
 	.active .bulb .core {
 		animation: on 80ms var(--on) forwards;

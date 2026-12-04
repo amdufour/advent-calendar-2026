@@ -318,7 +318,7 @@
 		fill: #ffd166;
 	}
 	.unlit {
-		filter: brightness(0.4) saturate(0.15);
+		filter: url(#dim-prop);
 	}
 	.snow {
 		fill: #f4f7fb;

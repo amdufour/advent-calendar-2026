@@ -924,7 +924,7 @@
 		transition: filter 400ms ease;
 	}
 	.locked .paint {
-		filter: brightness(0.32) saturate(0.6);
+		filter: url(#dim-house);
 	}
 	.unlocked .paint {
 		filter: brightness(1.06);

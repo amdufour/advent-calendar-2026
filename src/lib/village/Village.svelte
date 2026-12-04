@@ -468,6 +468,19 @@
 				aria-label="Advent calendar: 24 houses stacked on a hillside, one per day"
 			>
 				<defs>
+					<!-- dimming as SVG filters: iOS Safari ignores CSS brightness()/saturate()
+					     on SVG elements, so locked houses looked lit there.
+					     Same math as brightness(b) saturate(s), in sRGB like CSS. -->
+					{#each [['dim-house', 0.32, 0.6], ['dim-prop', 0.4, 0.15], ['dim-bulb', 0.35, 0.5]] as [id, b, s] (id)}
+						<filter {id} color-interpolation-filters="sRGB">
+							<feComponentTransfer>
+								<feFuncR type="linear" slope={b} />
+								<feFuncG type="linear" slope={b} />
+								<feFuncB type="linear" slope={b} />
+							</feComponentTransfer>
+							<feColorMatrix type="saturate" values={s} />
+						</filter>
+					{/each}
 					<radialGradient id="window-glow">
 						<stop offset="0" stop-color="#fbe0b8" stop-opacity="0.85" />
 						<stop offset="0.45" stop-color="#e6aa68" stop-opacity="0.4" />
