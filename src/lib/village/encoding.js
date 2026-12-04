@@ -8,7 +8,8 @@ export const THEME_COLORS = {
 	'Women & girls': '#FFB7C3', // pink
 	Food: '#E6AA68', // ochre
 	Peace: '#7C6C77', // mauve grey
-	'LGBTQ+': '#485696' // violet
+	'LGBTQ+': '#485696', // violet
+	"Children's rights": '#C3ACCE' // lilac
 };
 
 // Width ← Scope (wider house = bigger reach)

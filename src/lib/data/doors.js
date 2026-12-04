@@ -67,13 +67,13 @@ export const DOORS = [
 		door: 6,
 		day: 6,
 		moment: 'St Nicholas Day',
-		theme: 'Health',
+		theme: "Children's rights",
 		kind: 'Improving trend',
-		change: -58.6,
-		scope: 'Regional',
-		seriesStart: 1980,
-		measure: 'Count',
-		certainty: 'Direct count'
+		change: null,
+		scope: 'Global',
+		seriesStart: 1979,
+		measure: 'Legal status',
+		certainty: 'Official record'
 	},
 	{
 		door: 7,

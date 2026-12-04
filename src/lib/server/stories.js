@@ -130,13 +130,17 @@ export const STORIES = {
 		]
 	},
 	6: {
-		subject: 'Wild polio cases falling',
-		headline: '99 cases (2024) → 41 (2025); Pakistan: 3 so far in 2026',
-		caution: 'GPEI budget cut ~30% in 2026.',
-		changePeriod: '2024 → 2025',
-		goal: 'Eradication',
-		sourceType: 'UN / intergovernmental',
-		cluster: 'Disease elimination'
+		subject: 'Bans on corporal punishment of children',
+		headline: '[70 countries](--color-lilac) now fully prohibit corporal punishment of children',
+		caution:
+			"Small 2026 change (+1 country). Only 15% of the world's children are fully protected in law; 25 more states committed to reform.",
+		goal: 'Universal prohibition by 2030 (SDG 16.2)',
+		sourceType: 'Research / NGO',
+		cluster: "Children's rights",
+		source: {
+			label: 'End Corporal Punishment, countdown to universal prohibition',
+			url: 'https://endcorporalpunishment.org/'
+		}
 	},
 	7: {
 		subject: 'Tropical forest loss drops',
