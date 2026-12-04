@@ -4,7 +4,7 @@
 	import { G, THEME_COLORS, WINDOW, WALL, flowerLevel } from './encoding.js';
 	import Tree from './Tree.svelte';
 	import Prop from './Prop.svelte';
-	import Dog from './eggs/Dog.svelte';
+	import Simpsons from './eggs/Simpsons.svelte';
 	import NotYet from './eggs/NotYet.svelte';
 	import PizzaCar from './eggs/PizzaCar.svelte';
 	import WetBandits from './eggs/WetBandits.svelte';
@@ -31,7 +31,7 @@
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: dog, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield
+		egg = null, // easter egg on this house: car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
 		hovered = false,
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
 		zoom = false, // its easter egg is playing: the house grows
@@ -720,10 +720,6 @@
 						{snow}
 					/>
 				{/if}
-				{#if egg === 'dog' && unlocked}
-					<!-- easter egg: a dog that chases its ball when the house is hovered -->
-					<g transform={`translate(${w * 0.5},-1)`}><Dog active={play} span={w * 0.32} /></g>
-				{/if}
 			</g>
 
 			<!-- snow on the roof: outside the darkening so it stays bright on unopened houses -->
@@ -827,6 +823,18 @@
 					margu={marguHere ? klaus.margu : null}
 					glass={windowPath(shape, 0, 0)}
 					active={play && unlocked}
+				/>
+			{/if}
+
+			{#if egg === 'simpsons' && unlocked}
+				<!-- easter egg (The Simpsons): the greyhound race on the roof, Homer's D'oh!,
+				     Marge's beehive, and Santa's Little Helper leaping into Bart's arms -->
+				<Simpsons
+					{w}
+					roof={roofTopAt(w / 2) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					homer={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
+					bart={{ cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] }}
+					active={play}
 				/>
 			{/if}
 

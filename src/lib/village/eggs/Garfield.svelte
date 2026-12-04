@@ -1,10 +1,11 @@
 <svelte:options namespace="svg" />
 
 <script>
-	// A Garfield Christmas (house 10). Garfield naps on the dome in a Santa hat.
-	// On hover he wakes (those heavy lids), a lasagna appears between his paws and
-	// is gone in three bites, his belly swells; then Odie pops up at the top-left
-	// window with the back scratcher he made him, and Garfield melts.
+	// A Garfield Christmas (house 10), kept subtle: hints rather than the cartoon.
+	// A fat orange tabby naps on the dome in a Santa hat. On hover he half-opens his
+	// sleepy eyes, a lasagna appears between his paws and is gone in three bites,
+	// his belly swells; then a goofy yellow dog with floppy ears and a lolling
+	// tongue pops up at the top-left window with a back scratcher, and the cat melts.
 	// garf = { x, y, angle }: his spot on the roof (house coords), facing left.
 	// odie = { cx, cy, wh }: the window Odie leans out of.
 	// litAt: page-load intro, ms at which the house's lights are all on. Until then
@@ -63,29 +64,20 @@
 					<ellipse cx="-2.4" cy="-0.5" rx="1.4" ry="0.8" class="odie" />
 					<path d="M1.6,-3.6L4.2,-5.4" class="odie-arm" />
 					<circle cx="4.3" cy="-5.5" r="1" class="odie" />
-					<!-- the head faces left (like the comic), clear of the scratcher in his right paw -->
+					<!-- the head faces left, clear of the scratcher in his right paw -->
 					<g transform="scale(-1,1)">
-						<!-- the two big brown ears flopping over each side (behind the head) -->
-						<path
-							d="M-1.6,-12.2C-1.6,-17.8 -7,-17.6 -6.8,-13.8C-6.7,-12.4 -5,-12 -4.4,-13.2C-4,-14.4 -3,-14.4 -0.2,-12.6Z"
-							class="ear"
-						/>
-						<path
-							d="M0.2,-12.8C0.4,-18.6 6.6,-18.6 6.6,-14.6C6.6,-13.2 5,-12.8 4.4,-13.8C3.8,-14.8 2.6,-14.8 2,-12.6Z"
-							class="ear"
-						/>
+						<!-- far ear, behind the head -->
+						<path d="M1.2,-12.6Q3,-13.2 3.5,-11.2Q3.3,-10.4 2.6,-10.6Z" class="ear" />
 						<ellipse cx="0.3" cy="-10.4" rx="2.9" ry="2.7" class="odie" />
-						<!-- mouth wide open: the lower jaw drops, dark inside -->
+						<!-- mouth open, dark inside, the lower jaw dropped -->
 						<path d="M1,-8.6Q3.4,-8.4 5.2,-8.9L4.8,-7.2Q3,-5.4 1.2,-7.4Z" class="mouth" />
 						<path d="M1.2,-7.4Q3,-5.4 4.8,-7.2Q4.7,-6 3,-5.6Q1.4,-5.8 1.2,-7.4Z" class="odie" />
-						<!-- the giant tongue: out of the mouth, over the jaw, ending in a big round lobe -->
-						<g>
-							<path
-								d="M2,-8C3.6,-8.2 5.2,-8.3 6.6,-8.5C8.4,-9.1 10,-7.9 9.6,-6.3C9.2,-4.8 7.2,-4.8 6.6,-6.1C5,-6.5 3.4,-6.8 2,-7Z"
-								class="tongue-red"
-							/>
-							<path d="M2.8,-7.5Q5.6,-7.4 7.6,-7" class="line" />
-						</g>
+						<!-- the tongue, lolling out sideways -->
+						<path
+							d="M2,-8C3.6,-8.2 5.2,-8.3 6.6,-8.5C8.4,-9.1 10,-7.9 9.6,-6.3C9.2,-4.8 7.2,-4.8 6.6,-6.1C5,-6.5 3.4,-6.8 2,-7Z"
+							class="tongue-red"
+						/>
+						<path d="M2.8,-7.5Q5.6,-7.4 7.6,-7" class="tongue-line" />
 						<!-- drool, dripping off the end of his tongue -->
 						{#each [0, 1] as n (n)}
 							<path
@@ -99,13 +91,17 @@
 							d="M0.6,-8.6Q0.6,-10.8 3,-10.8Q5.8,-10.8 5.9,-9.3Q5.8,-8.4 5.2,-8.6Q3,-8.2 0.6,-8.6Z"
 							class="odie"
 						/>
-						<ellipse cx="5.4" cy="-9.9" rx="0.95" ry="0.75" class="ink" />
-						<circle cx="5.2" cy="-10.2" r="0.22" class="white" />
-						<!-- huge eyes -->
-						<ellipse cx="-0.1" cy="-12.3" rx="1.15" ry="1.55" class="white eye-rim" />
-						<ellipse cx="2" cy="-12.5" rx="1.15" ry="1.55" class="white eye-rim" />
-						<circle cx="0.3" cy="-12.2" r="0.32" class="ink" />
-						<circle cx="2.3" cy="-12.4" r="0.32" class="ink" />
+						<ellipse cx="5.4" cy="-9.9" rx="0.8" ry="0.62" class="ink" />
+						<!-- small happy eyes -->
+						<circle cx="-0.3" cy="-11.4" r="0.45" class="ink" />
+						<circle cx="1.6" cy="-11.6" r="0.45" class="ink" />
+						<circle cx="-0.15" cy="-11.55" r="0.14" class="white" />
+						<circle cx="1.75" cy="-11.75" r="0.14" class="white" />
+						<!-- near ear: long, brown, floppy -->
+						<path
+							d="M-1.6,-12.6Q-3.8,-12.4 -3.9,-9.6Q-3.8,-7.6 -2.8,-7.9Q-2.2,-8.6 -2.3,-10.2Q-2.1,-11.6 -0.8,-12.4Z"
+							class="ear"
+						/>
 					</g>
 				</g>
 			</g>
@@ -129,36 +125,32 @@
 				</g>
 				<ellipse cx="-3.6" cy="-0.7" rx="1.7" ry="0.75" class="fur" />
 				<g class="head">
-					<!-- a big head, like the strip -->
-					<!-- (his ears are on top of his head, under the Santa hat) -->
-					<ellipse cx="-4.2" cy="-7.4" rx="4.7" ry="3.9" class="fur" />
-					<path d="M-8.9,-7.2l1,0.2M-9,-6.2l1,0M0.5,-7.5l-1,0.2" class="stripe" />
-					<!-- very big eyes, tall and touching, almost shut under heavy lids -->
+					<ellipse cx="-4.2" cy="-7" rx="4" ry="3.3" class="fur" />
+					<path d="M-8,-7.2l0.9,0.2M-8.1,-6.3l0.9,0M-0.5,-7.3l-0.9,0.2" class="stripe" />
+					<!-- sleepy cat eyes, under heavy lids -->
 					<clipPath id={`${uid}-eyes`}>
-						<ellipse cx="-5.65" cy="-8.3" rx="1.45" ry="1.9" />
-						<ellipse cx="-2.85" cy="-8.3" rx="1.45" ry="1.9" />
+						<ellipse cx="-5.6" cy="-7.6" rx="0.95" ry="0.75" />
+						<ellipse cx="-2.8" cy="-7.6" rx="0.95" ry="0.75" />
 					</clipPath>
-					<ellipse cx="-5.65" cy="-8.3" rx="1.45" ry="1.9" class="white" />
-					<ellipse cx="-2.85" cy="-8.3" rx="1.45" ry="1.9" class="white" />
-					<circle cx="-5.9" cy="-6.95" r="0.42" class="ink" />
-					<circle cx="-3.1" cy="-6.95" r="0.42" class="ink" />
+					<ellipse cx="-5.6" cy="-7.6" rx="0.95" ry="0.75" class="iris" />
+					<ellipse cx="-2.8" cy="-7.6" rx="0.95" ry="0.75" class="iris" />
+					<ellipse cx="-5.6" cy="-7.5" rx="0.2" ry="0.6" class="ink" />
+					<ellipse cx="-2.8" cy="-7.5" rx="0.2" ry="0.6" class="ink" />
 					<g clip-path={`url(#${uid}-eyes)`}>
 						<g class="lid">
-							<rect x="-7.2" y="-12" width="5.9" height="5.6" class="lid-fur" />
-							<path d="M-7.2,-6.4H-1.3" class="lid-line" />
+							<rect x="-6.7" y="-10" width="5" height="3.15" class="lid-fur" />
+							<path d="M-6.7,-6.85H-1.7" class="lid-line" />
 						</g>
 					</g>
-					<ellipse cx="-5.65" cy="-8.3" rx="1.45" ry="1.9" class="eye-rim" />
-					<ellipse cx="-2.85" cy="-8.3" rx="1.45" ry="1.9" class="eye-rim" />
-					<!-- puffy cream muzzle, pink nose, whiskers -->
-					<ellipse cx="-5.4" cy="-5.15" rx="1.5" ry="1.05" class="muzzle" />
-					<ellipse cx="-3.1" cy="-5.15" rx="1.5" ry="1.05" class="muzzle" />
-					<ellipse cx="-4.25" cy="-6.05" rx="0.75" ry="0.48" class="nose" />
-					<path d="M-6.9,-5.3l-2,-0.5M-6.9,-4.8l-2,0.2M-1.6,-5.3l1.8,-0.5" class="whisker" />
+					<!-- cream muzzle, small pink nose, white whiskers -->
+					<ellipse cx="-4.2" cy="-5.2" rx="1.6" ry="0.95" class="muzzle" />
+					<path d="M-4.7,-6.25h1l-0.5,0.6Z" class="nose" />
+					<path d="M-4.2,-5.65q-0.4,0.5 -0.9,0.2M-4.2,-5.65q0.4,0.5 0.9,0.2" class="mouth-line" />
+					<path d="M-5.6,-5.3l-2.4,-0.5M-5.6,-4.9l-2.4,0.3M-2.8,-5.3l2.2,-0.5" class="whisker" />
 					<!-- Santa hat -->
-					<path d="M-8.6,-10.3C-7.8,-14.6 -3.2,-15.8 1,-13.6L-1.2,-10.5Z" class="hat" />
-					<path d="M-8.9,-10Q-5,-11.7 -1,-10.3" class="hat-trim" />
-					<circle cx="1.2" cy="-13.4" r="1" class="white" />
+					<path d="M-8,-9.6C-7.2,-13.8 -3,-15 1,-12.9L-1,-9.8Z" class="hat" />
+					<path d="M-8.3,-9.3Q-4.6,-10.9 -0.9,-9.6" class="hat-trim" />
+					<circle cx="1.2" cy="-12.7" r="1" class="white" />
 				</g>
 				<ellipse cx="-1.2" cy="-0.6" rx="1.6" ry="0.7" class="fur" />
 
@@ -227,65 +219,60 @@
 </g>
 
 <style>
-	/* black outlines, like the comic strip */
+	/* a real-ish orange tabby: soft darker-orange outlines, no black ink */
 	.fur {
-		fill: #f6a42c;
-		stroke: #2a1a10;
-		stroke-width: 0.3;
+		fill: #e8913a;
+		stroke: #a85e1e;
+		stroke-width: 0.25;
 	}
 	.lid-fur {
-		fill: #f6a42c;
+		fill: #e8913a;
 	}
 	.tail {
 		fill: none;
-		stroke: #f6a42c;
+		stroke: #e8913a;
 		stroke-width: 1.3;
 		stroke-linecap: round;
 	}
 	.tail-edge {
 		fill: none;
-		stroke: #2a1a10;
-		stroke-width: 1.9;
+		stroke: #a85e1e;
+		stroke-width: 1.75;
 		stroke-linecap: round;
 	}
-	.stripe,
-	.lid-line,
-	.line,
-	.whisker {
+	.stripe {
 		fill: none;
-		stroke: #2a1a10;
+		stroke: #b2601e;
 		stroke-width: 0.5;
 		stroke-linecap: round;
 	}
-	.lid-line {
-		stroke-width: 0.35;
-	}
-	.line {
-		stroke-width: 0.3;
+	.lid-line,
+	.mouth-line {
+		fill: none;
+		stroke: #6b3a14;
+		stroke-width: 0.25;
+		stroke-linecap: round;
 	}
 	.whisker {
-		stroke-width: 0.2;
+		fill: none;
+		stroke: #fff6e6;
+		stroke-width: 0.16;
+		stroke-linecap: round;
+	}
+	.iris {
+		fill: #c9c24a;
 	}
 	.white {
 		fill: #fff;
-	}
-	.eye-rim {
-		fill: none;
-		stroke: #2a1a10;
-		stroke-width: 0.25;
 	}
 	.ink {
 		fill: #2a2a30;
 	}
 	.muzzle {
-		fill: #fde4a0;
-		stroke: #2a1a10;
-		stroke-width: 0.25;
+		fill: #f7dcae;
 	}
 	.nose {
-		fill: #f2a0b0;
-		stroke: #2a1a10;
-		stroke-width: 0.2;
+		fill: #e98a98;
 	}
 	.hat {
 		fill: #c62f2f;
@@ -317,33 +304,37 @@
 		stroke-linecap: round;
 		opacity: 0;
 	}
+	/* a scruffy golden dog: soft outlines */
 	.odie {
-		fill: #fbe8a6;
-		stroke: #2a1a10;
-		stroke-width: 0.3;
-	}
-	.white.eye-rim {
-		fill: #fff;
+		fill: #e9c46a;
+		stroke: #a7802f;
+		stroke-width: 0.25;
 	}
 	.mouth {
 		fill: #5a1e1e;
-		stroke: #2a1a10;
-		stroke-width: 0.3;
+		stroke: #a7802f;
+		stroke-width: 0.25;
 	}
 	.tongue-red {
-		fill: #d8433d;
-		stroke: #2a1a10;
-		stroke-width: 0.3;
+		fill: #e0606a;
+		stroke: #a83a42;
+		stroke-width: 0.2;
+	}
+	.tongue-line {
+		fill: none;
+		stroke: #a83a42;
+		stroke-width: 0.2;
+		stroke-linecap: round;
 	}
 	.odie-arm {
-		stroke: #fbe8a6;
+		stroke: #e9c46a;
 		stroke-width: 1.5;
 		stroke-linecap: round;
 	}
 	.ear {
 		fill: #8b4a22;
-		stroke: #2a1a10;
-		stroke-width: 0.3;
+		stroke: #5a3418;
+		stroke-width: 0.25;
 	}
 	.rod {
 		fill: none;
@@ -432,7 +423,7 @@
 		}
 		7%,
 		84% {
-			transform: translateY(-0.95px);
+			transform: translateY(-0.6px);
 		}
 		90%,
 		100% {
@@ -628,7 +619,7 @@
 		}
 		/* hovered: the end of the story, Odie scratching a lidded, happy Garfield */
 		.active .lid {
-			transform: translateY(-0.95px);
+			transform: translateY(-0.6px);
 		}
 		.active .pop,
 		.active .stick {

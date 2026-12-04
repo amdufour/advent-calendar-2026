@@ -35,7 +35,7 @@
 
 	// Easter eggs that live on a house: which house gets which
 	const HOUSE_EGGS = {
-		11: 'dog',
+		11: 'simpsons',
 		6: 'santaclause',
 		3: 'car',
 		19: 'tongue',
