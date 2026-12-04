@@ -4,7 +4,6 @@
 	import { G, THEME_COLORS, WINDOW, WALL, flowerLevel } from './encoding.js';
 	import Tree from './Tree.svelte';
 	import Prop from './Prop.svelte';
-	import Cat from './eggs/Cat.svelte';
 	import Dog from './eggs/Dog.svelte';
 	import NotYet from './eggs/NotYet.svelte';
 	import PizzaCar from './eggs/PizzaCar.svelte';
@@ -24,6 +23,7 @@
 	import Friends from './eggs/Friends.svelte';
 	import SantaClause from './eggs/SantaClause.svelte';
 	import Klaus from './eggs/Klaus.svelte';
+	import Garfield from './eggs/Garfield.svelte';
 
 	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
 	let {
@@ -31,7 +31,7 @@
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: cat, dog, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus
+		egg = null, // easter egg on this house: dog, car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield
 		hovered = false,
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
 		zoom = false, // its easter egg is playing: the house grows
@@ -316,6 +316,19 @@
 			sky: roofTopAt(w / 2) - lift,
 			jesper: { cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] },
 			margu: { cx: cols[0], cy: floorsY.at(-1), wh: win[1] }
+		};
+	});
+
+	// Easter egg (A Garfield Christmas): Garfield naps on the left of the roof (clear of
+	// the chimney), tilted to its slope; Odie leans out of the top-left window
+	const garfield = $derived.by(() => {
+		if (egg !== 'garfield') return null;
+		const lift = houseSnow > 0 ? 1 + 3 * houseSnow : 0;
+		const x = w * 0.36;
+		const slope = (roofTopAt(x + 1) - roofTopAt(x - 1)) / 2;
+		return {
+			garf: { x, y: roofTopAt(x) - lift + 0.6, angle: (Math.atan(slope) * 180) / Math.PI },
+			odie: { cx: cols[0], cy: floorsY.at(-1), wh: win[1] }
 		};
 	});
 
@@ -817,6 +830,15 @@
 				/>
 			{/if}
 
+			{#if garfield && unlocked}
+				<!-- easter egg (A Garfield Christmas): Garfield on the roof, lasagna, Odie's back scratcher -->
+				<Garfield
+					{...garfield}
+					active={play}
+					litAt={wake != null ? wake + house.floors * floorStep + 160 : null}
+				/>
+			{/if}
+
 			{#if egg === 'friends'}
 				<!-- easter egg (Friends): the Holiday Armadillo, Santa and Superman at the top windows
 			     (drawn over the window snow) -->
@@ -856,15 +878,6 @@
 			{#if dieHard}
 				<!-- easter egg (Die Hard): off the roof on a fire hose and through a window -->
 				<DieHard {...dieHard} active={play && unlocked} />
-			{/if}
-
-			{#if egg === 'cat'}
-				<!-- easter egg: a cat on the roof that licks its paw when the house is hovered -->
-				<g
-					transform={`translate(${w * 0.74},${roofTopAt(w * 0.74) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)})`}
-				>
-					<Cat active={play} />
-				</g>
 			{/if}
 
 			<!-- a decorated Christmas tree on the roof (roofTree = position across it), lit once the house opens -->

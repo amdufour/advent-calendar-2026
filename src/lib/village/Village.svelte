@@ -35,7 +35,6 @@
 
 	// Easter eggs that live on a house: which house gets which
 	const HOUSE_EGGS = {
-		21: 'cat',
 		11: 'dog',
 		6: 'santaclause',
 		3: 'car',
@@ -50,19 +49,20 @@
 		4: 'love',
 		5: 'bean',
 		7: 'friends',
-		9: 'klaus'
+		9: 'klaus',
+		10: 'garfield'
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
 	// only where it hides no window of a house behind in any layout, and clear of
-	// the roof eggs (Santa takes off from the middle of 24, the cat sits at 0.74 on 21)
+	// the roof eggs (Santa takes off from the middle of 24)
 	const CHIMNEYS = {
 		1: 0.7,
 		3: 0.3,
 		5: 0.7,
 		9: 0.3,
 		10: 0.66, // on tablet it just covers the corner of house 13's ground-floor window
-		18: 0.74,
-		21: 0.5,
+		18: 0.26, // on tablet it grazes the edge of a shutter on house 22
+		21: 0.7, // on phone it grazes the edge of a shutter on house 22
 		22: 0.26,
 		24: 0.26
 	};
