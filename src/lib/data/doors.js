@@ -80,11 +80,11 @@ export const DOORS = [
 		day: 7,
 		theme: 'Nature',
 		kind: 'Improving trend',
-		change: -35.8,
+		change: 78.1,
 		scope: 'Global',
-		seriesStart: 2002,
-		measure: 'Amount',
-		certainty: 'Satellite'
+		seriesStart: 2010,
+		measure: 'Count',
+		certainty: 'Survey'
 	},
 	{
 		door: 8,

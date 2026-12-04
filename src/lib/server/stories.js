@@ -143,13 +143,41 @@ export const STORIES = {
 		}
 	},
 	7: {
-		subject: 'Tropical forest loss drops',
-		headline: 'Primary rainforest loss: 6.7M ha (2024) → 4.3M ha (2025), −36%',
-		caution: '2024 was a record high; still 46% above a decade ago.',
-		changePeriod: '2024 → 2025',
-		goal: 'End forest loss by 2030 (Glasgow pledge)',
+		subject: 'Wild tigers population nearly doubled',
+		headline:
+			'After a sharp decline in the 20th century, wild tigers are now [~5,700](--color-caramel) (2025), up from ~3,200 in 2010.',
+		caution:
+			'Exception, not the trend: Living Planet Index shows monitored wildlife populations down 73% since 1970. Part of the rise is better counting (India camera-trap surveys). Check latest country estimates.',
+		changePeriod: '2010 → 2025',
+		goal: 'Double wild tigers by 2022 (TX2 goal, 2010 St Petersburg summit) ≈ 6,400',
 		sourceType: 'Research / NGO',
-		cluster: 'Forests'
+		cluster: 'Wildlife',
+		source: [
+			{
+				label: 'Britannica (1900 and 1999 estimates)',
+				url: 'https://www.britannica.com/explore/savingearth/?p=6756'
+			},
+			{
+				label: 'Statista (2016 estimate)',
+				url: 'https://statista.com/chart/10462/the-wild-tigers-are-roaring-again'
+			},
+			{
+				label: 'WWF, Global Tiger Forum estimate (2023)',
+				url: 'https://www.worldwildlife.org/news/stories/new-tiger-population-estimate-of-5574-wild-tigers-announced-by-global-tiger-forum'
+			},
+			{
+				label: 'Southeast Asia Globe (by country)',
+				url: 'https://seasia.co/2025/05/25/how-many-tigers-are-left-in-the-world-heres-the-latest-data'
+			},
+			{
+				label: 'The Himalayan Times (Nepal, 2026)',
+				url: 'https://thehimalayantimes.com/nepal/nepals-tiger-population-climbs-to-429-nearly-quadrupling-since-2010'
+			},
+			{
+				label: 'WWF Living Planet Report 2026',
+				url: 'https://wwflpr.awsassets.panda.org/downloads/living-planet-report-2026-english.pdf'
+			}
+		]
 	},
 	8: {
 		subject: 'Record women in parliaments',
