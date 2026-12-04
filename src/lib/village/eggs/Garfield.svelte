@@ -146,7 +146,14 @@
 					<ellipse cx="-4.2" cy="-5.2" rx="1.6" ry="0.95" class="muzzle" />
 					<path d="M-4.7,-6.25h1l-0.5,0.6Z" class="nose" />
 					<path d="M-4.2,-5.65q-0.4,0.5 -0.9,0.2M-4.2,-5.65q0.4,0.5 0.9,0.2" class="mouth-line" />
-					<path d="M-5.6,-5.3l-2.4,-0.5M-5.6,-4.9l-2.4,0.3M-2.8,-5.3l2.2,-0.5" class="whisker" />
+					<!-- whisker pads and a full set of whiskers: his "mustache" -->
+					{#each [[-5, -5.35], [-4.7, -4.85], [-3.7, -5.35], [-3.4, -4.85]] as [dx, dy], i (i)}
+						<circle cx={dx} cy={dy} r="0.13" class="whisker-dot" />
+					{/each}
+					<path
+						d="M-5.3,-5.4Q-6.8,-6 -8.4,-6M-5.4,-5.1Q-7,-5.1 -8.6,-4.8M-5.3,-4.8Q-6.8,-4.3 -8.2,-3.7M-3.1,-5.4Q-1.6,-6 0,-6M-3,-5.1Q-1.4,-5.1 0.2,-4.8M-3.1,-4.8Q-1.6,-4.3 -0.2,-3.7"
+						class="whisker"
+					/>
 					<!-- Santa hat -->
 					<path d="M-8,-9.6C-7.2,-13.8 -3,-15 1,-12.9L-1,-9.8Z" class="hat" />
 					<path d="M-8.3,-9.3Q-4.6,-10.9 -0.9,-9.6" class="hat-trim" />
@@ -256,8 +263,11 @@
 	.whisker {
 		fill: none;
 		stroke: #fff6e6;
-		stroke-width: 0.16;
+		stroke-width: 0.26;
 		stroke-linecap: round;
+	}
+	.whisker-dot {
+		fill: #a85e1e;
 	}
 	.iris {
 		fill: #c9c24a;
