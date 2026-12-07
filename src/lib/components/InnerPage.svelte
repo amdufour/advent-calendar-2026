@@ -53,13 +53,10 @@
 <Weather {progress} behind />
 
 <!-- Straight on the night sky, at least one screen tall (minus the layout's p-6):
-     the content stretches, the source sits at the bottom.
-     Colours for content on the sky (the calendar's cream ink and navy panels):
-     --ink text and strong marks · --ink-soft secondary text · --panel tooltips and boxes ·
-     --gap the dark line between touching shapes -->
+     the content stretches, the source sits at the bottom. `.on-sky` (app.css) sets the colours
+     for content on the sky: --ink, --ink-soft, --panel, --gap -->
 <article
-	class="relative z-10 container flex min-h-[calc(100svh-3rem)] flex-col text-(--ink)"
-	style="--ink: #f3efe6; --ink-soft: rgb(243 239 230 / 0.68); --panel: rgb(15 31 56 / 0.82); --gap: #0f1f38;"
+	class="on-sky relative z-10 container flex min-h-[calc(100svh-3rem)] flex-col text-(--ink)"
 >
 	<nav>
 		<!-- on hover, arrow and label slide left together, back towards the calendar -->

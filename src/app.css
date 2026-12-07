@@ -38,6 +38,24 @@
 	--text-3xl: 3rem; /* 40px */
 }
 
+/* The night-sky colours below as Tailwind colours too (text-ink, text-ink-soft, bg-panel,
+   border-gap…). `inline`: the classes use var(--ink) itself, so they follow .on-sky */
+@theme inline {
+	--color-ink: var(--ink);
+	--color-ink-soft: var(--ink-soft);
+	--color-panel: var(--panel);
+	--color-gap: var(--gap);
+}
+
+/* Colours for content on the night sky (each door's inner page, InnerPage.svelte): the
+   calendar's cream ink and navy panels */
+.on-sky {
+	--ink: #f3efe6; /* text and strong marks */
+	--ink-soft: rgb(243 239 230 / 0.68); /* secondary text */
+	--panel: rgb(15 31 56 / 0.82); /* tooltips and boxes */
+	--gap: #0f1f38; /* the dark line between touching shapes */
+}
+
 @layer base {
 	/* clip, not hidden: hidden makes body a scroll container, which breaks position: sticky */
 	html {

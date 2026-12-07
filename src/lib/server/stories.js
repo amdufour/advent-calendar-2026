@@ -194,12 +194,17 @@ export const STORIES = {
 		}
 	},
 	9: {
-		subject: 'EU wind and solar beat fossil fuels',
-		headline: 'Wind+solar 30% vs fossil 29% (2025); coal at record low 9.2%',
+		subject: 'EU keeps getting greener',
+		headline:
+			'Since overtaking fossil fuels, the share of the EU’s renewable electricity generation has increased each year.',
 		caution: 'Gas generation rose in 2025.',
 		changePeriod: '2020 → 2025',
 		sourceType: 'Research / NGO',
-		cluster: 'Clean power'
+		cluster: 'Clean power',
+		source: {
+			label: 'Ember, Electricity Data Explorer (EU)',
+			url: 'https://ember-energy.org/data/electricity-data-explorer/'
+		}
 	},
 	10: {
 		subject: 'Nepal marriage equality',
