@@ -181,12 +181,17 @@ export const STORIES = {
 	},
 	8: {
 		subject: 'Record women in parliaments',
-		headline: 'Australia 46% (record), Ecuador 45%',
+		headline:
+			'We’re still far from parity, but the global average share of women in lower chambers of parliament rose to 27.5% in 2026. This chart shows women’s share of seats in the lower (or only) chamber, divided by their share of the adult population. At 0.5, women hold half the seats they would at parity.',
 		caution: 'Global average barely moved (27.2% → 27.5%).',
 		changePeriod: '2025 → 2026 (global average)',
 		goal: 'Parity (50% women)',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Women & girls'
+		cluster: 'Women & girls',
+		source: {
+			label: 'Our World in Data (from UN data)',
+			url: 'https://ourworldindata.org/grapher/representation-of-women-in-lower-chamber-of-parliament'
+		}
 	},
 	9: {
 		subject: 'EU wind and solar beat fossil fuels',

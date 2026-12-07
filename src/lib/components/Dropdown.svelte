@@ -8,10 +8,12 @@
 	 * @type {{
 	 *   options: {value: string, label: string}[],
 	 *   value: string,
-	 *   label: string
+	 *   label: string,
+	 *   icon?: import('svelte').Snippet
 	 * }}
+	 * icon: an optional icon drawn before the chosen option (e.g. a sort icon)
 	 */
-	let { options, value = $bindable(), label } = $props();
+	let { options, value = $bindable(), label, icon } = $props();
 	const uid = $props.id();
 
 	let fine = $state(false); // a precise pointer: use the styled list
@@ -105,6 +107,7 @@
 			onclick={() => (open ? close() : show())}
 			onkeydown={onButtonKey}
 		>
+			{#if icon}<span class="icon" aria-hidden="true">{@render icon()}</span>{/if}
 			<span>{current.label}</span>
 			{@render chevron()}
 		</button>
@@ -148,7 +151,8 @@
 {:else}
 	<label class="relative inline-flex items-center max-sm:w-full">
 		<span class="sr-only">{label}</span>
-		<select bind:value class="field native max-sm:w-full">
+		{#if icon}<span class="icon over" aria-hidden="true">{@render icon()}</span>{/if}
+		<select bind:value class="field native max-sm:w-full" class:with-icon={icon}>
 			{#each options as o (o.value)}
 				<option value={o.value}>{o.label}</option>
 			{/each}
@@ -177,6 +181,20 @@
 		gap: 10px;
 		padding-right: 12px;
 		cursor: pointer;
+	}
+	.icon {
+		display: inline-flex;
+		margin-right: -4px;
+		color: var(--ink-soft);
+	}
+	/* on the native select: drawn over it, on the left, with room kept for it */
+	.icon.over {
+		position: absolute;
+		left: 10px;
+		pointer-events: none;
+	}
+	.native.with-icon {
+		padding-left: 32px;
 	}
 	.trigger:hover {
 		border-color: rgb(243 239 230 / 0.4);
