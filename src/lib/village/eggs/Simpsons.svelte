@@ -5,7 +5,7 @@
 	// subtle: hints rather than the cartoon characters.
 	// On hover: the track's mechanical rabbit whizzes along the roof with Santa's
 	// Little Helper racing after it, until he gives up; a fat man in a cheap Santa
-	// suit, beer in hand, pops up at the left window ("D'oh!"); a tall blue bush
+	// suit, beer in hand, pops up at the left window; a tall blue bush
 	// rises from behind the roof; a kid in a red T-shirt leans out of the right
 	// window and the greyhound leaps down into his arms.
 	// roof: y of the roof top (over the snow); homer / bart: { cx, cy, wh } windows.
@@ -35,7 +35,7 @@
 		[-0.6, -19.3],
 		[1.1, -3]
 	];
-	const margeX = $derived(w * 0.32); // right of the D'oh! bubble, behind where the dog stops
+	const margeX = $derived(w * 0.32); // behind where the dog stops
 </script>
 
 {#snippet sill(win, cls, body)}
@@ -74,7 +74,7 @@
 		</g>
 	</g>
 
-	<!-- a fat man in a cheap Santa suit, beer in hand (Homer, if you know): D'oh! -->
+	<!-- a fat man in a cheap Santa suit, beer in hand (Homer, if you know) -->
 	{#snippet homerBody()}
 		<!-- big belly in a red suit, white trim, black belt -->
 		<path
@@ -102,6 +102,15 @@
 		/>
 		<path d="M-3,-11.8Q0,-12.9 3,-11.8" class="fluff" />
 		<circle cx="4.5" cy="-10.2" r="0.75" class="pom" />
+		<!-- the other hand holds up his betting slip on #8... then slaps his forehead -->
+		<g class="slap">
+			<path d="M-4.3,-5.6L-6.6,-9.6" class="sleeve" />
+			<g class="ticket">
+				<rect x="-7.5" y="-12.6" width="1.8" height="2.4" rx="0.15" class="slip" />
+				<path d="M-7.2,-11.9h1.2M-7.2,-11.3h1.2M-7.2,-10.7h0.8" class="slip-line" />
+			</g>
+			<circle cx="-6.6" cy="-9.7" r="0.9" class="skin" />
+		</g>
 		<!-- the arm with the beer: he takes a sip now and then -->
 		<g class="arm">
 			<path d="M4.3,-5.6L6,-8.4" class="sleeve" />
@@ -111,13 +120,13 @@
 		</g>
 	{/snippet}
 	{@render sill(homer, 'homer', homerBody)}
-	<g transform={`translate(${homer.cx - 13},${homer.cy - homer.wh / 2 - 26})`}>
-		<g class="doh">
-			<path
-				d="M-9,-5H9Q11,-5 11,-3V2Q11,4 9,4H4L6,8L0,4H-9Q-11,4 -11,2V-3Q-11,-5 -9,-5Z"
-				class="bubble"
-			/>
-			<text y="1.6" text-anchor="middle" class="doh-text">D'oh!</text>
+	<!-- ...torn in two, fluttering down past the window -->
+	<g transform={`translate(${homer.cx},${homer.cy + homer.wh / 2}) scale(${K})`}>
+		<g class="half half-l">
+			<path d="M-7.5,-12.6h0.9l0.15,0.8l-0.2,0.7l0.15,0.9h-1Z" class="slip" />
+		</g>
+		<g class="half half-r">
+			<path d="M-6.6,-12.6h0.9v2.4h-0.9l0.15,-0.9l-0.2,-0.7Z" class="slip" />
 		</g>
 	</g>
 
@@ -296,16 +305,15 @@
 		stroke-width: 0.35;
 		stroke-linecap: round;
 	}
-	.bubble {
-		fill: #fffbf3;
-		stroke: #2a1a10;
-		stroke-width: 0.6;
+	.slip {
+		fill: #f6f1e4;
+		stroke: #6b6458;
+		stroke-width: 0.15;
 	}
-	.doh-text {
-		font-family: var(--font-secondary);
-		font-size: 6.5px;
-		font-weight: 700;
-		fill: #2a1a10;
+	.slip-line {
+		fill: none;
+		stroke: #9a9284;
+		stroke-width: 0.15;
 	}
 	.rabbit {
 		fill: #e9e4da;
@@ -364,14 +372,9 @@
 	.marge {
 		transform: translateY(24px);
 	}
-	.doh {
-		opacity: 0;
-		transform: scale(0);
-		transform-box: fill-box;
-		transform-origin: 70% 100%;
-	}
 	.lure,
-	.run {
+	.run,
+	.half {
 		opacity: 0;
 	}
 
@@ -471,7 +474,7 @@
 		}
 	}
 
-	/* Homer pops up and... D'oh! */
+	/* Homer pops up */
 	.active .homer {
 		animation: pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 1.5s both;
 	}
@@ -501,17 +504,101 @@
 			transform: rotate(-62deg);
 		}
 	}
-	.active .doh {
-		animation: doh 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) 2.15s both;
+
+	/* the dog gives up: he tears up his slip, slaps his forehead, the beard slips */
+	.active .ticket {
+		animation: tear 0.01s linear 2.1s both;
 	}
-	@keyframes doh {
-		from {
-			opacity: 0;
-			transform: scale(0);
-		}
+	@keyframes tear {
 		to {
+			opacity: 0;
+		}
+	}
+	.half {
+		transform-box: fill-box;
+		transform-origin: 50% 50%;
+	}
+	.active .half-l {
+		animation: fall-l 1.3s ease-in 2.1s forwards;
+	}
+	.active .half-r {
+		animation: fall-r 1.4s ease-in 2.1s forwards;
+	}
+	@keyframes fall-l {
+		0% {
 			opacity: 1;
 			transform: none;
+		}
+		15% {
+			transform: translate(-0.8px, -0.3px) rotate(-25deg);
+		}
+		50% {
+			transform: translate(0.4px, 5px) rotate(20deg);
+		}
+		80% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+			transform: translate(-0.6px, 11px) rotate(-30deg);
+		}
+	}
+	@keyframes fall-r {
+		0% {
+			opacity: 1;
+			transform: none;
+		}
+		15% {
+			transform: translate(0.8px, -0.3px) rotate(25deg);
+		}
+		50% {
+			transform: translate(-0.3px, 4.5px) rotate(-25deg);
+		}
+		80% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+			transform: translate(0.9px, 12px) rotate(35deg);
+		}
+	}
+	.slap {
+		transform-origin: -4.3px -5.6px;
+	}
+	.active .slap {
+		animation: slap 1.4s ease-out 2.25s both;
+	}
+	@keyframes slap {
+		0% {
+			transform: none;
+		}
+		12%,
+		75% {
+			transform: rotate(43deg);
+		}
+		100% {
+			transform: none;
+		}
+	}
+	.beard,
+	.elastic {
+		transform-box: fill-box;
+		transform-origin: 50% 0%;
+	}
+	.active .beard {
+		animation: beard 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 2.35s both;
+	}
+	@keyframes beard {
+		to {
+			transform: translateY(1.2px) rotate(-6deg);
+		}
+	}
+	.active .elastic {
+		animation: elastic 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 2.35s both;
+	}
+	@keyframes elastic {
+		to {
+			transform: scaleY(1.5);
 		}
 	}
 
@@ -597,8 +684,13 @@
 		.active .tail,
 		.active .homer,
 		.active .arm,
+		.active .ticket,
+		.active .half-l,
+		.active .half-r,
+		.active .slap,
+		.active .beard,
+		.active .elastic,
 		.active .bush,
-		.active .doh,
 		.active .marge,
 		.active .bart,
 		.active .leap-x,
@@ -609,8 +701,7 @@
 		/* hovered: the happy ending, all at once */
 		.active .homer,
 		.active .bart,
-		.active .marge,
-		.active .doh {
+		.active .marge {
 			transform: none;
 			opacity: 1;
 		}

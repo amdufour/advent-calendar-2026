@@ -25,7 +25,7 @@
 	import Klaus from './eggs/Klaus.svelte';
 	import Garfield from './eggs/Garfield.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, hush?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
@@ -33,6 +33,7 @@
 		roofTree = null,
 		egg = null, // easter egg on this house: car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
 		hovered = false,
+		hush = false, // a neighbour's egg is playing: this house's egg steps back
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
 		zoom = false, // its easter egg is playing: the house grows
 		front = false, // drawn in front of the others (while growing, grown or shrinking)
@@ -843,6 +844,7 @@
 				<Garfield
 					{...garfield}
 					active={play}
+					shadow={hush}
 					litAt={wake != null ? wake + house.floors * floorStep + 160 : null}
 				/>
 			{/if}

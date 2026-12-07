@@ -10,7 +10,8 @@
 	// odie = { cx, cy, wh }: the window Odie leans out of.
 	// litAt: page-load intro, ms at which the house's lights are all on. Until then
 	// he's only a shadow on the roof; then his colours fade in.
-	let { garf, odie, active = false, litAt = null } = $props();
+	// shadow: true while a neighbour's egg plays (house 11), so he steps back as a shadow.
+	let { garf, odie, active = false, litAt = null, shadow = false } = $props();
 	// latch it: the intro props clear soon after the house is lit, and the fade
 	// must not replay when hovering moves the house to the front of the DOM
 	let shadeAt = $state(null);
@@ -195,13 +196,16 @@
 				d="M-0.6,-16.6c-0.5,-0.7 -1.6,-0.4 -1.4,0.5c0.1,0.5 1.4,1.4 1.4,1.4s1.3,-0.9 1.4,-1.4c0.2,-0.9 -0.9,-1.2 -1.4,-0.5Z"
 			/>
 		</g>
+		<!-- his shadow (an SVG filter + opacity, which iOS Safari supports, unlike CSS
+		     brightness()) -->
+		<filter id={`${uid}-shadow`} color-interpolation-filters="sRGB">
+			<feFlood flood-color="#141b2b" />
+			<feComposite in2="SourceAlpha" operator="in" />
+		</filter>
+		<!-- ...while the house next door plays its egg -->
+		<use href={`#${uid}-cat`} filter={`url(#${uid}-shadow)`} class="dusk" class:on={shadow} />
 		{#if shadeAt != null}
-			<!-- page-load intro: his shadow on the roof until the lights come on, then it fades
-			     (an SVG filter + opacity, which iOS Safari supports, unlike CSS brightness()) -->
-			<filter id={`${uid}-shadow`} color-interpolation-filters="sRGB">
-				<feFlood flood-color="#141b2b" />
-				<feComposite in2="SourceAlpha" operator="in" />
-			</filter>
+			<!-- page-load intro: his shadow on the roof until the lights come on, then it fades -->
 			<use
 				href={`#${uid}-cat`}
 				filter={`url(#${uid}-shadow)`}
@@ -382,6 +386,15 @@
 	}
 	.active .zzz {
 		display: none;
+	}
+
+	.dusk {
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.5s ease-in-out;
+	}
+	.dusk.on {
+		opacity: 0.92;
 	}
 
 	/* page-load intro: a shadow until the house's lights are on, then his colours fade in */

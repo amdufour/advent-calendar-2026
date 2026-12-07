@@ -66,6 +66,9 @@
 		22: 0.26,
 		24: 0.26
 	};
+	// a house whose egg turns to a shadow while its neighbour's egg plays
+	// (Garfield on 10, while The Simpsons play on 11)
+	const HUSHED_BY = { 10: 11 };
 	const KLAUS_DAY = 9; // hover → Márgu plays with the snowman (or comes to the window)
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const FOUNTAIN_DAY = 18; // hover → the fountain pours
@@ -606,6 +609,7 @@
 							roofTree={h.d.day === 23 ? roofTreeAt : null}
 							egg={HOUSE_EGGS[h.d.day] ?? null}
 							hovered={hoverDay === h.d.day}
+							hush={HUSHED_BY[h.d.day] != null && zoomDay === HUSHED_BY[h.d.day]}
 							awake={awake(h.d.day)}
 							zoom={zoomDay === h.d.day}
 							front={frontDay === h.d.day}
