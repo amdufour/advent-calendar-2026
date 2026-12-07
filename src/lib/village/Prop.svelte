@@ -3,14 +3,8 @@
 <script>
 	// Small village objects for the gaps between houses. Origin is the centre of
 	// the object's footprint on the ground; y grows downward (so up is negative).
-	/** @type {{ prop: {kind: string, x: number, y: number, scale?: number}, snow?: number, lit?: boolean, pour?: boolean, haul?: boolean }} */
-	let { prop, snow = 0, lit = true, pour = false, haul = false } = $props();
-
-	// cart: reappear in its spot only after it has been pulled away once
-	let hauled = $state(false);
-	$effect.pre(() => {
-		if (haul) hauled = true;
-	});
+	/** @type {{ prop: {kind: string, x: number, y: number, scale?: number}, snow?: number, lit?: boolean, pour?: boolean }} */
+	let { prop, snow = 0, lit = true, pour = false } = $props();
 
 	// shadow half-widths per object
 	const SHADOW = { fountain: 14, cart: 0, lamp: 4, gifts: 9, xmas: 8 };
@@ -43,15 +37,9 @@
 			<ellipse cx="0" cy={-15.6} rx="4.5" ry={cap * 0.5} class="snow" />
 		{/if}
 	{:else if prop.kind === 'cart'}
-		<!-- wooden hand cart loaded with presents; on hover of its house someone
-		     pulls it away along the road (dir = direction of travel) -->
+		<!-- wooden hand cart loaded with presents, parked on the road -->
 		<g transform={`scale(${prop.dir ?? 1},1)`}>
-			<g
-				class="haul"
-				class:active={haul}
-				class:back={hauled && !haul}
-				style:--dist={`${prop.dist ?? 80}px`}
-			>
+			<g>
 				<ellipse cx="0" cy="0.5" rx="16" ry="2.2" class="shadow" />
 				<line x1="12" y1="-9" x2="19" y2="-3" class="wood-line" />
 				<rect x="-5" y="-17" width="7" height="6" class="gift" fill={PALETTE[1]} />
@@ -59,7 +47,7 @@
 				<rect x="-10" y="-15" width="5" height="4" class="gift" fill={PALETTE[3]} />
 				<rect x="-13" y="-11" width="25" height="6" rx="1" class="wood" />
 				{#each [-7, 6] as wx (wx)}
-					<g class="spin">
+					<g>
 						<circle cx={wx} cy="-4" r="4" class="wheel" />
 						<path d={`M${wx},-7.4V-0.6M${wx - 3.4},-4H${wx + 3.4}`} class="spoke" />
 						<circle cx={wx} cy="-4" r="0.9" class="hub" />
@@ -68,15 +56,6 @@
 				{#if snow > 0}
 					<ellipse cx="-1" cy={-17.4} rx="5" ry={cap * 0.5} class="snow" />
 				{/if}
-				<!-- the person pulling it, holding the handle -->
-				<g class="hauler" transform="translate(22,0)">
-					<path d="M-1,-6L-2.5,0M1,-6L2.5,0" class="legs" />
-					<path d="M-3,-6V-13Q-3,-16 0,-16Q3,-16 3,-13V-6Z" class="coat" />
-					<path d="M-2.6,-15.6H2.6" class="scarf" />
-					<circle cx="0.4" cy="-18.6" r="2.6" class="face" />
-					<path d="M-2.4,-19.6Q0.4,-23.6 3.2,-19.6Z" class="hat" />
-					<path d="M-1.6,-12L-4,-4" class="arm" />
-				</g>
 			</g>
 		</g>
 	{:else if prop.kind === 'lamp'}
@@ -186,98 +165,9 @@
 		stroke-width: 2;
 		stroke-linecap: round;
 	}
-	/* cart being pulled away: the person appears, then cart and person roll off
-	   down the road and fade; afterwards the cart reappears in its spot */
-	.hauler {
-		opacity: 0;
-		transition: opacity 300ms ease;
-	}
-	.active .hauler {
-		opacity: 1;
-	}
-	.haul.active {
-		animation: haul 4.5s ease-in forwards;
-	}
-	.haul.back {
-		animation: cart-back 0.8s ease-out;
-	}
-	@keyframes haul {
-		0%,
-		15% {
-			transform: translateX(0);
-			opacity: 1;
-		}
-		95% {
-			opacity: 1;
-		}
-		100% {
-			transform: translateX(var(--dist));
-			opacity: 0;
-		}
-	}
-	@keyframes cart-back {
-		from {
-			opacity: 0;
-		}
-	}
-	.spin {
-		transform-box: fill-box;
-		transform-origin: center;
-	}
-	.active .spin {
-		animation: spin 0.7s linear 0.5s infinite;
-	}
-	@keyframes spin {
-		to {
-			transform: rotate(360deg);
-		}
-	}
-	.active .legs {
-		animation: walk 0.35s ease-in-out infinite alternate;
-	}
-	@keyframes walk {
-		to {
-			transform: scaleX(-1);
-		}
-	}
-	.legs {
-		fill: none;
-		stroke: #3d3239;
-		stroke-width: 1.4;
-		stroke-linecap: round;
-		transform-box: fill-box;
-		transform-origin: 50% 0%;
-	}
-	.coat {
-		fill: #21bdc2;
-	}
-	.scarf {
-		stroke: #f87575;
-		stroke-width: 1.4;
-		stroke-linecap: round;
-	}
-	.face {
-		fill: #f1c7a6;
-	}
-	.hat {
-		fill: #d36135;
-	}
-	.arm {
-		stroke: #21bdc2;
-		stroke-width: 1.4;
-		stroke-linecap: round;
-	}
 	.spoke {
 		stroke: #3d2c22;
 		stroke-width: 0.6;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.haul.active,
-		.haul.back,
-		.active .spin,
-		.active .legs {
-			animation: none;
-		}
 	}
 	.wheel {
 		fill: none;

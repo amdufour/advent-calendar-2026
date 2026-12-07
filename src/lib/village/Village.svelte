@@ -51,7 +51,8 @@
 		7: 'friends',
 		9: 'klaus',
 		10: 'garfield',
-		12: 'carol'
+		12: 'carol',
+		13: 'rudolph'
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
 	// only where it hides no window of a house behind in any layout, and clear of
@@ -77,7 +78,6 @@
 	const SANTA_DAY = 24; // hover → Santa takes off
 	const SAPLING_DAY = 24; // hover → saplings sprout along the forest
 	const STAR_DAY = 22; // hover → a star appears in the sky
-	const CART_TO = 8; // the cart is pulled away towards (and behind) this house
 
 	let width = $state(0);
 	/** @type {Date | null} — set on the client so SSR and visitor timezone never disagree */
@@ -166,13 +166,6 @@
 		const right = top.sx + top.w / 2 < scene.width / 2;
 		return { x: right ? scene.width * 0.85 : scene.width * 0.15, y: 34 };
 	});
-
-	// the cart heads for house CART_TO and rolls behind it
-	const cartTrip = (c) => {
-		const h = scene.houses.find((x) => x.d.day === CART_TO);
-		const dx = h.sx + h.w / 2 - c.x;
-		return { ...c, dir: Math.sign(dx) || 1, dist: Math.max(60, Math.abs(dx) + 10) };
-	};
 
 	const depthOrder = $derived(
 		[
@@ -600,7 +593,7 @@
 				     on the roads slot in just in front of the houses their road links -->
 				{#each drawOrder as item (item.key)}
 					{#if item.cart}
-						<Prop prop={cartTrip(item.cart)} {snow} haul={plays(item.cart.day)} />
+						<Prop prop={item.cart} {snow} />
 					{:else}
 						{@const h = item.house}
 						<House
