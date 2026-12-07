@@ -116,7 +116,9 @@
 		</g>
 	{/each}
 
-	<g transform={`translate(${ross.cx},${ross.cy - ross.wh / 2 - 9})`}>
+	<!-- the bubble's tail points down at Ross from just above his helmet's ears (18.8 units
+	     above the sill), so it hides none of the three -->
+	<g transform={`translate(${ross.cx},${ross.cy + ross.wh / 2 - 18.8 * K - 2.5})`}>
 		<g class="say"><Speech lines={["Hi, I'm the", 'Holiday Armadillo!']} /></g>
 	</g>
 </g>
