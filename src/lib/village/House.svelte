@@ -24,6 +24,7 @@
 	import SantaClause from './eggs/SantaClause.svelte';
 	import Klaus from './eggs/Klaus.svelte';
 	import Garfield from './eggs/Garfield.svelte';
+	import ChristmasCarol from './eggs/ChristmasCarol.svelte';
 
 	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, hush?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
 	let {
@@ -835,6 +836,15 @@
 					roof={roofTopAt(w / 2) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
 					homer={{ cx: cols[0], cy: floorsY.at(-1), wh: win[1] }}
 					bart={{ cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] }}
+					active={play}
+				/>
+			{/if}
+
+			{#if egg === 'carol' && unlocked}
+				<!-- easter egg (A Christmas Carol): a grumpy old man with a candle at the middle
+				     top window, and a ghost in chains rising beside it -->
+				<ChristmasCarol
+					win={{ cx: cols[Math.floor(cols.length / 2)], cy: floorsY.at(-1), wh: win[1] }}
 					active={play}
 				/>
 			{/if}
