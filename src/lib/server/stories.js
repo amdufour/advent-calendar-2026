@@ -229,13 +229,18 @@ export const STORIES = {
 		]
 	},
 	11: {
-		subject: 'Neglected tropical diseases eliminated',
-		headline: '63 countries have eliminated ≥1 NTD (Jun 2026), up from 42 at end of 2020',
+		subject: '63 countries free of at least one tropical disease',
+		headline:
+			"By June 2026, 63 countries had eliminated at least one neglected tropical disease, up from 42 at the end of 2020. WHO's goal is 100 countries by 2030.",
 		caution: 'Link the WHO Global NTD Report 2026 directly before publishing.',
 		changePeriod: 'end 2020 → Jun 2026',
 		goal: '100 countries by 2030 (WHO NTD road map)',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Disease elimination'
+		cluster: 'Disease elimination',
+		source: {
+			label: 'WHO, Global report on neglected tropical diseases 2026',
+			url: 'https://www.who.int/publications/i/item/9789240126220'
+		}
 	},
 	12: {
 		subject: 'High Seas Treaty in force',

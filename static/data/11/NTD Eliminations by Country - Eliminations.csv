@@ -1,0 +1,91 @@
+﻿Year,Country,Disease,Code
+1997,Pakistan,Guinea worm (dracunculiasis),GWD
+2000,India,Guinea worm (dracunculiasis),GWD
+2004,Senegal,Guinea worm (dracunculiasis),GWD
+2004,Yemen,Guinea worm (dracunculiasis),GWD
+2007,Central African Republic,Guinea worm (dracunculiasis),GWD
+2007,China,Lymphatic filariasis,LF
+2008,Republic of Korea,Lymphatic filariasis,LF
+2009,Benin,Guinea worm (dracunculiasis),GWD
+2009,Mauritania,Guinea worm (dracunculiasis),GWD
+2009,Uganda,Guinea worm (dracunculiasis),GWD
+2011,Burkina Faso,Guinea worm (dracunculiasis),GWD
+2011,Togo,Guinea worm (dracunculiasis),GWD
+2012,Oman,Trachoma,TRA
+2013,Colombia,Onchocerciasis (river blindness),ONCHO
+2013,Côte d'Ivoire,Guinea worm (dracunculiasis),GWD
+2013,Niger,Guinea worm (dracunculiasis),GWD
+2013,Nigeria,Guinea worm (dracunculiasis),GWD
+2014,Ecuador,Onchocerciasis (river blindness),ONCHO
+2015,Ghana,Guinea worm (dracunculiasis),GWD
+2015,Mexico,Onchocerciasis (river blindness),ONCHO
+2016,Cambodia,Lymphatic filariasis,LF
+2016,Cook Islands,Lymphatic filariasis,LF
+2016,Guatemala,Onchocerciasis (river blindness),ONCHO
+2016,India,Yaws,YAWS
+2016,Maldives,Lymphatic filariasis,LF
+2016,Morocco,Trachoma,TRA
+2016,Niue,Lymphatic filariasis,LF
+2016,Sri Lanka,Lymphatic filariasis,LF
+2016,Vanuatu,Lymphatic filariasis,LF
+2017,Cambodia,Trachoma,TRA
+2017,Lao PDR,Trachoma,TRA
+2017,Marshall Islands,Lymphatic filariasis,LF
+2017,Mexico,Trachoma,TRA
+2017,Thailand,Lymphatic filariasis,LF
+2017,Togo,Lymphatic filariasis,LF
+2017,Tonga,Lymphatic filariasis,LF
+2018,Egypt,Lymphatic filariasis,LF
+2018,Ghana,Trachoma,TRA
+2018,Iran,Trachoma,TRA
+2018,Kenya,Guinea worm (dracunculiasis),GWD
+2018,Nepal,Trachoma,TRA
+2018,Palau,Lymphatic filariasis,LF
+2018,Viet Nam,Lymphatic filariasis,LF
+2018,Wallis and Futuna,Lymphatic filariasis,LF
+2019,China,Trachoma,TRA
+2019,Kiribati,Lymphatic filariasis,LF
+2019,Mexico,Rabies (dog-mediated),RAB
+2019,Yemen,Lymphatic filariasis,LF
+2020,Côte d'Ivoire,Sleeping sickness (gambiense),HATg
+2020,Malawi,Lymphatic filariasis,LF
+2020,Myanmar,Trachoma,TRA
+2020,Togo,Sleeping sickness (gambiense),HATg
+2021,Benin,Sleeping sickness (gambiense),HATg
+2021,Gambia,Trachoma,TRA
+2022,Democratic Republic of the Congo,Guinea worm (dracunculiasis),GWD
+2022,Equatorial Guinea,Sleeping sickness (gambiense),HATg
+2022,Malawi,Trachoma,TRA
+2022,Rwanda,Sleeping sickness (rhodesiense),HATr
+2022,Saudi Arabia,Trachoma,TRA
+2022,Togo,Trachoma,TRA
+2022,Uganda,Sleeping sickness (gambiense),HATg
+2022,Vanuatu,Trachoma,TRA
+2023,Bangladesh,Lymphatic filariasis,LF
+2023,Bangladesh,Visceral leishmaniasis,VL
+2023,Benin,Trachoma,TRA
+2023,Ghana,Sleeping sickness (gambiense),HATg
+2023,Iraq,Trachoma,TRA
+2023,Lao PDR,Lymphatic filariasis,LF
+2023,Mali,Trachoma,TRA
+2024,Brazil,Lymphatic filariasis,LF
+2024,Chad,Sleeping sickness (gambiense),HATg
+2024,India,Trachoma,TRA
+2024,Jordan,Leprosy,LEP
+2024,Pakistan,Trachoma,TRA
+2024,Timor-Leste,Lymphatic filariasis,LF
+2024,Viet Nam,Trachoma,TRA
+2025,Burundi,Trachoma,TRA
+2025,Egypt,Trachoma,TRA
+2025,Fiji,Trachoma,TRA
+2025,Guinea,Sleeping sickness (gambiense),HATg
+2025,Kenya,Sleeping sickness (rhodesiense),HATr
+2025,Mauritania,Trachoma,TRA
+2025,Niger,Onchocerciasis (river blindness),ONCHO
+2025,Papua New Guinea,Trachoma,TRA
+2025,Senegal,Trachoma,TRA
+2026,Algeria,Trachoma,TRA
+2026,Australia,Trachoma,TRA
+2026,Chile,Leprosy,LEP
+2026,Libya,Trachoma,TRA
+2026,Tunisia,Trachoma,TRA
