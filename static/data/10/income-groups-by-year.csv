@@ -1,0 +1,105 @@
+Year,Income group,Economies,Legal,Countries where legal
+2000,Low-income countries,63,0,
+2000,Lower-middle-income countries,53,0,
+2000,Upper-middle-income countries,38,0,
+2000,High-income countries,54,0,
+2001,Low-income countries,66,0,
+2001,Lower-middle-income countries,51,0,
+2001,Upper-middle-income countries,38,0,
+2001,High-income countries,54,1,Netherlands
+2002,Low-income countries,64,0,
+2002,Lower-middle-income countries,53,0,
+2002,Upper-middle-income countries,34,0,
+2002,High-income countries,58,1,Netherlands
+2003,Low-income countries,61,0,
+2003,Lower-middle-income countries,55,0,
+2003,Upper-middle-income countries,37,0,
+2003,High-income countries,56,2,Belgium; Netherlands
+2004,Low-income countries,59,0,
+2004,Lower-middle-income countries,53,0,
+2004,Upper-middle-income countries,40,0,
+2004,High-income countries,57,2,Belgium; Netherlands
+2005,Low-income countries,54,0,
+2005,Lower-middle-income countries,57,0,
+2005,Upper-middle-income countries,40,0,
+2005,High-income countries,58,4,Belgium; Canada; Netherlands; Spain
+2006,Low-income countries,53,0,
+2006,Lower-middle-income countries,55,0,
+2006,Upper-middle-income countries,41,1,South Africa
+2006,High-income countries,62,4,Belgium; Canada; Netherlands; Spain
+2007,Low-income countries,49,0,
+2007,Lower-middle-income countries,54,0,
+2007,Upper-middle-income countries,41,1,South Africa
+2007,High-income countries,67,4,Belgium; Canada; Netherlands; Spain
+2008,Low-income countries,43,0,
+2008,Lower-middle-income countries,54,0,
+2008,Upper-middle-income countries,46,1,South Africa
+2008,High-income countries,68,4,Belgium; Canada; Netherlands; Spain
+2009,Low-income countries,40,0,
+2009,Lower-middle-income countries,55,0,
+2009,Upper-middle-income countries,48,1,South Africa
+2009,High-income countries,71,6,Belgium; Canada; Netherlands; Norway; Spain; Sweden
+2010,Low-income countries,35,0,
+2010,Lower-middle-income countries,55,0,
+2010,Upper-middle-income countries,54,2,Argentina; South Africa
+2010,High-income countries,72,8,Belgium; Canada; Iceland; Netherlands; Norway; Portugal; Spain; Sweden
+2011,Low-income countries,36,0,
+2011,Lower-middle-income countries,53,0,
+2011,Upper-middle-income countries,54,2,Argentina; South Africa
+2011,High-income countries,72,8,Belgium; Canada; Iceland; Netherlands; Norway; Portugal; Spain; Sweden
+2012,Low-income countries,36,0,
+2012,Lower-middle-income countries,47,0,
+2012,Upper-middle-income countries,55,2,Argentina; South Africa
+2012,High-income countries,77,9,Belgium; Canada; Denmark; Iceland; Netherlands; Norway; Portugal; Spain; Sweden
+2013,Low-income countries,34,0,
+2013,Lower-middle-income countries,49,0,
+2013,Upper-middle-income countries,55,3,Argentina; Brazil; South Africa
+2013,High-income countries,77,12,Belgium; Canada; Denmark; France; Iceland; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; Uruguay
+2014,Low-income countries,31,0,
+2014,Lower-middle-income countries,50,0,
+2014,Upper-middle-income countries,53,2,Brazil; South Africa
+2014,High-income countries,81,14,Argentina; Belgium; Canada; Denmark; France; Iceland; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; United Kingdom; Uruguay
+2015,Low-income countries,31,0,
+2015,Lower-middle-income countries,51,0,
+2015,Upper-middle-income countries,56,3,Argentina; Brazil; South Africa
+2015,High-income countries,80,16,Belgium; Canada; Denmark; France; Iceland; Ireland; Luxembourg; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; United Kingdom; United States; Uruguay
+2016,Low-income countries,31,0,
+2016,Lower-middle-income countries,52,0,
+2016,Upper-middle-income countries,56,4,Argentina; Brazil; Colombia; South Africa
+2016,High-income countries,79,16,Belgium; Canada; Denmark; France; Iceland; Ireland; Luxembourg; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; United Kingdom; United States; Uruguay
+2017,Low-income countries,34,0,
+2017,Lower-middle-income countries,46,0,
+2017,Upper-middle-income countries,56,3,Brazil; Colombia; South Africa
+2017,High-income countries,82,21,Argentina; Australia; Belgium; Canada; Denmark; Finland; France; Germany; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; United Kingdom; United States; Uruguay
+2018,Low-income countries,31,0,
+2018,Lower-middle-income countries,47,0,
+2018,Upper-middle-income countries,59,4,Argentina; Brazil; Colombia; South Africa
+2018,High-income countries,81,20,Australia; Belgium; Canada; Denmark; Finland; France; Germany; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; United Kingdom; United States; Uruguay
+2019,Low-income countries,29,0,
+2019,Lower-middle-income countries,50,0,
+2019,Upper-middle-income countries,55,5,Argentina; Brazil; Colombia; Ecuador; South Africa
+2019,High-income countries,84,22,Australia; Austria; Belgium; Canada; Denmark; Finland; France; Germany; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; Taiwan; United Kingdom; United States; Uruguay
+2020,Low-income countries,27,0,
+2020,Lower-middle-income countries,55,0,
+2020,Upper-middle-income countries,54,6,Argentina; Brazil; Colombia; Costa Rica; Ecuador; South Africa
+2020,High-income countries,81,22,Australia; Austria; Belgium; Canada; Denmark; Finland; France; Germany; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; Taiwan; United Kingdom; United States; Uruguay
+2021,Low-income countries,28,0,
+2021,Lower-middle-income countries,54,0,
+2021,Upper-middle-income countries,53,6,Argentina; Brazil; Colombia; Costa Rica; Ecuador; South Africa
+2021,High-income countries,82,22,Australia; Austria; Belgium; Canada; Denmark; Finland; France; Germany; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Spain; Sweden; Taiwan; United Kingdom; United States; Uruguay
+2022,Low-income countries,26,0,
+2022,Lower-middle-income countries,54,0,
+2022,Upper-middle-income countries,53,8,Argentina; Brazil; Colombia; Costa Rica; Cuba; Ecuador; Mexico; South Africa
+2022,High-income countries,84,25,Australia; Austria; Belgium; Canada; Chile; Denmark; Finland; France; Germany; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Slovenia; Spain; Sweden; Switzerland; Taiwan; United Kingdom; United States; Uruguay
+2023,Low-income countries,26,0,
+2023,Lower-middle-income countries,51,0,
+2023,Upper-middle-income countries,53,8,Argentina; Brazil; Colombia; Costa Rica; Cuba; Ecuador; Mexico; South Africa
+2023,High-income countries,87,26,Andorra; Australia; Austria; Belgium; Canada; Chile; Denmark; Finland; France; Germany; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Slovenia; Spain; Sweden; Switzerland; Taiwan; United Kingdom; United States; Uruguay
+2024,Low-income countries,25,0,
+2024,Lower-middle-income countries,50,1,Nepal
+2024,Upper-middle-income countries,53,7,Argentina; Brazil; Colombia; Cuba; Ecuador; Mexico; South Africa
+2024,High-income countries,88,29,Andorra; Australia; Austria; Belgium; Canada; Chile; Costa Rica; Denmark; Estonia; Finland; France; Germany; Greece; Iceland; Ireland; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Slovenia; Spain; Sweden; Switzerland; Taiwan; United Kingdom; United States; Uruguay
+2025,Low-income countries,25,0,
+2025,Lower-middle-income countries,47,1,Nepal
+2025,Upper-middle-income countries,58,8,Argentina; Brazil; Colombia; Cuba; Ecuador; Mexico; South Africa; Thailand
+2025,High-income countries,88,30,Andorra; Australia; Austria; Belgium; Canada; Chile; Costa Rica; Denmark; Estonia; Finland; France; Germany; Greece; Iceland; Ireland; Liechtenstein; Luxembourg; Malta; Netherlands; New Zealand; Norway; Portugal; Slovenia; Spain; Sweden; Switzerland; Taiwan; United Kingdom; United States; Uruguay

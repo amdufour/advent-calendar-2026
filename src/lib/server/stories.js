@@ -207,12 +207,26 @@ export const STORIES = {
 		}
 	},
 	10: {
-		subject: 'Nepal marriage equality',
+		subject: 'From 0 to 39 countries for marriage equality',
 		headline:
-			'Supreme Court directive, Jun 18, 2026; 39 countries had legal same-sex marriage by 2025',
+			'There are now 39 countries where same-sex marriage is legal, up from 0 in 2000. In Nepal, same-sex couples have been able to register their marriages since 2024, and in June 2026 the Supreme Court ordered the government to amend the civil code to recognize them.',
 		caution: 'Legal milestone, not a measured change; government must still implement.',
 		changePeriod: '2000 → 2025',
-		sourceType: 'Court / legal'
+		sourceType: 'Court / legal',
+		source: [
+			{
+				label: 'Our World in Data (from Pew Research Center)',
+				url: 'https://ourworldindata.org/grapher/same-sex-marriage-country-count'
+			},
+			{
+				label: 'Pew Research Center, Same-sex marriage around the world (2025)',
+				url: 'https://www.pewresearch.org/religion/fact-sheet/same-sex-marriage-around-the-world/'
+			},
+			{
+				label: 'World Bank income groups (via Our World in Data)',
+				url: 'https://ourworldindata.org/grapher/world-bank-income-groups'
+			}
+		]
 	},
 	11: {
 		subject: 'Neglected tropical diseases eliminated',
