@@ -52,7 +52,8 @@
 		9: 'klaus',
 		10: 'garfield',
 		12: 'carol',
-		13: 'rudolph'
+		13: 'rudolph',
+		14: 'charliebrown'
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
 	// only where it hides no window of a house behind in any layout, and clear of
