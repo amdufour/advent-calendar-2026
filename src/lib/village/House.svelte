@@ -27,6 +27,7 @@
 	import ChristmasCarol from './eggs/ChristmasCarol.svelte';
 	import Rudolph from './eggs/Rudolph.svelte';
 	import CharlieBrown from './eggs/CharlieBrown.svelte';
+	import ElfBuddy from './eggs/ElfBuddy.svelte';
 
 	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, hush?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
 	let {
@@ -865,6 +866,12 @@
 					roofAt={(x) => roofTopAt(x) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
 					active={play}
 				/>
+			{/if}
+
+			{#if egg === 'elf' && unlocked}
+				<!-- easter egg (Elf), up top where it's always visible: he decorates the
+				     whole front in a flash, then a raccoon leaps onto his head -->
+				<ElfBuddy {w} {cols} {floorsY} {win} eave={-wallH} active={play} />
 			{/if}
 
 			{#if egg === 'charliebrown' && unlocked}

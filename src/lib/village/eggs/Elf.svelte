@@ -20,11 +20,16 @@
 			<path d="M-2.8,-0.6h2.2v0.8h-2.6ZM0.6,-0.6h2.6l0.4,0.8h-3Z" class="shoe" />
 			<path d="M-3,-5.6L-2.4,-12Q0,-13 2.4,-12L3,-5.6Z" class="suit" />
 			<rect x="-2.8" y="-8.4" width="5.6" height="1.1" class="belt" />
-			<rect x="-0.6" y="-8.6" width="1.2" height="1.5" class="buckle" />
+			<path d="M-1.9,-12.1L0,-10.7L1.9,-12.1" class="collar" />
 			<path d="M1.6,-11L4,-8.4" class="arm" />
+			<!-- same face and hat as the elf up at the window (ElfBuddy) -->
 			<circle cx="0" cy="-14.6" r="2.4" class="skin" />
-			<path d="M-2.6,-15.4Q0,-17.8 2.6,-15.4L-5,-21.4Z" class="suit" />
-			<circle cx="-5" cy="-21.4" r="0.7" class="bell" />
+			<path d="M-2.2,-15Q-2.3,-16.7 -0.9,-16.9M2.2,-15Q2.3,-16.7 0.9,-16.9" class="hair" />
+			<circle cx="-0.85" cy="-15.1" r="0.27" class="ink" />
+			<circle cx="0.85" cy="-15.1" r="0.27" class="ink" />
+			<path d="M-1.2,-13.9Q0,-12.4 1.2,-13.9Z" class="grin" />
+			<path d="M-2.5,-16.1Q-1.3,-20.1 1.5,-21.6Q1,-18.9 2.5,-16.1Z" class="suit" />
+			<path d="M-2.6,-16.1Q0,-16.9 2.6,-16.1" class="band" />
 		</g>
 	</g>
 {/snippet}
@@ -88,28 +93,47 @@
 		}
 	}
 
+	/* same colours as the elf up at the window (ElfBuddy) */
 	.suit {
-		fill: #3f8f3f;
+		fill: #3f9a4a;
+		stroke: #2a1a10;
+		stroke-width: 0.25;
 	}
 	.belt {
-		fill: #2a2a30;
+		fill: #2a1a10;
 	}
-	.buckle {
-		fill: #ffd166;
-	}
-	.bell {
-		fill: #ffd166;
+	.collar,
+	.band {
+		fill: none;
+		stroke: #f2c230;
+		stroke-width: 0.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 	.skin {
-		fill: #f1c7a6;
+		fill: #f3cfa8;
+		stroke: #2a1a10;
+		stroke-width: 0.25;
+	}
+	.hair {
+		fill: none;
+		stroke: #6b4226;
+		stroke-width: 0.75;
+		stroke-linecap: round;
+	}
+	.ink {
+		fill: #2a1a10;
+	}
+	.grin {
+		fill: #5a1e1e;
 	}
 	.arm {
-		stroke: #3f8f3f;
+		stroke: #3f9a4a;
 		stroke-width: 1.4;
 		stroke-linecap: round;
 	}
 	.tights {
-		stroke: #ffd166;
+		stroke: #f2c230;
 		stroke-width: 1.3;
 		stroke-linecap: round;
 	}
