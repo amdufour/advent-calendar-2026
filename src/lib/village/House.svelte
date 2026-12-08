@@ -505,15 +505,21 @@
 	onclick={handleClick}
 	bind:this={el}
 	onfocus={() => onhover?.(d.day)}
-	onblur={() =>
+	onblur={(e) => {
 		// coming to the front moves the house in the DOM, which drops its focus
-		// (the blur fires mid-move, so check once the move is done): take it back
+		// (the blur fires mid-move, so check once the move is done): take it back.
+		// But not when focus went to another house (tapped or tabbed to): it then
+		// comes to the front and this one goes back, and taking focus back would
+		// make the two swap back and forth
+		const toOther = e.relatedTarget != null;
 		setTimeout(() => {
 			const dropped = !document.activeElement || document.activeElement === document.body;
-			if (dropped && performance.now() - movedAt < 250 && el?.isConnected)
+			if (!toOther && dropped && performance.now() - movedAt < 250 && el?.isConnected)
 				el.focus({ preventScroll: true });
-			else if (document.activeElement !== el) onhover?.(null);
-		})}
+			// let go of the hover, unless another house has already taken it
+			else if (document.activeElement !== el && hovered) onhover?.(null);
+		});
+	}}
 >
 	<!-- page-load intro: today's house bounces once its lights are all on -->
 	<g
