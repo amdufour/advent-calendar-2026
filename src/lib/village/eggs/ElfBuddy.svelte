@@ -8,8 +8,9 @@
 	// decorates the whole store overnight); then a raccoon pops out of the gutter,
 	// he reaches out for a hug, and it leaps onto his head and clings to his hat.
 	// cols: window x's; floorsY: upper floors' window y's (bottom to top);
-	// win: [width, height] of a window; eave: y of the top of the wall.
-	let { w, cols, floorsY, win, eave, active = false } = $props();
+	// win: [width, height] of a window; eave: y of the top of the wall;
+	// ground: [x, y] of each ground-floor window (they get a paper chain too).
+	let { w, cols, floorsY, win, eave, ground = [], active = false } = $props();
 
 	const K = 1.85; // characters are drawn bigger than life, at the same scale on every house
 	const uid = $props.id();
@@ -28,20 +29,24 @@
 			cols.at(-1) + gap / 2
 		];
 		const items = [];
+		// a big paper chain swagged across the top of a window
+		const chain = (cx, cy) => {
+			const top = cy - win[1] / 2 - 3;
+			const x0 = cx - win[0] / 2 - 2.5;
+			const x1 = cx + win[0] / 2 + 2.5;
+			const n = 8;
+			const links = Array.from({ length: n }, (_, i) => {
+				const t = (i + 0.5) / n;
+				return [x0 + (x1 - x0) * t, top + 6 * 4 * t * (1 - t)];
+			});
+			items.push({ kind: 'chain', x: cx, y: top, links });
+		};
 		for (const cy of floorsY) {
 			const top = cy - win[1] / 2 - 2.5;
-			for (const cx of cols) {
-				const x0 = cx - win[0] / 2 - 1.5;
-				const x1 = cx + win[0] / 2 + 1.5;
-				const n = 6;
-				const links = Array.from({ length: n }, (_, i) => {
-					const t = (i + 0.5) / n;
-					return [x0 + (x1 - x0) * t, top + 4.2 * 4 * t * (1 - t)];
-				});
-				items.push({ kind: 'chain', x: cx, y: top, links });
-			}
+			for (const cx of cols) chain(cx, cy);
 			for (const fx of flakeXs) items.push({ kind: 'flake', x: fx, y: cy - 1, top });
 		}
+		for (const [gx, gy] of ground) chain(gx, gy);
 		return items.map((it) => ({
 			...it,
 			delay: 0.7 + Math.hypot(it.x - buddy.cx, (it.y - buddy.cy) * 1.4) / 70
@@ -65,8 +70,8 @@
 						<ellipse
 							cx={lx}
 							cy={ly}
-							rx="1.35"
-							ry="0.85"
+							rx="1.9"
+							ry="1.2"
 							fill={LINK_COLORS[(i + j) % 3]}
 							class="link"
 						/>

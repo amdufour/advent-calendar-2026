@@ -67,7 +67,7 @@ export const DOORS = [
 		door: 6,
 		day: 6,
 		moment: 'St Nicholas Day',
-		theme: "Children's rights",
+		theme: 'Rights & justice',
 		kind: 'Improving trend',
 		change: null,
 		scope: 'Global',
@@ -112,7 +112,7 @@ export const DOORS = [
 		door: 10,
 		day: 10,
 		moment: 'Human Rights Day',
-		theme: 'LGBTQ+',
+		theme: 'Rights & justice',
 		kind: 'Law / treaty',
 		change: null,
 		scope: 'Country',
@@ -145,13 +145,13 @@ export const DOORS = [
 	{
 		door: 13,
 		day: 13,
-		theme: 'Climate',
-		kind: 'Record / first',
-		change: 12.4,
+		theme: 'Rights & justice',
+		kind: 'Law / treaty',
+		change: 612.5,
 		scope: 'Global',
-		seriesStart: 2000,
-		measure: 'Share',
-		certainty: 'Direct count'
+		seriesStart: 1977,
+		measure: 'Legal status',
+		certainty: 'Official record'
 	},
 	{
 		door: 14,
@@ -167,13 +167,13 @@ export const DOORS = [
 	{
 		door: 15,
 		day: 15,
-		theme: 'Health',
-		kind: 'Record / first',
-		change: -100,
-		scope: 'Global',
-		seriesStart: 1986,
-		measure: 'Count',
-		certainty: 'Direct count'
+		theme: 'Women & girls',
+		kind: 'Improving trend',
+		change: 221.7,
+		scope: 'Country',
+		seriesStart: 1990,
+		measure: 'Share',
+		certainty: 'Survey'
 	},
 	{
 		door: 16,

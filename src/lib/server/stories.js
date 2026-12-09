@@ -243,20 +243,39 @@ export const STORIES = {
 		}
 	},
 	12: {
-		subject: 'High Seas Treaty in force',
-		headline: 'In force Jan 17, 2026; <1.5% of high seas protected today',
+		subject: 'Who’s in the High Seas Treaty?',
+		headline:
+			'The High Seas Treaty came into force on January 17, 2026 and has been joined by 122 members. It aims to protect marine life beyond national waters. Members can create marine protected areas, they must assess the environmental impact of new activities, and share the benefits of the genetic resources found.',
 		changePeriod: '2023 → 2026',
-		goal: '30% of ocean by 2030 (30x30)',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Ocean'
+		cluster: 'Ocean',
+		source: [
+			{
+				label: 'UN Treaty Collection',
+				url: 'https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en'
+			},
+			{ label: 'Global Fishing Watch', url: 'https://globalfishingwatch.org' },
+			{ label: 'Marine Regions', url: 'https://www.marineregions.org/' },
+			{
+				label: 'International Seabed Authority',
+				url: 'https://isa.org.jm/wp-content/uploads/2026/02/2601566E.pdf'
+			},
+			{
+				label: 'Blasiak et al. 2018',
+				url: 'https://www.aaas.org/news/one-corporation-holds-most-oceans-genetic-patents'
+			}
+		]
 	},
 	13: {
-		subject: 'Solar passes 10% of world power',
-		headline: 'Solar share 8.9% (H1 2025) → just over 10% (H1 2026)',
-		caution: '2026 data, not 2025.',
-		changePeriod: 'H1 2025 → H1 2026',
+		subject: 'Lebanon abolishes the death penalty',
+		headline:
+			'Lebanon becomes the 114th country to abolish it for all crimes (Aug 2026), up from 16 in 1977',
+		caution:
+			"Executions in 2025 were the highest Amnesty has recorded since 1981 (2,707 in 17 countries): more countries stop, a few execute more. Law still needed presidential signature and publication: check it is in force. Same 'law count' format as #6, vary the house.",
+		changePeriod: '1977 → 2026',
+		goal: 'Universal abolition (UN moratorium resolutions)',
 		sourceType: 'Research / NGO',
-		cluster: 'Clean power'
+		cluster: 'Rights & justice'
 	},
 	14: {
 		subject: 'Healthy diets more affordable',
@@ -267,13 +286,14 @@ export const STORIES = {
 		cluster: 'Food'
 	},
 	15: {
-		subject: 'Guinea worm nearly eradicated',
-		headline: '10 human cases in 2025 (record low), down from ~3.5M a year in 1986',
-		caution: 'OWID series ends 2024; add 2025 from Carter Center.',
-		changePeriod: '1986 → 2025',
-		goal: 'Eradication',
-		sourceType: 'Research / NGO',
-		cluster: 'Disease elimination'
+		subject: "Bangladesh's girls stay in school",
+		headline: 'Only 4% of lower-secondary-age girls out of school vs 15% of boys (2024)',
+		caution:
+			'Gap has reversed: boys now left behind (factory jobs pull them out). Change/period/series start use lower-secondary completion (23% in 1990 → 74% in 2024, both sexes, UNESCO GEM 2026); the girls-vs-boys out-of-school figure is a 2024 snapshot. Globally, out-of-school numbers rose for a 7th year (273M).',
+		changePeriod: '1990 → 2024',
+		goal: 'All children complete secondary school by 2030 (SDG 4.1)',
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Women & girls'
 	},
 	16: {
 		subject: "China's CO2 emissions falling",

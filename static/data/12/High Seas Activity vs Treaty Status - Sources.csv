@@ -1,0 +1,10 @@
+﻿Source,Used for,Link
+"UN Treaty Collection, BBNJ Agreement (XXI-10) status (as at 9 Dec 2026), cross-checked with High Seas Alliance","Treaty status tab: 122 parties (incl. EU), 145 signatories, dates",https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+"International Seabed Authority, status of exploration contracts (ISBA/31/C/3, as at 31 Jan 2026)",Mining contracts tab (all 31 contracts),https://isa.org.jm/wp-content/uploads/2026/02/2601566E.pdf
+"Global Fishing Watch / Kroodsma et al. 2018, Science","Top 5 high-seas fishing flags (>85% of effort, 2016)",https://globalfishingwatch.org/research/global-footprint-of-fisheries/
+"Sala et al. 2018, Science Advances (economics of high-seas fishing)","Top 6 flags = 77% of fleet, 80% of effort",https://www.vliz.be/imisdocs/publications/314535.pdf
+"Oceana, China fishing fact sheet (GFW data 2022–2024)",China ~30% of high-seas fishing,https://usa.oceana.org/wp-content/uploads/sites/4/2025/10/Oceana_ChinaFishing_FactSheet_FINAL.pdf
+"Blasiak et al. 2018, Science Advances (via AAAS / Smithsonian)","Marine gene patents: BASF 47%; 10 countries 98%, led by Germany, US, Japan",https://www.aaas.org/news/one-corporation-holds-most-oceans-genetic-patents
+"Optional: Global Fishing Watch fishing effort by flag, gridded",Per-country high-seas fishing hours and footprint (needs free GFW account / API key),https://globalfishingwatch.org/our-apis/
+To get: Marine Regions 'High Seas' polygon,Map base: ocean beyond all EEZs,https://www.marineregions.org/
+"McCauley et al. 2018, Science Advances, supplementary Table S2","Top 20 high-seas fishing flags, fishing hours and % of effort (2016)",https://www.science.org/doi/10.1126/sciadv.aau2161

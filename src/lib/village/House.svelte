@@ -871,7 +871,15 @@
 			{#if egg === 'elf' && unlocked}
 				<!-- easter egg (Elf), up top where it's always visible: he decorates the
 				     whole front in a flash, then a raccoon leaps onto his head -->
-				<ElfBuddy {w} {cols} {floorsY} {win} eave={-wallH} active={play} />
+				<ElfBuddy
+					{w}
+					{cols}
+					{floorsY}
+					{win}
+					eave={-wallH}
+					ground={groundWins.map((x) => [x, groundY])}
+					active={play}
+				/>
 			{/if}
 
 			{#if egg === 'charliebrown' && unlocked}
