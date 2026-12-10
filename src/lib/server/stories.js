@@ -316,12 +316,18 @@ export const STORIES = {
 	},
 	15: {
 		subject: "Bangladesh's girls stay in school",
-		headline: 'Only 4% of lower-secondary-age girls out of school vs 15% of boys (2024)',
+		headline:
+			'Only 4% of lower-secondary-age girls were out of school in 2024, compared with 26% in 2000.',
 		caution:
 			"Gap has reversed: boys now left behind (factory jobs pull them out). Confirm figures in UNESCO's own Bangladesh report. Globally, out-of-school numbers rose for a 7th year (273M).",
+		changePeriod: '2000 → 2024',
 		goal: 'All children complete secondary school by 2030 (SDG 4.1)',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Women & girls'
+		cluster: 'Women & girls',
+		source: {
+			label: 'UNESCO Institute for Statistics and GEM Report, VIEW (out-of-school estimates)',
+			url: 'https://education-estimates.org/out-of-school/'
+		}
 	},
 	16: {
 		subject: "China's CO2 emissions falling",

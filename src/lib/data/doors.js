@@ -169,11 +169,11 @@ export const DOORS = [
 		day: 15,
 		theme: 'Women & girls',
 		kind: 'Improving trend',
-		change: 221.7,
+		change: -85.8,
 		scope: 'Country',
-		seriesStart: 1990,
+		seriesStart: 2000,
 		measure: 'Share',
-		certainty: 'Survey'
+		certainty: 'Modelled estimate'
 	},
 	{
 		door: 16,
