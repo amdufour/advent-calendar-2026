@@ -33,6 +33,14 @@
 			.domain([0, Math.max(...moves.map((m) => m.n1 ?? 0))])
 			.range([2.5, width >= 600 ? 22 : 14])
 	);
+	/** the circles' key: people priced out, millions */
+	// (phones: two sizes, the small circles too close for three labels)
+	const KEY = $derived(width >= 600 ? [500, 100, 10] : [500, 50]);
+	const kr = $derived(r(KEY[0])); // the key's biggest circle
+	const kx = $derived(M.left + 10 + kr); // its centre, across
+	// the circles' shared bottom: bottom left on wide screens; phones, top left, clear of the
+	// corner labels
+	const ky = $derived(width >= 600 ? height - M.bottom - 10 : M.top + 48 + kr * 2);
 	/** the biggest first, so the small ones sit on top */
 	const bySize = $derived([...moves].sort((a, b) => (b.n1 ?? 0) - (a.n1 ?? 0)));
 	const named = $derived(
@@ -126,6 +134,15 @@
 				>Costs more yet fewer people are priced out</text
 			>
 		</g>
+		<!-- the circles' key: nested circles sharing their bottom, in an empty corner -->
+		<g class="size-key">
+			<text x={M.left + 10} y={ky - kr * 2 - 10 - 2} class="key-title">Priced out in {LAST}</text>
+			{#each KEY as v, k (v)}
+				<circle cx={kx} cy={ky - r(v)} r={r(v)} />
+				<line x1={kx} x2={kx + kr + 8} y1={ky - r(v) * 2} y2={ky - r(v) * 2} />
+				<text x={kx + kr + 12} y={ky - r(v) * 2} dy="0.34em">{v}{k === 0 ? ' million' : ''}</text>
+			{/each}
+		</g>
 		{#each bySize as m (m.name)}
 			<circle
 				cx={cx(m)}
@@ -205,6 +222,26 @@
 	}
 	.axis .grid {
 		stroke: rgb(243 239 230 / 0.1);
+	}
+	.size-key circle {
+		fill: none;
+		stroke: var(--ink-soft);
+		stroke-width: 1;
+	}
+	.size-key line {
+		stroke: var(--ink-soft);
+		stroke-width: 0.8;
+		stroke-dasharray: 2 2;
+	}
+	.size-key text {
+		fill: var(--ink-soft);
+		font-family: var(--font-secondary);
+		font-size: 12px;
+	}
+	.size-key .key-title {
+		fill: var(--ink);
+		font-family: var(--font-body);
+		font-size: 13px;
 	}
 	.dot {
 		opacity: 0.85;
