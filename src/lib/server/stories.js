@@ -245,7 +245,7 @@ export const STORIES = {
 	12: {
 		subject: 'Who’s in the High Seas Treaty?',
 		headline:
-			'The High Seas Treaty came into force on January 17, 2026 and has been joined by 122 members. It aims to protect marine life beyond national waters. Members can create marine protected areas, they must assess the environmental impact of new activities, and share the benefits of the genetic resources found.',
+			'The High Seas Treaty came into force in early 2026 and has been joined by 122 members. It aims to protect marine life beyond national waters. In addition to creating marine protected areas, members must assess the environmental impact of new activities and share the benefits of any genetic resources they find.',
 		changePeriod: '2023 → 2026',
 		sourceType: 'UN / intergovernmental',
 		cluster: 'Ocean',
@@ -267,15 +267,38 @@ export const STORIES = {
 		]
 	},
 	13: {
-		subject: 'Lebanon abolishes the death penalty',
+		subject:
+			'Lebanon is the first country in the Middle East and North Africa to abolish death penalty',
 		headline:
-			'Lebanon becomes the 114th country to abolish it for all crimes (Aug 2026), up from 16 in 1977',
+			'Lebanon becomes the 114th country to abolish death penalty for all crimes (Aug 2026)',
 		caution:
 			"Executions in 2025 were the highest Amnesty has recorded since 1981 (2,707 in 17 countries): more countries stop, a few execute more. Law still needed presidential signature and publication: check it is in force. Same 'law count' format as #6, vary the house.",
-		changePeriod: '1977 → 2026',
+		changePeriod: '1863 → 2026',
 		goal: 'Universal abolition (UN moratorium resolutions)',
 		sourceType: 'Research / NGO',
-		cluster: 'Rights & justice'
+		cluster: 'Rights & justice',
+		source: [
+			{
+				label: 'Amnesty International, Death Sentences and Executions 2025',
+				url: 'https://www.amnesty.org/en/documents/ACT50/0778/2026/en/'
+			},
+			{
+				label: 'Amnesty International, Abolitionist and retentionist countries (2022)',
+				url: 'https://www.amnesty.org/en/wp-content/uploads/2023/05/ACT5065912023ENGLISH.pdf'
+			},
+			{
+				label: 'Amnesty International, The death penalty worldwide: developments in 2006',
+				url: 'https://www.amnesty.org/en/wp-content/uploads/2021/07/act500052007en.pdf'
+			},
+			{
+				label: 'Amnesty International, annual death penalty reports 2008–2024',
+				url: 'https://www.amnesty.org/en/what-we-do/death-penalty/'
+			},
+			{
+				label: 'Death Penalty Information Center',
+				url: 'https://deathpenaltyinfo.org/policy-issues/international/executions-around-the-world'
+			}
+		]
 	},
 	14: {
 		subject: 'Healthy diets more affordable',
@@ -289,8 +312,7 @@ export const STORIES = {
 		subject: "Bangladesh's girls stay in school",
 		headline: 'Only 4% of lower-secondary-age girls out of school vs 15% of boys (2024)',
 		caution:
-			'Gap has reversed: boys now left behind (factory jobs pull them out). Change/period/series start use lower-secondary completion (23% in 1990 → 74% in 2024, both sexes, UNESCO GEM 2026); the girls-vs-boys out-of-school figure is a 2024 snapshot. Globally, out-of-school numbers rose for a 7th year (273M).',
-		changePeriod: '1990 → 2024',
+			"Gap has reversed: boys now left behind (factory jobs pull them out). Confirm figures in UNESCO's own Bangladesh report. Globally, out-of-school numbers rose for a 7th year (273M).",
 		goal: 'All children complete secondary school by 2030 (SDG 4.1)',
 		sourceType: 'UN / intergovernmental',
 		cluster: 'Women & girls'

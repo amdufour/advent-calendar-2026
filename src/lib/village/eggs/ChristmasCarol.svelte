@@ -3,9 +3,11 @@
 <script>
 	// A Christmas Carol (house 12, dome), kept subtle: hints rather than a film's look.
 	// On hover: a grumpy old man in a nightcap and nightshirt leans out of the middle
-	// top window, candle in hand; a pale, see-through figure rises beside the window,
-	// trailing a chain, its jaw tied up with a cloth (Marley, if you know); the old man
-	// jumps, his candle blows out, and he's left trembling while the ghost hovers.
+	// top window, candle in hand, and three spirits come for him one after the other:
+	// a small pale child with a flame of light on its head and a sprig of holly (Past),
+	// on the left; a jolly giant in a fur-trimmed green robe, holly crown and torch
+	// (Present), on the right; then a faceless black hooded cloak (Yet to Come) sinks
+	// over the roof and points down at him. His candle goes out and he trembles.
 	// win: the window { cx, cy, wh } (house coordinates).
 	let { win, active = false } = $props();
 
@@ -72,30 +74,94 @@
 		</g>
 	</g>
 
-	<!-- the ghost, rising beside the window (not cut off: it passes through things) -->
-	<g transform={`translate(${win.cx + 11 * K},${win.cy + win.wh / 2}) scale(${K})`}>
-		<g class="ghost">
+	<!-- the three spirits (not cut off: they pass through things) -->
+	<!-- Past: a small pale child, a flame of light on its head, holly in hand -->
+	<g transform={`translate(${win.cx - 11 * K},${win.cy + win.wh / 2}) scale(${K})`}>
+		<g class="spirit past">
 			<g class="hover">
-				<ellipse cx="0" cy="-7" rx="5.6" ry="7.4" class="aura" />
-				<!-- wispy arms raised -->
-				<path d="M-2.6,-8Q-4.4,-9.2 -4.8,-11.2M2.6,-8Q4.4,-9.2 4.8,-11.2" class="arm" />
-				<path
-					d="M-3,-8.5Q-3.2,-12.6 0,-12.8Q3.2,-12.6 3,-8.5Q2.8,-4.4 1.2,-2.4Q0.4,-1 1.6,0.4Q-0.6,0 -1,-2Q-2.8,-4.4 -3,-8.5Z"
-					class="sheet"
+				<circle cx="0" cy="-12.6" r="4" class="halo" />
+				<ellipse cx="0" cy="-6.5" rx="4.4" ry="6.8" class="aura" />
+				<path d="M-1.6,-5.8L-2.8,-3.4M1.6,-5.8L3.4,-8.2" class="tunic-arm" />
+				<path d="M-2.4,0L-1.8,-6.4Q0,-7.4 1.8,-6.4L2.4,0Q0,-0.8 -2.4,0Z" class="tunic" />
+				<path d="M-2,-3.6Q0,-3.1 2,-3.6" class="sash" />
+				<!-- the holly sprig -->
+				<ellipse
+					cx="3.1"
+					cy="-9.2"
+					rx="0.9"
+					ry="0.45"
+					class="leaf"
+					transform="rotate(-35 3.1 -9.2)"
 				/>
-				<!-- hollow eyes, a gaping mouth, the jaw tied up with a cloth -->
-				<ellipse cx="-0.9" cy="-10.6" rx="0.35" ry="0.5" class="hollow" />
-				<ellipse cx="0.9" cy="-10.6" rx="0.35" ry="0.5" class="hollow" />
-				<ellipse cx="0" cy="-8.9" rx="0.4" ry="0.55" class="hollow" />
-				<path d="M-1.9,-11.5Q-2.3,-8.3 0,-8Q2.3,-8.3 1.9,-11.5" class="cloth" />
-				<path d="M0,-12.8L-1,-13.6L-0.9,-12.3ZM0,-12.8L1,-13.6L0.9,-12.3Z" class="knot" />
-				<!-- the chain he forged in life, with a cash box at the end -->
-				<g class="chain">
-					<path
-						d="M-4.6,-10.6Q-3.4,-4.6 0.4,-5.2Q3,-5.8 3.3,-3.2Q3.5,-1.4 2.8,-0.4"
-						class="links"
-					/>
-					<rect x="2.1" y="-0.5" width="1.5" height="1.1" rx="0.15" class="box" />
+				<ellipse
+					cx="4.4"
+					cy="-9.3"
+					rx="0.9"
+					ry="0.45"
+					class="leaf"
+					transform="rotate(35 4.4 -9.3)"
+				/>
+				<circle cx="3.6" cy="-8.6" r="0.45" class="berry" />
+				<circle cx="4.1" cy="-8.3" r="0.4" class="berry" />
+				<circle cx="3.4" cy="-8.2" r="0.8" class="pale-skin" />
+				<!-- an ageless face in long white hair -->
+				<path d="M-1.9,-9.2Q-2.3,-7 -1.5,-6.3M1.9,-9.2Q2.3,-7 1.5,-6.3" class="white-hair" />
+				<circle cx="0" cy="-8.9" r="1.8" class="pale-skin" />
+				<path d="M-1.8,-9.3Q0,-11.4 1.8,-9.3" class="white-hair" />
+				<circle cx="-0.6" cy="-9" r="0.22" class="ink" />
+				<circle cx="0.6" cy="-9" r="0.22" class="ink" />
+				<path d="M-0.5,-8Q0,-7.7 0.5,-8" class="line" />
+				<g class="crown-flame">
+					<path d="M0,-14.6Q1.2,-12.6 0,-10.8Q-1.2,-12.6 0,-14.6Z" class="light" />
+				</g>
+			</g>
+		</g>
+	</g>
+
+	<!-- Present: a jolly giant, green robe trimmed with fur, holly crown, a torch -->
+	<g transform={`translate(${win.cx + 11 * K},${win.cy + win.wh / 2}) scale(${K * 1.1})`}>
+		<g class="spirit present">
+			<g class="hover">
+				<circle cx="-5.5" cy="-13.2" r="3.4" class="halo" />
+				<path d="M3.2,-6.8Q5,-5.4 3.8,-4" class="robe-arm" />
+				<path d="M-4.2,0Q-4.4,-5 -3,-7.6Q0,-8.8 3,-7.6Q4.4,-5 4.2,0Z" class="robe" />
+				<path d="M-4.1,-0.2H4.1M0,-8.2V-0.2" class="fur" />
+				<!-- the torch held high -->
+				<path d="M-3.2,-6.8L-5.3,-9.4" class="robe-arm" />
+				<path d="M-6,-10.2H-5L-4.8,-12.4H-6.2Z" class="brass" />
+				<circle cx="-5.4" cy="-9.8" r="0.85" class="skin" />
+				<g class="torch-flame">
+					<path d="M-5.5,-15Q-4.3,-13.6 -5.5,-12.4Q-6.7,-13.6 -5.5,-15Z" class="fire" />
+				</g>
+				<!-- a big kind face, brown curls and beard -->
+				<path d="M-2.2,-10.6Q-3.3,-9.4 -2.7,-8.2M2.2,-10.6Q3.3,-9.4 2.7,-8.2" class="curls" />
+				<circle cx="0" cy="-10.2" r="2.2" class="skin" />
+				<path d="M-2,-9.8Q-2.3,-6.8 0,-6.3Q2.3,-6.8 2,-9.8Q0,-8.6 -2,-9.8Z" class="beard" />
+				<circle cx="-1.2" cy="-9.9" r="0.45" class="cheek" />
+				<circle cx="1.2" cy="-9.9" r="0.45" class="cheek" />
+				<path d="M-1.1,-10.7Q-0.75,-11.1 -0.4,-10.7M0.4,-10.7Q0.75,-11.1 1.1,-10.7" class="line" />
+				<path d="M-0.8,-9.1Q0,-8.4 0.8,-9.1Z" class="mouth" />
+				<path d="M-2.2,-11.5Q0,-12.9 2.2,-11.5" class="wreath" />
+				<circle cx="-1.2" cy="-12.2" r="0.38" class="berry" />
+				<circle cx="0.3" cy="-12.45" r="0.38" class="berry" />
+				<circle cx="1.5" cy="-12" r="0.38" class="berry" />
+			</g>
+		</g>
+	</g>
+
+	<!-- Yet to Come: a faceless black hooded cloak, sinking over the roof, pointing -->
+	<g transform={`translate(${win.cx + 2.5 * K},${win.cy - win.wh / 2 - 13}) scale(${K * 1.05})`}>
+		<g class="spirit future">
+			<g class="hover">
+				<ellipse cx="0" cy="-7" rx="5" ry="8" class="dread" />
+				<path
+					d="M-3.6,0Q-3.2,-6 -2.4,-10.2Q-2,-13.6 0,-14Q2,-13.6 2.4,-10.2Q3.2,-6 3.6,0Q2.4,-0.6 1.2,0.2Q0,-0.6 -1.2,0.2Q-2.4,-0.6 -3.6,0Z"
+					class="cloak"
+				/>
+				<ellipse cx="0" cy="-10.6" rx="1.4" ry="1.9" class="void" />
+				<g class="point">
+					<path d="M-2,-9Q-4.4,-7.6 -5.4,-5" class="cloak-arm" />
+					<path d="M-5.5,-4.8L-5.9,-3M-5.5,-4.8L-5,-3.7" class="bone" />
 				</g>
 			</g>
 		</g>
@@ -191,44 +257,113 @@
 		opacity: 0;
 	}
 	.aura {
-		fill: #cfe9ff;
-		opacity: 0.22;
+		fill: #fffbe0;
+		opacity: 0.2;
 	}
-	.sheet {
-		fill: #e4f3ff;
-		stroke: #9cc6e6;
+	.halo {
+		fill: #ffe9a0;
+		opacity: 0.3;
+	}
+	.tunic {
+		fill: #fbfbf4;
+		stroke: #b9cbe0;
 		stroke-width: 0.25;
 	}
-	.arm {
+	.tunic-arm {
 		fill: none;
-		stroke: #e4f3ff;
-		stroke-width: 1.1;
+		stroke: #fbfbf4;
+		stroke-width: 1;
 		stroke-linecap: round;
 	}
-	.hollow {
-		fill: #5b7a99;
-	}
-	.cloth {
+	.sash {
 		fill: none;
-		stroke: #fbfdff;
-		stroke-width: 0.55;
-		stroke-linecap: round;
-	}
-	.knot {
-		fill: #fbfdff;
-		stroke: #9cc6e6;
-		stroke-width: 0.15;
-	}
-	.links {
-		fill: none;
-		stroke: #8ea5b8;
+		stroke: #f2c230;
 		stroke-width: 0.45;
-		stroke-dasharray: 0.6 0.3;
 	}
-	.box {
-		fill: #8ea5b8;
-		stroke: #5b7a99;
+	.pale-skin {
+		fill: #f8ece0;
+		stroke: #b9cbe0;
+		stroke-width: 0.2;
+	}
+	.white-hair {
+		fill: none;
+		stroke: #fffdf2;
+		stroke-width: 0.8;
+		stroke-linecap: round;
+	}
+	.light {
+		fill: #ffe680;
+		stroke: #f2b33a;
 		stroke-width: 0.15;
+	}
+	.leaf {
+		fill: #2f7d3f;
+	}
+	.berry {
+		fill: #d9262f;
+	}
+	.robe {
+		fill: #2f7d3f;
+		stroke: #2a1a10;
+		stroke-width: 0.25;
+	}
+	.robe-arm {
+		fill: none;
+		stroke: #2f7d3f;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+	}
+	.fur {
+		fill: none;
+		stroke: #fbfbf4;
+		stroke-width: 0.8;
+		stroke-linecap: round;
+	}
+	.curls {
+		fill: none;
+		stroke: #7a4a26;
+		stroke-width: 1;
+		stroke-linecap: round;
+	}
+	.beard {
+		fill: #7a4a26;
+	}
+	.cheek {
+		fill: #e98a7a;
+		opacity: 0.7;
+	}
+	.mouth {
+		fill: #5a1e1e;
+	}
+	.wreath {
+		fill: none;
+		stroke: #2f7d3f;
+		stroke-width: 0.8;
+		stroke-linecap: round;
+	}
+	.dread {
+		fill: #9fb0c8;
+		opacity: 0.18;
+	}
+	.cloak {
+		fill: #1b1920;
+		stroke: #a9b6c8;
+		stroke-width: 0.3;
+	}
+	.cloak-arm {
+		fill: none;
+		stroke: #1b1920;
+		stroke-width: 1.4;
+		stroke-linecap: round;
+	}
+	.void {
+		fill: #050407;
+	}
+	.bone {
+		fill: none;
+		stroke: #d9d4c8;
+		stroke-width: 0.35;
+		stroke-linecap: round;
 	}
 
 	/* hidden until hovered */
@@ -238,9 +373,8 @@
 	.fright {
 		opacity: 0;
 	}
-	.ghost {
+	.spirit {
 		opacity: 0;
-		transform: translateY(8px);
 	}
 
 	/* he leans out, candle in hand */
@@ -262,7 +396,7 @@
 	.active .flame {
 		animation:
 			flicker 0.35s ease-in-out infinite alternate,
-			snuff 0.3s ease-in 2s forwards;
+			snuff 0.3s ease-in 4.3s forwards;
 	}
 	@keyframes flicker {
 		from {
@@ -279,7 +413,7 @@
 		}
 	}
 	.active .smoke {
-		animation: smoke 1.6s ease-out 2.1s forwards;
+		animation: smoke 1.6s ease-out 4.4s forwards;
 	}
 	@keyframes smoke {
 		0% {
@@ -292,9 +426,15 @@
 		}
 	}
 
-	/* the ghost rises beside the window */
-	.active .ghost {
+	/* the spirits come one after the other: Past, Present, then Yet to Come */
+	.active .past {
 		animation: rise 1s ease-out 1s both;
+	}
+	.active .present {
+		animation: rise 1s ease-out 2.4s both;
+	}
+	.active .future {
+		animation: sink 1.2s ease-out 3.6s both;
 	}
 	@keyframes rise {
 		from {
@@ -302,7 +442,17 @@
 			transform: translateY(8px);
 		}
 		to {
-			opacity: 0.88;
+			opacity: 0.9;
+			transform: none;
+		}
+	}
+	@keyframes sink {
+		from {
+			opacity: 0;
+			transform: translateY(-8px);
+		}
+		to {
+			opacity: 1;
 			transform: none;
 		}
 	}
@@ -317,24 +467,46 @@
 			transform: translate(-0.8px, -1.6px);
 		}
 	}
-	.chain {
-		transform-origin: -4.6px -10.6px;
+	.crown-flame,
+	.torch-flame {
+		transform-box: fill-box;
+		transform-origin: 50% 90%;
 	}
-	.active .chain {
-		animation: rattle 1.2s ease-in-out 2s infinite alternate;
+	.active .crown-flame,
+	.active .torch-flame {
+		animation: flicker 0.4s ease-in-out infinite alternate;
 	}
-	@keyframes rattle {
+	/* Yet to Come raises its arm and points down at him */
+	.point {
+		transform-origin: -2px -9px;
+		transform: rotate(-60deg);
+	}
+	.active .point {
+		animation: point 0.5s ease-out 4.1s both;
+	}
+	@keyframes point {
 		from {
-			transform: rotate(-4deg);
+			transform: rotate(-60deg);
 		}
 		to {
-			transform: rotate(5deg);
+			transform: none;
 		}
 	}
 
 	/* ...he sees it: a jump, wide eyes, the candle goes out, and he trembles */
 	.active .jump {
-		animation: jump 0.45s ease-out 1.9s both;
+		animation:
+			jump 0.45s ease-out 1.6s both,
+			jump-again 0.45s ease-out 4.3s;
+	}
+	@keyframes jump-again {
+		0%,
+		100% {
+			transform: none;
+		}
+		35% {
+			transform: translateY(-1.8px);
+		}
 	}
 	@keyframes jump {
 		0%,
@@ -346,10 +518,10 @@
 		}
 	}
 	.active .scowl {
-		animation: swap-out 0.01s linear 1.9s forwards;
+		animation: swap-out 0.01s linear 1.6s forwards;
 	}
 	.active .fright {
-		animation: swap-in 0.01s linear 1.9s forwards;
+		animation: swap-in 0.01s linear 1.6s forwards;
 	}
 	@keyframes swap-out {
 		to {
@@ -365,7 +537,7 @@
 		transform-origin: 0 -11px;
 	}
 	.active .cap {
-		animation: cap 0.45s ease-out 1.9s both;
+		animation: cap 0.45s ease-out 1.6s both;
 	}
 	@keyframes cap {
 		35% {
@@ -373,7 +545,7 @@
 		}
 	}
 	.active .tremble {
-		animation: tremble 0.12s linear 2.4s infinite alternate;
+		animation: tremble 0.12s linear 2.1s infinite alternate;
 	}
 	@keyframes tremble {
 		from {
@@ -388,9 +560,11 @@
 		.active .pop,
 		.active .flame,
 		.active .smoke,
-		.active .ghost,
+		.active .spirit,
 		.active .hover,
-		.active .chain,
+		.active .crown-flame,
+		.active .torch-flame,
+		.active .point,
 		.active .jump,
 		.active .scowl,
 		.active .fright,
@@ -402,8 +576,10 @@
 		.active .pop {
 			transform: none;
 		}
-		.active .ghost {
-			opacity: 0.88;
+		.active .spirit {
+			opacity: 0.9;
+		}
+		.active .point {
 			transform: none;
 		}
 		.active .scowl,
