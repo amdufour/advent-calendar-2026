@@ -26,6 +26,8 @@
 	import Garfield from './eggs/Garfield.svelte';
 	import ChristmasCarol from './eggs/ChristmasCarol.svelte';
 	import Rudolph from './eggs/Rudolph.svelte';
+	import EdwardScissorhands from './eggs/EdwardScissorhands.svelte';
+	import PigeonLady from './eggs/PigeonLady.svelte';
 	import CharlieBrown from './eggs/CharlieBrown.svelte';
 	import ElfBuddy from './eggs/ElfBuddy.svelte';
 
@@ -851,7 +853,7 @@
 
 			{#if egg === 'carol' && unlocked}
 				<!-- easter egg (A Christmas Carol): a grumpy old man with a candle at the middle
-				     top window, and a ghost in chains rising beside it -->
+				     top window, and the three spirits coming for him -->
 				<ChristmasCarol
 					win={{ cx: cols[Math.floor(cols.length / 2)], cy: floorsY.at(-1), wh: win[1] }}
 					active={play}
@@ -864,6 +866,31 @@
 				<Rudolph
 					{w}
 					roofAt={(x) => roofTopAt(x) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					active={play}
+				/>
+			{/if}
+
+			{#if egg === 'edward' && unlocked}
+				<!-- easter egg (Edward Scissorhands): he carves an ice angel on the roof, the
+				     shavings fall as snow, and a girl twirls in it at the top window -->
+				<EdwardScissorhands
+					{w}
+					roofAt={(x) => roofTopAt(x) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					win={{ cx: cols.at(-1), cy: floorsY.at(-1), wh: win[1] }}
+					active={play}
+				/>
+			{/if}
+
+			{#if egg === 'pigeons' && unlocked}
+				<!-- easter egg (Home Alone 2): a woman scatters crumbs from the middle top
+				     window and pigeons flock in, onto the roof, the sills, her arm and her hat -->
+				<PigeonLady
+					{w}
+					roofAt={(x) => roofTopAt(x) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					{cols}
+					cy={floorsY.at(-1)}
+					wh={win[1]}
+					ground={groundWins.map((x) => [x, groundY])}
 					active={play}
 				/>
 			{/if}

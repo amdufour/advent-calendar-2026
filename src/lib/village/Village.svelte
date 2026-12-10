@@ -28,8 +28,6 @@
 	import Bird from './eggs/Bird.svelte';
 	import Wolf from './eggs/Wolf.svelte';
 	import Santa from './eggs/Santa.svelte';
-	import SkyStar from './eggs/SkyStar.svelte';
-	import Snowballs from './eggs/Snowballs.svelte';
 	import Snowman from './eggs/Snowman.svelte';
 	import Saplings from './eggs/Saplings.svelte';
 
@@ -53,7 +51,9 @@
 		10: 'garfield',
 		12: 'carol',
 		13: 'rudolph',
-		14: 'charliebrown'
+		14: 'charliebrown',
+		16: 'edward',
+		22: 'pigeons'
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
 	// only where it hides no window of a house behind in any layout, and clear of
@@ -75,10 +75,8 @@
 	const KLAUS_DAY = 9; // hover → Márgu plays with the snowman (or comes to the window)
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const FOUNTAIN_DAY = 18; // hover → the fountain pours
-	const SNOWBALL_DAY = 16; // hover → kids have a snowball fight in the left forest
 	const SANTA_DAY = 24; // hover → Santa takes off
 	const SAPLING_DAY = 24; // hover → saplings sprout along the forest
-	const STAR_DAY = 22; // hover → a star appears in the sky
 
 	let width = $state(0);
 	/** @type {Date | null} — set on the client so SSR and visitor timezone never disagree */
@@ -160,12 +158,6 @@
 	const santa = $derived.by(() => {
 		const h = scene.houses.find((x) => x.d.day === SANTA_DAY);
 		return { x: h.sx + h.w / 2 + 6, y: h.sy - h.totalH - 10 };
-	});
-	// the star appears in the open sky on the side away from the top of the stack
-	const skyStar = $derived.by(() => {
-		const top = scene.houses.find((x) => x.d.day === 24);
-		const right = top.sx + top.w / 2 < scene.width / 2;
-		return { x: right ? scene.width * 0.85 : scene.width * 0.15, y: 34 };
 	});
 
 	const depthOrder = $derived(
@@ -281,12 +273,6 @@
 			Math.min(rowR + Math.min(105, Math.max(room / 2, room - 40)), linkEdge)
 		);
 		const wolfX = room > 50 && wolfAt <= linkEdge && wolfAt + 22 <= to ? wolfAt : null;
-		// snowball fight: two kids in front of the left-hand trees, next to house 1
-		const roomL = rowL - from;
-		const kids =
-			roomL > 120
-				? { x1: rowL - Math.min(roomL - 20, 105), x2: rowL - 22 } // right by house 1
-				: null;
 		// snowman: in front of the right-hand trees, close to the houses
 		const snowmanX = to - rowR > 60 ? rowR + 28 : null;
 		// saplings: a row along the ground on both sides, from the houses outwards
@@ -299,7 +285,7 @@
 				Math.min(Math.abs(a - rowL), Math.abs(a - rowR)) -
 				Math.min(Math.abs(b - rowL), Math.abs(b - rowR))
 		);
-		return { from, wu, trees, rowL, rowR, to, bird, wolfX, kids, snowmanX, saplings };
+		return { from, wu, trees, rowL, rowR, to, bird, wolfX, snowmanX, saplings };
 	});
 	// On hover over the right-hand trees, those near the wolf part to let it through.
 	// Only the front trees are drawn over the wolf. The two nearest on each side part
@@ -632,7 +618,6 @@
 				{/each}
 
 				<!-- easter eggs in the sky -->
-				<SkyStar x={skyStar.x} y={skyStar.y} active={plays(STAR_DAY)} />
 				<Santa
 					x={santa.x}
 					y={santa.y}
@@ -679,9 +664,6 @@
 					/>
 				{/if}
 				<Saplings xs={forest.saplings} active={plays(SAPLING_DAY)} />
-				{#if forest.kids}
-					<Snowballs x1={forest.kids.x1} x2={forest.kids.x2} active={plays(SNOWBALL_DAY)} />
-				{/if}
 				{#if forest.bird}
 					<Bird x={forest.bird.x} y={forest.bird.y} away={forestHover === 'left'} />
 				{/if}
