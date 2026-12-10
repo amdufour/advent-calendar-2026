@@ -301,12 +301,18 @@ export const STORIES = {
 		]
 	},
 	14: {
-		subject: 'Healthy diets more affordable',
-		headline: "Can't afford a healthy diet: 2.97B (2021) → 2.69B (2025)",
+		subject: 'Healthy diets are more affordable',
+		headline:
+			'The share of people priced out of a healthy diet fell from 41% in 2017 to 33% in 2025. That’s still 2.69 billion people, a third of the world.',
 		caution: 'Still a third of humanity.',
 		changePeriod: '2021 → 2025',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Food'
+		cluster: 'Food',
+		source: {
+			label:
+				'FAO, IFAD, UNICEF, WFP and WHO, The State of Food Security and Nutrition in the World 2026',
+			url: 'https://data.unicef.org/resources/sofi-2026/'
+		}
 	},
 	15: {
 		subject: "Bangladesh's girls stay in school",

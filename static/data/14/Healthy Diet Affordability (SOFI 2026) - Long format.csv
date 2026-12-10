@@ -1,0 +1,2206 @@
+﻿Area,Level,Region,Subregion,Year,Share unable (%),Number unable (millions),Cost of a healthy diet (PPP $)
+WORLD,World,,,2017,41,3135.5,2.94
+WORLD,World,,,2018,39,3011.2,3
+WORLD,World,,,2019,38,2968.9,3.13
+WORLD,World,,,2020,39.6,3126.2,3.32
+WORLD,World,,,2021,37.4,2973.5,3.44
+WORLD,World,,,2022,36.7,2941.1,3.81
+WORLD,World,,,2023,35.4,2862.7,4.07
+WORLD,World,,,2024,34.3,2801,4.2
+WORLD,World,,,2025,32.7,2692.1,4.28
+Low-income countries,Income group,,,2017,77.5,398.4,3.25
+Low-income countries,Income group,,,2018,75.9,401.3,3.13
+Low-income countries,Income group,,,2019,75.8,412.5,3.2
+Low-income countries,Income group,,,2020,78.7,440.8,3.3
+Low-income countries,Income group,,,2021,77,443.1,3.46
+Low-income countries,Income group,,,2022,76.2,450.2,3.99
+Low-income countries,Income group,,,2023,77.5,470.2,4.1
+Low-income countries,Income group,,,2024,77.3,482.1,4.01
+Low-income countries,Income group,,,2025,76.1,487.6,4.05
+Lower-middle-income countries,Income group,,,2017,56,1595.8,2.95
+Lower-middle-income countries,Income group,,,2018,53.2,1537.6,3.04
+Lower-middle-income countries,Income group,,,2019,51.7,1514.8,3.16
+Lower-middle-income countries,Income group,,,2020,54.2,1611,3.36
+Lower-middle-income countries,Income group,,,2021,52.4,1574.8,3.53
+Lower-middle-income countries,Income group,,,2022,50.2,1529.6,3.86
+Lower-middle-income countries,Income group,,,2023,48.6,1498.9,4.14
+Lower-middle-income countries,Income group,,,2024,47.1,1472.1,4.33
+Lower-middle-income countries,Income group,,,2025,44.1,1394.2,4.36
+Upper-middle-income countries,Income group,,,2017,33.2,920.9,2.95
+Upper-middle-income countries,Income group,,,2018,30.7,858.6,2.99
+Upper-middle-income countries,Income group,,,2019,29.7,836.3,3.16
+Upper-middle-income countries,Income group,,,2020,31,876.3,3.38
+Upper-middle-income countries,Income group,,,2021,26.7,758.4,3.45
+Upper-middle-income countries,Income group,,,2022,26.7,758.3,3.82
+Upper-middle-income countries,Income group,,,2023,24.7,703.1,4.03
+Upper-middle-income countries,Income group,,,2024,23.3,666,4.14
+Upper-middle-income countries,Income group,,,2025,22.2,636.7,4.25
+High-income countries,Income group,,,2017,11.9,161.8,2.84
+High-income countries,Income group,,,2018,11.4,156.1,2.91
+High-income countries,Income group,,,2019,10.5,145.1,2.98
+High-income countries,Income group,,,2020,9.7,133.5,3.09
+High-income countries,Income group,,,2021,9.2,127,3.2
+High-income countries,Income group,,,2022,9.5,132.3,3.59
+High-income countries,Income group,,,2023,8.9,124.3,3.96
+High-income countries,Income group,,,2024,8.3,116.3,4.06
+High-income countries,Income group,,,2025,8.1,113.2,4.2
+Africa,Region,,,2017,64.8,830.3,3.09
+Africa,Region,,,2018,64.4,846.6,3.12
+Africa,Region,,,2019,64.3,865.6,3.22
+Africa,Region,,,2020,66.1,912.8,3.33
+Africa,Region,,,2021,66.2,935,3.54
+Africa,Region,,,2022,66.4,960.4,3.99
+Africa,Region,,,2023,67.8,1004,4.26
+Africa,Region,,,2024,67.9,1027.6,4.38
+Africa,Region,,,2025,66.6,1031.2,4.35
+Northern Africa,Subregion,Africa,,2017,36.3,88,3.52
+Northern Africa,Subregion,Africa,,2018,37.5,92.9,3.68
+Northern Africa,Subregion,Africa,,2019,36.7,92.4,3.7
+Northern Africa,Subregion,Africa,,2020,35.4,90.7,3.66
+Northern Africa,Subregion,Africa,,2021,31,80.7,3.83
+Northern Africa,Subregion,Africa,,2022,30.3,80.2,4.73
+Northern Africa,Subregion,Africa,,2023,37.6,100.9,5.3
+Northern Africa,Subregion,Africa,,2024,38.8,105.6,5.35
+Northern Africa,Subregion,Africa,,2025,34.8,96.1,5.24
+Algeria,Country,Africa,Northern Africa,2017,41.3,17.2,4.1
+Algeria,Country,Africa,Northern Africa,2018,40.6,17.2,4.16
+Algeria,Country,Africa,Northern Africa,2019,40.1,17.4,4.18
+Algeria,Country,Africa,Northern Africa,2020,43.2,19,4.19
+Algeria,Country,Africa,Northern Africa,2021,43,19.2,4.47
+Algeria,Country,Africa,Northern Africa,2022,43.4,19.7,5.01
+Algeria,Country,Africa,Northern Africa,2023,43.5,20.1,5.41
+Algeria,Country,Africa,Northern Africa,2024,41.8,19.6,5.53
+Algeria,Country,Africa,Northern Africa,2025,38.8,18.4,5.56
+Egypt,Country,Africa,Northern Africa,2017,40.2,41.7,3.81
+Egypt,Country,Africa,Northern Africa,2018,41.3,43.7,4.02
+Egypt,Country,Africa,Northern Africa,2019,36.8,39.5,3.98
+Egypt,Country,Africa,Northern Africa,2020,31,33.9,3.88
+Egypt,Country,Africa,Northern Africa,2021,28.1,31.2,4.01
+Egypt,Country,Africa,Northern Africa,2022,30.7,34.5,4.69
+Egypt,Country,Africa,Northern Africa,2023,42.7,48.9,5.96
+Egypt,Country,Africa,Northern Africa,2024,45.4,52.9,6.39
+Egypt,Country,Africa,Northern Africa,2025,38.5,45.5,6.06
+Libya,Country,Africa,Northern Africa,2017,,,
+Libya,Country,Africa,Northern Africa,2018,,,
+Libya,Country,Africa,Northern Africa,2019,,,
+Libya,Country,Africa,Northern Africa,2020,,,
+Libya,Country,Africa,Northern Africa,2021,,,
+Libya,Country,Africa,Northern Africa,2022,,,
+Libya,Country,Africa,Northern Africa,2023,,,
+Libya,Country,Africa,Northern Africa,2024,,,
+Libya,Country,Africa,Northern Africa,2025,,,
+Morocco,Country,Africa,Northern Africa,2017,13.7,4.8,2.63
+Morocco,Country,Africa,Northern Africa,2018,13,4.6,2.5
+Morocco,Country,Africa,Northern Africa,2019,12.3,4.5,2.47
+Morocco,Country,Africa,Northern Africa,2020,14.4,5.3,2.47
+Morocco,Country,Africa,Northern Africa,2021,12.5,4.6,2.76
+Morocco,Country,Africa,Northern Africa,2022,13.2,4.9,3.11
+Morocco,Country,Africa,Northern Africa,2023,13.9,5.3,3.45
+Morocco,Country,Africa,Northern Africa,2024,13.1,5,3.54
+Morocco,Country,Africa,Northern Africa,2025,12.4,4.8,3.64
+Sudan,Country,Africa,Northern Africa,2017,,,
+Sudan,Country,Africa,Northern Africa,2018,,,
+Sudan,Country,Africa,Northern Africa,2019,,,
+Sudan,Country,Africa,Northern Africa,2020,,,
+Sudan,Country,Africa,Northern Africa,2021,,,
+Sudan,Country,Africa,Northern Africa,2022,,,
+Sudan,Country,Africa,Northern Africa,2023,,,
+Sudan,Country,Africa,Northern Africa,2024,,,
+Sudan,Country,Africa,Northern Africa,2025,,,
+Tunisia,Country,Africa,Northern Africa,2017,8.1,0.9,3.66
+Tunisia,Country,Africa,Northern Africa,2018,7.6,0.9,3.72
+Tunisia,Country,Africa,Northern Africa,2019,7.3,0.9,3.79
+Tunisia,Country,Africa,Northern Africa,2020,8.6,1,3.81
+Tunisia,Country,Africa,Northern Africa,2021,7.6,0.9,3.97
+Tunisia,Country,Africa,Northern Africa,2022,7.6,0.9,4.38
+Tunisia,Country,Africa,Northern Africa,2023,8.5,1,4.77
+Tunisia,Country,Africa,Northern Africa,2024,8.7,1.1,5.02
+Tunisia,Country,Africa,Northern Africa,2025,8.6,1.1,5.22
+Sub-Saharan Africa,Subregion,Africa,,2017,71.4,742.5,2.99
+Sub-Saharan Africa,Subregion,Africa,,2018,70.6,754,2.99
+Sub-Saharan Africa,Subregion,Africa,,2019,70.6,773.4,3.11
+Sub-Saharan Africa,Subregion,Africa,,2020,73.2,822.4,3.25
+Sub-Saharan Africa,Subregion,Africa,,2021,74.2,854.6,3.48
+Sub-Saharan Africa,Subregion,Africa,,2022,74.5,880.5,3.83
+Sub-Saharan Africa,Subregion,Africa,,2023,74.6,903.3,4.03
+Sub-Saharan Africa,Subregion,Africa,,2024,74.3,922.2,4.16
+Sub-Saharan Africa,Subregion,Africa,,2025,73.5,935.4,4.16
+Eastern Africa,Subregion,Africa,,2017,74.9,311.6,2.84
+Eastern Africa,Subregion,Africa,,2018,74.5,318.2,2.89
+Eastern Africa,Subregion,Africa,,2019,75.4,331.2,3.03
+Eastern Africa,Subregion,Africa,,2020,77.5,349.7,3.2
+Eastern Africa,Subregion,Africa,,2021,78.7,364.5,3.43
+Eastern Africa,Subregion,Africa,,2022,78.9,374.8,3.82
+Eastern Africa,Subregion,Africa,,2023,78.3,382.2,4.05
+Eastern Africa,Subregion,Africa,,2024,77.5,388,4.19
+Eastern Africa,Subregion,Africa,,2025,76.5,392.8,4.34
+Burundi,Country,Africa,Eastern Africa,2017,90.6,10.4,3.4
+Burundi,Country,Africa,Eastern Africa,2018,88.6,10.5,3.12
+Burundi,Country,Africa,Eastern Africa,2019,88,10.8,3.1
+Burundi,Country,Africa,Eastern Africa,2020,89.5,11.3,3.33
+Burundi,Country,Africa,Eastern Africa,2021,89.7,11.6,3.54
+Burundi,Country,Africa,Eastern Africa,2022,90.5,12.1,4
+Burundi,Country,Africa,Eastern Africa,2023,91.5,12.5,4.5
+Burundi,Country,Africa,Eastern Africa,2024,91.1,12.8,4.55
+Burundi,Country,Africa,Eastern Africa,2025,90.9,13.1,4.65
+Comoros,Country,Africa,Eastern Africa,2017,59.2,0.4,4.47
+Comoros,Country,Africa,Eastern Africa,2018,57.1,0.4,4.43
+Comoros,Country,Africa,Eastern Africa,2019,56.2,0.4,4.43
+Comoros,Country,Africa,Eastern Africa,2020,55.4,0.4,4.37
+Comoros,Country,Africa,Eastern Africa,2021,54.5,0.4,4.48
+Comoros,Country,Africa,Eastern Africa,2022,53.2,0.4,4.85
+Comoros,Country,Africa,Eastern Africa,2023,49.8,0.4,4.97
+Comoros,Country,Africa,Eastern Africa,2024,48.5,0.4,5.24
+Comoros,Country,Africa,Eastern Africa,2025,48.6,0.4,5.47
+Djibouti,Country,Africa,Eastern Africa,2017,56.8,0.6,2.93
+Djibouti,Country,Africa,Eastern Africa,2018,55.7,0.6,3.08
+Djibouti,Country,Africa,Eastern Africa,2019,55.3,0.6,3.31
+Djibouti,Country,Africa,Eastern Africa,2020,56.5,0.6,3.54
+Djibouti,Country,Africa,Eastern Africa,2021,55.4,0.6,3.65
+Djibouti,Country,Africa,Eastern Africa,2022,55.8,0.6,4.33
+Djibouti,Country,Africa,Eastern Africa,2023,54.2,0.6,4.5
+Djibouti,Country,Africa,Eastern Africa,2024,52.2,0.6,4.75
+Djibouti,Country,Africa,Eastern Africa,2025,49.8,0.6,4.84
+Eritrea,Country,Africa,Eastern Africa,2017,,,
+Eritrea,Country,Africa,Eastern Africa,2018,,,
+Eritrea,Country,Africa,Eastern Africa,2019,,,
+Eritrea,Country,Africa,Eastern Africa,2020,,,
+Eritrea,Country,Africa,Eastern Africa,2021,,,
+Eritrea,Country,Africa,Eastern Africa,2022,,,
+Eritrea,Country,Africa,Eastern Africa,2023,,,
+Eritrea,Country,Africa,Eastern Africa,2024,,,
+Eritrea,Country,Africa,Eastern Africa,2025,,,
+Ethiopia,Country,Africa,Eastern Africa,2017,65.7,72,2.94
+Ethiopia,Country,Africa,Eastern Africa,2018,65.3,73.6,3.03
+Ethiopia,Country,Africa,Eastern Africa,2019,67.9,78.6,3.27
+Ethiopia,Country,Africa,Eastern Africa,2020,70.9,84.3,3.52
+Ethiopia,Country,Africa,Eastern Africa,2021,74.7,91.3,3.88
+Ethiopia,Country,Africa,Eastern Africa,2022,74.5,93.4,4.29
+Ethiopia,Country,Africa,Eastern Africa,2023,72.3,93,4.44
+Ethiopia,Country,Africa,Eastern Africa,2024,70.9,93.6,4.67
+Ethiopia,Country,Africa,Eastern Africa,2025,67.9,92,4.75
+Kenya,Country,Africa,Eastern Africa,2017,69.8,34.3,2.56
+Kenya,Country,Africa,Eastern Africa,2018,69.8,35.1,2.62
+Kenya,Country,Africa,Eastern Africa,2019,72.1,36.9,2.83
+Kenya,Country,Africa,Eastern Africa,2020,76.3,39.8,3.09
+Kenya,Country,Africa,Eastern Africa,2021,78,41.5,3.42
+Kenya,Country,Africa,Eastern Africa,2022,77.8,42.2,3.86
+Kenya,Country,Africa,Eastern Africa,2023,76.9,42.6,4.1
+Kenya,Country,Africa,Eastern Africa,2024,76.4,43.1,4.26
+Kenya,Country,Africa,Eastern Africa,2025,76.3,43.9,4.5
+Madagascar,Country,Africa,Eastern Africa,2017,82.5,22.1,3.08
+Madagascar,Country,Africa,Eastern Africa,2018,83.1,22.8,3.18
+Madagascar,Country,Africa,Eastern Africa,2019,83,23.4,3.21
+Madagascar,Country,Africa,Eastern Africa,2020,85.3,24.7,3.2
+Madagascar,Country,Africa,Eastern Africa,2021,85.6,25.4,3.34
+Madagascar,Country,Africa,Eastern Africa,2022,85.8,26.1,3.65
+Madagascar,Country,Africa,Eastern Africa,2023,85.9,26.8,3.87
+Madagascar,Country,Africa,Eastern Africa,2024,85.3,27.3,3.96
+Madagascar,Country,Africa,Eastern Africa,2025,85.3,27.9,4.08
+Malawi,Country,Africa,Eastern Africa,2017,85.5,15.4,2.38
+Malawi,Country,Africa,Eastern Africa,2018,86.4,16,2.52
+Malawi,Country,Africa,Eastern Africa,2019,87.8,16.7,2.77
+Malawi,Country,Africa,Eastern Africa,2020,88.9,17.4,3.09
+Malawi,Country,Africa,Eastern Africa,2021,88.9,17.8,3.43
+Malawi,Country,Africa,Eastern Africa,2022,89.8,18.5,3.88
+Malawi,Country,Africa,Eastern Africa,2023,91.1,19.2,4.29
+Malawi,Country,Africa,Eastern Africa,2024,92.1,19.9,4.69
+Malawi,Country,Africa,Eastern Africa,2025,92.7,20.6,5.01
+Mauritius,Country,Africa,Eastern Africa,2017,18.1,0.2,3.38
+Mauritius,Country,Africa,Eastern Africa,2018,16.9,0.2,3.41
+Mauritius,Country,Africa,Eastern Africa,2019,16,0.2,3.46
+Mauritius,Country,Africa,Eastern Africa,2020,22.1,0.3,3.64
+Mauritius,Country,Africa,Eastern Africa,2021,21.3,0.3,3.77
+Mauritius,Country,Africa,Eastern Africa,2022,20.7,0.3,4.21
+Mauritius,Country,Africa,Eastern Africa,2023,19.2,0.2,4.42
+Mauritius,Country,Africa,Eastern Africa,2024,19.1,0.2,4.75
+Mauritius,Country,Africa,Eastern Africa,2025,17.8,0.2,4.84
+Mozambique,Country,Africa,Eastern Africa,2017,85.9,24.2,2.74
+Mozambique,Country,Africa,Eastern Africa,2018,86.2,25,2.71
+Mozambique,Country,Africa,Eastern Africa,2019,87.2,26.1,2.77
+Mozambique,Country,Africa,Eastern Africa,2020,89,27.4,2.93
+Mozambique,Country,Africa,Eastern Africa,2021,89.7,28.4,3.23
+Mozambique,Country,Africa,Eastern Africa,2022,89.9,29.4,3.57
+Mozambique,Country,Africa,Eastern Africa,2023,89.9,30.2,3.81
+Mozambique,Country,Africa,Eastern Africa,2024,90.7,31.4,4.14
+Mozambique,Country,Africa,Eastern Africa,2025,91.3,32.5,4.49
+Rwanda,Country,Africa,Eastern Africa,2017,81.6,10,3.05
+Rwanda,Country,Africa,Eastern Africa,2018,77.7,9.7,2.89
+Rwanda,Country,Africa,Eastern Africa,2019,75.1,9.6,2.98
+Rwanda,Country,Africa,Eastern Africa,2020,79.1,10.3,3.3
+Rwanda,Country,Africa,Eastern Africa,2021,74.6,10,3.31
+Rwanda,Country,Africa,Eastern Africa,2022,74.9,10.2,3.87
+Rwanda,Country,Africa,Eastern Africa,2023,76.8,10.7,4.59
+Rwanda,Country,Africa,Eastern Africa,2024,72.2,10.3,4.52
+Rwanda,Country,Africa,Eastern Africa,2025,69.7,10.2,4.58
+Seychelles,Country,Africa,Eastern Africa,2017,46.5,<0.1,3.53
+Seychelles,Country,Africa,Eastern Africa,2018,45,<0.1,3.5
+Seychelles,Country,Africa,Eastern Africa,2019,44.7,<0.1,3.53
+Seychelles,Country,Africa,Eastern Africa,2020,45.5,<0.1,3.46
+Seychelles,Country,Africa,Eastern Africa,2021,40.2,<0.1,3.79
+Seychelles,Country,Africa,Eastern Africa,2022,51.2,<0.1,4.05
+Seychelles,Country,Africa,Eastern Africa,2023,51.2,<0.1,4.22
+Seychelles,Country,Africa,Eastern Africa,2024,45.2,<0.1,4.31
+Seychelles,Country,Africa,Eastern Africa,2025,43.3,<0.1,4.4
+Somalia,Country,Africa,Eastern Africa,2017,,,
+Somalia,Country,Africa,Eastern Africa,2018,,,
+Somalia,Country,Africa,Eastern Africa,2019,,,
+Somalia,Country,Africa,Eastern Africa,2020,,,
+Somalia,Country,Africa,Eastern Africa,2021,,,
+Somalia,Country,Africa,Eastern Africa,2022,,,
+Somalia,Country,Africa,Eastern Africa,2023,,,
+Somalia,Country,Africa,Eastern Africa,2024,,,
+Somalia,Country,Africa,Eastern Africa,2025,,,
+South Sudan,Country,Africa,Eastern Africa,2017,91.4,9.4,3.13
+South Sudan,Country,Africa,Eastern Africa,2018,90.8,9.2,3.12
+South Sudan,Country,Africa,Eastern Africa,2019,92.4,9.6,3.55
+South Sudan,Country,Africa,Eastern Africa,2020,92.8,9.9,3.41
+South Sudan,Country,Africa,Eastern Africa,2021,93.4,10.1,3.9
+South Sudan,Country,Africa,Eastern Africa,2022,93.8,10.3,4.09
+South Sudan,Country,Africa,Eastern Africa,2023,92.6,10.6,3.76
+South Sudan,Country,Africa,Eastern Africa,2024,95,11.4,3.79
+South Sudan,Country,Africa,Eastern Africa,2025,93.9,11.4,4.09
+Uganda,Country,Africa,Eastern Africa,2017,77.2,31,3.12
+Uganda,Country,Africa,Eastern Africa,2018,75.9,31.5,3.03
+Uganda,Country,Africa,Eastern Africa,2019,75.1,32.3,2.93
+Uganda,Country,Africa,Eastern Africa,2020,75.1,33.4,2.9
+Uganda,Country,Africa,Eastern Africa,2021,74.6,34.3,2.95
+Uganda,Country,Africa,Eastern Africa,2022,75.7,35.8,3.36
+Uganda,Country,Africa,Eastern Africa,2023,76.4,37.2,3.68
+Uganda,Country,Africa,Eastern Africa,2024,74.4,37.2,3.65
+Uganda,Country,Africa,Eastern Africa,2025,73.6,37.8,3.74
+United Republic of Tanzania,Country,Africa,Eastern Africa,2017,74.7,41.6,2.14
+United Republic of Tanzania,Country,Africa,Eastern Africa,2018,74.2,42.6,2.3
+United Republic of Tanzania,Country,Africa,Eastern Africa,2019,73.4,43.4,2.45
+United Republic of Tanzania,Country,Africa,Eastern Africa,2020,73.9,45,2.64
+United Republic of Tanzania,Country,Africa,Eastern Africa,2021,73.6,46.2,2.79
+United Republic of Tanzania,Country,Africa,Eastern Africa,2022,73.8,47.7,3.1
+United Republic of Tanzania,Country,Africa,Eastern Africa,2023,73.9,49.2,3.32
+United Republic of Tanzania,Country,Africa,Eastern Africa,2024,73,50.1,3.39
+United Republic of Tanzania,Country,Africa,Eastern Africa,2025,73,51.5,3.53
+Zambia,Country,Africa,Eastern Africa,2017,82.8,14.4,2.73
+Zambia,Country,Africa,Eastern Africa,2018,83.1,14.9,2.79
+Zambia,Country,Africa,Eastern Africa,2019,84,15.5,2.88
+Zambia,Country,Africa,Eastern Africa,2020,85.5,16.3,2.96
+Zambia,Country,Africa,Eastern Africa,2021,86.1,16.9,3.28
+Zambia,Country,Africa,Eastern Africa,2022,86.5,17.4,3.61
+Zambia,Country,Africa,Eastern Africa,2023,86.3,17.9,3.81
+Zambia,Country,Africa,Eastern Africa,2024,86.3,18.4,3.98
+Zambia,Country,Africa,Eastern Africa,2025,86.2,18.9,4.18
+Zimbabwe,Country,Africa,Eastern Africa,2017,,,
+Zimbabwe,Country,Africa,Eastern Africa,2018,,,
+Zimbabwe,Country,Africa,Eastern Africa,2019,,,
+Zimbabwe,Country,Africa,Eastern Africa,2020,,,
+Zimbabwe,Country,Africa,Eastern Africa,2021,,,
+Zimbabwe,Country,Africa,Eastern Africa,2022,,,
+Zimbabwe,Country,Africa,Eastern Africa,2023,,,
+Zimbabwe,Country,Africa,Eastern Africa,2024,,,
+Zimbabwe,Country,Africa,Eastern Africa,2025,,,
+Middle Africa,Subregion,Africa,,2017,78.3,134.1,3.6
+Middle Africa,Subregion,Africa,,2018,77.8,137.5,3.23
+Middle Africa,Subregion,Africa,,2019,77.6,141.4,3.36
+Middle Africa,Subregion,Africa,,2020,78.9,148.3,3.4
+Middle Africa,Subregion,Africa,,2021,79.1,153.2,3.53
+Middle Africa,Subregion,Africa,,2022,79.1,158,3.73
+Middle Africa,Subregion,Africa,,2023,79.1,163,3.74
+Middle Africa,Subregion,Africa,,2024,78.9,168.1,3.63
+Middle Africa,Subregion,Africa,,2025,78.7,172.8,3.65
+Angola,Country,Africa,Middle Africa,2017,60.1,18.2,3.18
+Angola,Country,Africa,Middle Africa,2018,64.8,20.3,3.27
+Angola,Country,Africa,Middle Africa,2019,66.8,21.6,3.43
+Angola,Country,Africa,Middle Africa,2020,69.6,23.3,3.7
+Angola,Country,Africa,Middle Africa,2021,71.1,24.5,4.11
+Angola,Country,Africa,Middle Africa,2022,71.4,25.4,4.55
+Angola,Country,Africa,Middle Africa,2023,71.8,26.4,4.72
+Angola,Country,Africa,Middle Africa,2024,72.2,27.4,5
+Angola,Country,Africa,Middle Africa,2025,72.9,28.4,5.18
+Cameroon,Country,Africa,Middle Africa,2017,50.8,12.3,2.6
+Cameroon,Country,Africa,Middle Africa,2018,50.6,12.6,2.74
+Cameroon,Country,Africa,Middle Africa,2019,50.8,12.9,2.9
+Cameroon,Country,Africa,Middle Africa,2020,52.1,13.6,3.1
+Cameroon,Country,Africa,Middle Africa,2021,52.6,14.2,3.41
+Cameroon,Country,Africa,Middle Africa,2022,54.1,14.9,3.9
+Cameroon,Country,Africa,Middle Africa,2023,55,15.6,4.2
+Cameroon,Country,Africa,Middle Africa,2024,55,16,4.36
+Cameroon,Country,Africa,Middle Africa,2025,55.3,16.5,4.58
+Central African Republic,Country,Africa,Middle Africa,2017,86.1,4.1,2.92
+Central African Republic,Country,Africa,Middle Africa,2018,86.1,4.2,3.05
+Central African Republic,Country,Africa,Middle Africa,2019,85.9,4.2,3.19
+Central African Republic,Country,Africa,Middle Africa,2020,86.4,4.3,3.34
+Central African Republic,Country,Africa,Middle Africa,2021,87.1,4.5,3.63
+Central African Republic,Country,Africa,Middle Africa,2022,87.1,4.4,3.94
+Central African Republic,Country,Africa,Middle Africa,2023,87.2,4.5,4.13
+Central African Republic,Country,Africa,Middle Africa,2024,87.5,4.7,4.25
+Central African Republic,Country,Africa,Middle Africa,2025,87.6,4.8,4.34
+Chad,Country,Africa,Middle Africa,2017,67.2,10.5,2.82
+Chad,Country,Africa,Middle Africa,2018,63.4,10.2,2.8
+Chad,Country,Africa,Middle Africa,2019,59.6,9.9,2.8
+Chad,Country,Africa,Middle Africa,2020,62.2,10.7,2.95
+Chad,Country,Africa,Middle Africa,2021,62,11.1,3.04
+Chad,Country,Africa,Middle Africa,2022,63.4,11.7,3.49
+Chad,Country,Africa,Middle Africa,2023,65.4,12.6,3.77
+Chad,Country,Africa,Middle Africa,2024,66.7,13.5,3.94
+Chad,Country,Africa,Middle Africa,2025,66.6,14,4.07
+Congo,Country,Africa,Middle Africa,2017,73.3,3.9,3.04
+Congo,Country,Africa,Middle Africa,2018,74,4.1,3.16
+Congo,Country,Africa,Middle Africa,2019,73.9,4.1,3.24
+Congo,Country,Africa,Middle Africa,2020,76.2,4.4,3.43
+Congo,Country,Africa,Middle Africa,2021,77.1,4.5,3.74
+Congo,Country,Africa,Middle Africa,2022,78.2,4.7,4.16
+Congo,Country,Africa,Middle Africa,2023,78.2,4.8,4.33
+Congo,Country,Africa,Middle Africa,2024,78.1,4.9,4.43
+Congo,Country,Africa,Middle Africa,2025,77.3,5,4.48
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2017,95.8,83.4,4.25
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2018,93.7,84.4,3.44
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2019,93.2,86.7,3.56
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2020,93.7,90,3.44
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2021,93.2,92.4,3.41
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2022,92.4,94.7,3.37
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2023,91.5,96.8,3.19
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2024,90.8,99.2,2.77
+Democratic Republic of the Congo,Country,Africa,Middle Africa,2025,90.1,101.7,2.66
+Equatorial Guinea,Country,Africa,Middle Africa,2017,57,0.9,3.7
+Equatorial Guinea,Country,Africa,Middle Africa,2018,56.9,0.9,3.77
+Equatorial Guinea,Country,Africa,Middle Africa,2019,56.8,0.9,3.81
+Equatorial Guinea,Country,Africa,Middle Africa,2020,61.2,1,3.93
+Equatorial Guinea,Country,Africa,Middle Africa,2021,61.1,1.1,4.07
+Equatorial Guinea,Country,Africa,Middle Africa,2022,60.7,1.1,4.43
+Equatorial Guinea,Country,Africa,Middle Africa,2023,60,1.1,4.6
+Equatorial Guinea,Country,Africa,Middle Africa,2024,61.9,1.2,4.79
+Equatorial Guinea,Country,Africa,Middle Africa,2025,63.2,1.2,4.88
+Gabon,Country,Africa,Middle Africa,2017,32.8,0.7,3.24
+Gabon,Country,Africa,Middle Africa,2018,33.7,0.7,3.31
+Gabon,Country,Africa,Middle Africa,2019,34.5,0.8,3.44
+Gabon,Country,Africa,Middle Africa,2020,36.1,0.8,3.6
+Gabon,Country,Africa,Middle Africa,2021,37.2,0.9,3.81
+Gabon,Country,Africa,Middle Africa,2022,38.7,0.9,4.18
+Gabon,Country,Africa,Middle Africa,2023,39.3,1,4.45
+Gabon,Country,Africa,Middle Africa,2024,39.2,1,4.64
+Gabon,Country,Africa,Middle Africa,2025,39.3,1,4.78
+Sao Tome and Principe,Country,Africa,Middle Africa,2017,45,<0.1,2.31
+Sao Tome and Principe,Country,Africa,Middle Africa,2018,44,<0.1,2.63
+Sao Tome and Principe,Country,Africa,Middle Africa,2019,44.4,<0.1,2.98
+Sao Tome and Principe,Country,Africa,Middle Africa,2020,45,<0.1,3.29
+Sao Tome and Principe,Country,Africa,Middle Africa,2021,45.5,0.1,3.8
+Sao Tome and Principe,Country,Africa,Middle Africa,2022,47.1,0.1,4.17
+Sao Tome and Principe,Country,Africa,Middle Africa,2023,48.5,0.1,4.43
+Sao Tome and Principe,Country,Africa,Middle Africa,2024,49.1,0.1,4.64
+Sao Tome and Principe,Country,Africa,Middle Africa,2025,51.1,0.1,4.91
+Southern Africa,Subregion,Africa,,2017,60.8,40,3.03
+Southern Africa,Subregion,Africa,,2018,59.6,39.8,2.98
+Southern Africa,Subregion,Africa,,2019,58.8,39.9,3
+Southern Africa,Subregion,Africa,,2020,60.2,41.6,3.07
+Southern Africa,Subregion,Africa,,2021,58.6,41.1,3.22
+Southern Africa,Subregion,Africa,,2022,57.7,41.1,3.54
+Southern Africa,Subregion,Africa,,2023,58,41.9,3.85
+Southern Africa,Subregion,Africa,,2024,58.1,42.5,3.99
+Southern Africa,Subregion,Africa,,2025,58.3,43.2,4.14
+Botswana,Country,Africa,Southern Africa,2017,61.9,1.4,3.01
+Botswana,Country,Africa,Southern Africa,2018,60,1.4,3
+Botswana,Country,Africa,Southern Africa,2019,59.4,1.4,3.04
+Botswana,Country,Africa,Southern Africa,2020,59.5,1.4,3.21
+Botswana,Country,Africa,Southern Africa,2021,59.2,1.4,3.41
+Botswana,Country,Africa,Southern Africa,2022,58.7,1.4,3.62
+Botswana,Country,Africa,Southern Africa,2023,58.7,1.5,4.01
+Botswana,Country,Africa,Southern Africa,2024,59,1.5,4.21
+Botswana,Country,Africa,Southern Africa,2025,59.9,1.5,4.44
+Eswatini,Country,Africa,Southern Africa,2017,69.3,0.8,3.36
+Eswatini,Country,Africa,Southern Africa,2018,68.5,0.8,3.26
+Eswatini,Country,Africa,Southern Africa,2019,67.1,0.8,3.35
+Eswatini,Country,Africa,Southern Africa,2020,68.1,0.8,3.49
+Eswatini,Country,Africa,Southern Africa,2021,67.7,0.8,3.8
+Eswatini,Country,Africa,Southern Africa,2022,68.6,0.8,4.05
+Eswatini,Country,Africa,Southern Africa,2023,69.5,0.9,4.47
+Eswatini,Country,Africa,Southern Africa,2024,69.1,0.9,4.69
+Eswatini,Country,Africa,Southern Africa,2025,68.1,0.9,4.95
+Lesotho,Country,Africa,Southern Africa,2017,70.7,1.5,3.59
+Lesotho,Country,Africa,Southern Africa,2018,71.5,1.6,3.63
+Lesotho,Country,Africa,Southern Africa,2019,72.5,1.6,3.74
+Lesotho,Country,Africa,Southern Africa,2020,76.2,1.7,4
+Lesotho,Country,Africa,Southern Africa,2021,76.7,1.7,4.31
+Lesotho,Country,Africa,Southern Africa,2022,76.5,1.7,4.68
+Lesotho,Country,Africa,Southern Africa,2023,76.8,1.8,4.96
+Lesotho,Country,Africa,Southern Africa,2024,77.1,1.8,5.24
+Lesotho,Country,Africa,Southern Africa,2025,77.4,1.8,5.47
+Namibia,Country,Africa,Southern Africa,2017,45.4,1.1,3.26
+Namibia,Country,Africa,Southern Africa,2018,45.9,1.2,3.26
+Namibia,Country,Africa,Southern Africa,2019,46.7,1.2,3.33
+Namibia,Country,Africa,Southern Africa,2020,50.8,1.4,3.51
+Namibia,Country,Africa,Southern Africa,2021,48.5,1.4,3.75
+Namibia,Country,Africa,Southern Africa,2022,47.2,1.4,4.11
+Namibia,Country,Africa,Southern Africa,2023,48.1,1.4,4.5
+Namibia,Country,Africa,Southern Africa,2024,47.8,1.4,4.67
+Namibia,Country,Africa,Southern Africa,2025,47.9,1.5,4.88
+South Africa,Country,Africa,Southern Africa,2017,60.9,35.1,3
+South Africa,Country,Africa,Southern Africa,2018,59.5,34.9,2.94
+South Africa,Country,Africa,Southern Africa,2019,58.6,34.9,2.94
+South Africa,Country,Africa,Southern Africa,2020,59.9,36.2,3
+South Africa,Country,Africa,Southern Africa,2021,58.1,35.8,3.14
+South Africa,Country,Africa,Southern Africa,2022,57.3,35.7,3.46
+South Africa,Country,Africa,Southern Africa,2023,57.5,36.3,3.76
+South Africa,Country,Africa,Southern Africa,2024,57.6,36.9,3.89
+South Africa,Country,Africa,Southern Africa,2025,57.9,37.5,4.02
+Western Africa,Subregion,Africa,,2017,66.7,258,2.87
+Western Africa,Subregion,Africa,,2018,65.6,259.8,2.98
+Western Africa,Subregion,Africa,,2019,64.7,262.6,3.1
+Western Africa,Subregion,Africa,,2020,68.5,284.4,3.27
+Western Africa,Subregion,Africa,,2021,70,297.5,3.55
+Western Africa,Subregion,Africa,,2022,70.9,308.2,3.92
+Western Africa,Subregion,Africa,,2023,71.4,317.8,4.17
+Western Africa,Subregion,Africa,,2024,71.4,325,4.42
+Western Africa,Subregion,Africa,,2025,70.4,327.9,4.21
+Benin,Country,Africa,Western Africa,2017,80.1,9.6,2.85
+Benin,Country,Africa,Western Africa,2018,71.3,8.8,2.87
+Benin,Country,Africa,Western Africa,2019,65.4,8.3,2.89
+Benin,Country,Africa,Western Africa,2020,63.7,8.3,2.9
+Benin,Country,Africa,Western Africa,2021,62.2,8.3,3.07
+Benin,Country,Africa,Western Africa,2022,58.8,8.1,3.25
+Benin,Country,Africa,Western Africa,2023,56.3,7.9,3.3
+Benin,Country,Africa,Western Africa,2024,54.1,7.8,3.39
+Benin,Country,Africa,Western Africa,2025,53.5,7.9,3.58
+Burkina Faso,Country,Africa,Western Africa,2017,68.4,13.6,2.77
+Burkina Faso,Country,Africa,Western Africa,2018,65.5,13.4,2.82
+Burkina Faso,Country,Africa,Western Africa,2019,62.6,13.1,2.72
+Burkina Faso,Country,Africa,Western Africa,2020,63.2,13.6,2.8
+Burkina Faso,Country,Africa,Western Africa,2021,62.7,13.8,2.97
+Burkina Faso,Country,Africa,Western Africa,2022,66.6,15,3.48
+Burkina Faso,Country,Africa,Western Africa,2023,65.3,15,3.55
+Burkina Faso,Country,Africa,Western Africa,2024,65.1,15.3,3.73
+Burkina Faso,Country,Africa,Western Africa,2025,65.5,15.8,3.92
+Cabo Verde,Country,Africa,Western Africa,2017,56.5,0.3,3.16
+Cabo Verde,Country,Africa,Western Africa,2018,54.8,0.3,2.92
+Cabo Verde,Country,Africa,Western Africa,2019,52.3,0.3,2.86
+Cabo Verde,Country,Africa,Western Africa,2020,60.6,0.3,2.83
+Cabo Verde,Country,Africa,Western Africa,2021,58.4,0.3,2.92
+Cabo Verde,Country,Africa,Western Africa,2022,54.5,0.3,3.38
+Cabo Verde,Country,Africa,Western Africa,2023,54,0.3,3.69
+Cabo Verde,Country,Africa,Western Africa,2024,51,0.3,3.8
+Cabo Verde,Country,Africa,Western Africa,2025,49.3,0.3,3.88
+Côte d'Ivoire,Country,Africa,Western Africa,2017,56.4,15.1,2.66
+Côte d'Ivoire,Country,Africa,Western Africa,2018,52.1,14.3,2.69
+Côte d'Ivoire,Country,Africa,Western Africa,2019,46.8,13.2,2.66
+Côte d'Ivoire,Country,Africa,Western Africa,2020,49.7,14.4,2.73
+Côte d'Ivoire,Country,Africa,Western Africa,2021,50.5,15,2.91
+Côte d'Ivoire,Country,Africa,Western Africa,2022,51.1,15.5,3.25
+Côte d'Ivoire,Country,Africa,Western Africa,2023,50,15.6,3.45
+Côte d'Ivoire,Country,Africa,Western Africa,2024,48.7,15.5,3.59
+Côte d'Ivoire,Country,Africa,Western Africa,2025,46.6,15.2,3.64
+Gambia,Country,Africa,Western Africa,2017,43.6,1,2.69
+Gambia,Country,Africa,Western Africa,2018,42.7,1,2.86
+Gambia,Country,Africa,Western Africa,2019,42.1,1,2.98
+Gambia,Country,Africa,Western Africa,2020,44.8,1.1,3.18
+Gambia,Country,Africa,Western Africa,2021,44.7,1.2,3.45
+Gambia,Country,Africa,Western Africa,2022,44.5,1.2,3.81
+Gambia,Country,Africa,Western Africa,2023,44.8,1.2,4.13
+Gambia,Country,Africa,Western Africa,2024,45,1.2,4.38
+Gambia,Country,Africa,Western Africa,2025,43.7,1.2,4.49
+Ghana,Country,Africa,Western Africa,2017,67.2,20.2,3.54
+Ghana,Country,Africa,Western Africa,2018,66.1,20.2,3.51
+Ghana,Country,Africa,Western Africa,2019,64.8,20.3,3.48
+Ghana,Country,Africa,Western Africa,2020,65.6,20.9,3.46
+Ghana,Country,Africa,Western Africa,2021,64.7,21.1,3.5
+Ghana,Country,Africa,Western Africa,2022,64.7,21.5,3.83
+Ghana,Country,Africa,Western Africa,2023,66.4,22.4,4.29
+Ghana,Country,Africa,Western Africa,2024,65.8,22.6,4.49
+Ghana,Country,Africa,Western Africa,2025,65.8,23.1,4.65
+Guinea,Country,Africa,Western Africa,2017,47.1,5.8,2.59
+Guinea,Country,Africa,Western Africa,2018,46.4,5.9,2.84
+Guinea,Country,Africa,Western Africa,2019,45.4,5.9,3.05
+Guinea,Country,Africa,Western Africa,2020,45.4,6.1,3.35
+Guinea,Country,Africa,Western Africa,2021,45.1,6.2,3.72
+Guinea,Country,Africa,Western Africa,2022,45.9,6.5,4.14
+Guinea,Country,Africa,Western Africa,2023,48.6,7,4.65
+Guinea,Country,Africa,Western Africa,2024,50.4,7.4,5.1
+Guinea,Country,Africa,Western Africa,2025,50.3,7.6,5.33
+Guinea-Bissau,Country,Africa,Western Africa,2017,69.4,1.3,3.01
+Guinea-Bissau,Country,Africa,Western Africa,2018,65.8,1.3,3.04
+Guinea-Bissau,Country,Africa,Western Africa,2019,62.7,1.2,3.14
+Guinea-Bissau,Country,Africa,Western Africa,2020,65.1,1.3,3.24
+Guinea-Bissau,Country,Africa,Western Africa,2021,67,1.4,3.45
+Guinea-Bissau,Country,Africa,Western Africa,2022,67,1.4,3.74
+Guinea-Bissau,Country,Africa,Western Africa,2023,66.6,1.4,3.98
+Guinea-Bissau,Country,Africa,Western Africa,2024,65.5,1.4,4.09
+Guinea-Bissau,Country,Africa,Western Africa,2025,66.4,1.5,4.38
+Liberia,Country,Africa,Western Africa,2017,65.8,3.2,3.24
+Liberia,Country,Africa,Western Africa,2018,65,3.2,3.3
+Liberia,Country,Africa,Western Africa,2019,67.4,3.4,3.51
+Liberia,Country,Africa,Western Africa,2020,70.8,3.6,3.78
+Liberia,Country,Africa,Western Africa,2021,66.3,3.5,3.67
+Liberia,Country,Africa,Western Africa,2022,61.1,3.3,3.94
+Liberia,Country,Africa,Western Africa,2023,60.8,3.3,3.64
+Liberia,Country,Africa,Western Africa,2024,62.1,3.5,3.56
+Liberia,Country,Africa,Western Africa,2025,59.6,3.4,3.6
+Mali,Country,Africa,Western Africa,2017,59.2,11.7,2.97
+Mali,Country,Africa,Western Africa,2018,53.8,11,2.96
+Mali,Country,Africa,Western Africa,2019,51.3,10.8,2.97
+Mali,Country,Africa,Western Africa,2020,56.6,12.3,3.04
+Mali,Country,Africa,Western Africa,2021,59.4,13.3,3.16
+Mali,Country,Africa,Western Africa,2022,62.4,14.4,3.56
+Mali,Country,Africa,Western Africa,2023,61.8,14.7,3.72
+Mali,Country,Africa,Western Africa,2024,61.4,15,3.86
+Mali,Country,Africa,Western Africa,2025,60.8,15.3,3.98
+Mauritania,Country,Africa,Western Africa,2017,49.8,2.1,3.86
+Mauritania,Country,Africa,Western Africa,2018,49.9,2.2,3.92
+Mauritania,Country,Africa,Western Africa,2019,50.4,2.3,4.02
+Mauritania,Country,Africa,Western Africa,2020,52.2,2.4,4.13
+Mauritania,Country,Africa,Western Africa,2021,54.6,2.6,4.43
+Mauritania,Country,Africa,Western Africa,2022,55.4,2.7,5.04
+Mauritania,Country,Africa,Western Africa,2023,53.8,2.7,5.28
+Mauritania,Country,Africa,Western Africa,2024,51.7,2.7,5.4
+Mauritania,Country,Africa,Western Africa,2025,50.9,2.7,5.57
+Niger,Country,Africa,Western Africa,2017,86.5,18.6,3.25
+Niger,Country,Africa,Western Africa,2018,84.6,18.8,3.27
+Niger,Country,Africa,Western Africa,2019,84.2,19.3,3.34
+Niger,Country,Africa,Western Africa,2020,85.4,20.3,3.6
+Niger,Country,Africa,Western Africa,2021,87.6,21.5,4.02
+Niger,Country,Africa,Western Africa,2022,86.9,22,4.48
+Niger,Country,Africa,Western Africa,2023,87.5,22.9,4.68
+Niger,Country,Africa,Western Africa,2024,86.7,23.4,4.98
+Niger,Country,Africa,Western Africa,2025,85.8,24,5.01
+Nigeria,Country,Africa,Western Africa,2017,68.6,137.5,2.78
+Nigeria,Country,Africa,Western Africa,2018,69.5,142.4,2.96
+Nigeria,Country,Africa,Western Africa,2019,70.1,146.9,3.16
+Nigeria,Country,Africa,Western Africa,2020,75.8,162.3,3.41
+Nigeria,Country,Africa,Western Africa,2021,78.5,171.6,3.76
+Nigeria,Country,Africa,Western Africa,2022,79.7,177.8,4.12
+Nigeria,Country,Africa,Western Africa,2023,80.9,184.3,4.39
+Nigeria,Country,Africa,Western Africa,2024,81.6,189.8,4.72
+Nigeria,Country,Africa,Western Africa,2025,80.5,191.2,4.17
+Senegal,Country,Africa,Western Africa,2017,54.7,8.5,2.65
+Senegal,Country,Africa,Western Africa,2018,49.5,7.9,2.72
+Senegal,Country,Africa,Western Africa,2019,47.6,7.8,2.79
+Senegal,Country,Africa,Western Africa,2020,49,8.2,2.88
+Senegal,Country,Africa,Western Africa,2021,47.9,8.3,3.04
+Senegal,Country,Africa,Western Africa,2022,49.8,8.8,3.44
+Senegal,Country,Africa,Western Africa,2023,49.4,8.9,3.63
+Senegal,Country,Africa,Western Africa,2024,47.4,8.8,3.73
+Senegal,Country,Africa,Western Africa,2025,45.5,8.6,3.83
+Sierra Leone,Country,Africa,Western Africa,2017,65,4.8,2.64
+Sierra Leone,Country,Africa,Western Africa,2018,65.3,4.9,2.8
+Sierra Leone,Country,Africa,Western Africa,2019,61.5,4.8,2.76
+Sierra Leone,Country,Africa,Western Africa,2020,63.1,5,2.83
+Sierra Leone,Country,Africa,Western Africa,2021,63.7,5.2,3.08
+Sierra Leone,Country,Africa,Western Africa,2022,63.6,5.3,3.39
+Sierra Leone,Country,Africa,Western Africa,2023,64.8,5.5,3.74
+Sierra Leone,Country,Africa,Western Africa,2024,63.6,5.5,3.84
+Sierra Leone,Country,Africa,Western Africa,2025,61.9,5.5,3.89
+Togo,Country,Africa,Western Africa,2017,64.6,4.7,2.54
+Togo,Country,Africa,Western Africa,2018,56.7,4.2,2.6
+Togo,Country,Africa,Western Africa,2019,53.1,4,2.65
+Togo,Country,Africa,Western Africa,2020,54.7,4.3,2.81
+Togo,Country,Africa,Western Africa,2021,56.6,4.5,3.12
+Togo,Country,Africa,Western Africa,2022,57.4,4.6,3.5
+Togo,Country,Africa,Western Africa,2023,54.9,4.5,3.58
+Togo,Country,Africa,Western Africa,2024,54.1,4.5,3.77
+Togo,Country,Africa,Western Africa,2025,53.7,4.6,3.95
+Asia,Region,,,2017,43.1,1972.3,3
+Asia,Region,,,2018,40,1844.5,3.07
+Asia,Region,,,2019,38.5,1792.1,3.22
+Asia,Region,,,2020,40.7,1905.8,3.44
+Asia,Region,,,2021,36.7,1729.4,3.54
+Asia,Region,,,2022,35.4,1679.4,3.87
+Asia,Region,,,2023,32.9,1573.4,4.09
+Asia,Region,,,2024,31.3,1506.8,4.24
+Asia,Region,,,2025,28.9,1399.1,4.33
+Central Asia,Subregion,Asia,,2017,25.8,18.6,3.37
+Central Asia,Subregion,Asia,,2018,23.2,17.1,3.31
+Central Asia,Subregion,Asia,,2019,22.3,16.8,3.39
+Central Asia,Subregion,Asia,,2020,23.9,18.3,3.52
+Central Asia,Subregion,Asia,,2021,22,17.1,3.64
+Central Asia,Subregion,Asia,,2022,20,15.8,4.02
+Central Asia,Subregion,Asia,,2023,16.6,13.4,4.22
+Central Asia,Subregion,Asia,,2024,14.1,11.6,4.14
+Central Asia,Subregion,Asia,,2025,11.3,9.4,4.15
+Kazakhstan,Country,Asia,Central Asia,2017,11.5,2.1,2.12
+Kazakhstan,Country,Asia,Central Asia,2018,7.9,1.5,2.13
+Kazakhstan,Country,Asia,Central Asia,2019,8.6,1.7,2.28
+Kazakhstan,Country,Asia,Central Asia,2020,8,1.6,2.43
+Kazakhstan,Country,Asia,Central Asia,2021,6.3,1.3,2.59
+Kazakhstan,Country,Asia,Central Asia,2022,6.2,1.2,2.88
+Kazakhstan,Country,Asia,Central Asia,2023,5.1,1,3.02
+Kazakhstan,Country,Asia,Central Asia,2024,4,0.8,3.02
+Kazakhstan,Country,Asia,Central Asia,2025,3.4,0.7,3.07
+Kyrgyzstan,Country,Asia,Central Asia,2017,46.1,2.9,3.23
+Kyrgyzstan,Country,Asia,Central Asia,2018,38.8,2.5,2.98
+Kyrgyzstan,Country,Asia,Central Asia,2019,36.3,2.4,2.94
+Kyrgyzstan,Country,Asia,Central Asia,2020,45.9,3.1,3.21
+Kyrgyzstan,Country,Asia,Central Asia,2021,41.9,2.9,3.36
+Kyrgyzstan,Country,Asia,Central Asia,2022,40.6,2.8,3.7
+Kyrgyzstan,Country,Asia,Central Asia,2023,32.1,2.3,3.77
+Kyrgyzstan,Country,Asia,Central Asia,2024,24.4,1.8,3.76
+Kyrgyzstan,Country,Asia,Central Asia,2025,22.1,1.6,3.91
+Tajikistan,Country,Asia,Central Asia,2017,,,
+Tajikistan,Country,Asia,Central Asia,2018,,,
+Tajikistan,Country,Asia,Central Asia,2019,,,
+Tajikistan,Country,Asia,Central Asia,2020,,,
+Tajikistan,Country,Asia,Central Asia,2021,,,
+Tajikistan,Country,Asia,Central Asia,2022,,,
+Tajikistan,Country,Asia,Central Asia,2023,,,
+Tajikistan,Country,Asia,Central Asia,2024,,,
+Tajikistan,Country,Asia,Central Asia,2025,,,
+Turkmenistan,Country,Asia,Central Asia,2017,,,
+Turkmenistan,Country,Asia,Central Asia,2018,,,
+Turkmenistan,Country,Asia,Central Asia,2019,,,
+Turkmenistan,Country,Asia,Central Asia,2020,,,
+Turkmenistan,Country,Asia,Central Asia,2021,,,
+Turkmenistan,Country,Asia,Central Asia,2022,,,
+Turkmenistan,Country,Asia,Central Asia,2023,,,
+Turkmenistan,Country,Asia,Central Asia,2024,,,
+Turkmenistan,Country,Asia,Central Asia,2025,,,
+Uzbekistan,Country,Asia,Central Asia,2017,22.9,7.3,4.11
+Uzbekistan,Country,Asia,Central Asia,2018,21.7,7,4.06
+Uzbekistan,Country,Asia,Central Asia,2019,20.1,6.6,4
+Uzbekistan,Country,Asia,Central Asia,2020,21.5,7.2,3.97
+Uzbekistan,Country,Asia,Central Asia,2021,19.8,6.8,4.06
+Uzbekistan,Country,Asia,Central Asia,2022,17.2,6,4.52
+Uzbekistan,Country,Asia,Central Asia,2023,13.6,4.9,4.78
+Uzbekistan,Country,Asia,Central Asia,2024,10.5,3.8,4.67
+Uzbekistan,Country,Asia,Central Asia,2025,6.2,2.3,4.6
+Eastern Asia,Subregion,Asia,,2017,26.8,442.7,2.94
+Eastern Asia,Subregion,Asia,,2018,23.6,391.6,2.97
+Eastern Asia,Subregion,Asia,,2019,21.7,361.3,3.16
+Eastern Asia,Subregion,Asia,,2020,23.2,387,3.46
+Eastern Asia,Subregion,Asia,,2021,16,265.7,3.46
+Eastern Asia,Subregion,Asia,,2022,16.6,276.4,3.78
+Eastern Asia,Subregion,Asia,,2023,14,232.7,3.97
+Eastern Asia,Subregion,Asia,,2024,12.6,208.9,4.07
+Eastern Asia,Subregion,Asia,,2025,11.2,185.2,4.15
+China,Country,Asia,Eastern Asia,2017,28.4,410.7,
+China,Country,Asia,Eastern Asia,2018,24.6,357.5,
+China,Country,Asia,Eastern Asia,2019,22.6,329.6,
+China,Country,Asia,Eastern Asia,2020,24.5,357.3,
+China,Country,Asia,Eastern Asia,2021,16.4,238.9,
+China,Country,Asia,Eastern Asia,2022,17.2,250.9,
+China,Country,Asia,Eastern Asia,2023,14.3,208.3,
+China,Country,Asia,Eastern Asia,2024,12.8,185.2,
+China,Country,Asia,Eastern Asia,2025,11.2,162.2,
+"China, mainland",Country,Asia,Eastern Asia,2017,28.8,406.5,2.62
+"China, mainland",Country,Asia,Eastern Asia,2018,24.9,353.8,2.63
+"China, mainland",Country,Asia,Eastern Asia,2019,22.9,326.1,2.85
+"China, mainland",Country,Asia,Eastern Asia,2020,24.8,354.1,3.16
+"China, mainland",Country,Asia,Eastern Asia,2021,16.6,236.3,3.13
+"China, mainland",Country,Asia,Eastern Asia,2022,17.4,248.3,3.41
+"China, mainland",Country,Asia,Eastern Asia,2023,14.5,205.9,3.53
+"China, mainland",Country,Asia,Eastern Asia,2024,12.9,183.1,3.6
+"China, mainland",Country,Asia,Eastern Asia,2025,11.3,160.4,3.64
+Taiwan Province of China,Country,Asia,Eastern Asia,2017,7.9,1.9,4.43
+Taiwan Province of China,Country,Asia,Eastern Asia,2018,7.4,1.8,4.56
+Taiwan Province of China,Country,Asia,Eastern Asia,2019,6.7,1.6,4.69
+Taiwan Province of China,Country,Asia,Eastern Asia,2020,5.2,1.2,4.82
+Taiwan Province of China,Country,Asia,Eastern Asia,2021,5.7,1.4,4.95
+Taiwan Province of China,Country,Asia,Eastern Asia,2022,5.2,1.2,5.08
+Taiwan Province of China,Country,Asia,Eastern Asia,2023,5.2,1.2,5.21
+Taiwan Province of China,Country,Asia,Eastern Asia,2024,4.3,1,5.35
+Taiwan Province of China,Country,Asia,Eastern Asia,2025,3.8,0.9,5.48
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2017,,,3.33
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2018,,,3.44
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2019,,,3.78
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2020,,,4.04
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2021,,,4.2
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2022,,,4.65
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2023,,,4.77
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2024,,,4.81
+"China, Hong Kong SAR",Country,Asia,Eastern Asia,2025,,,4.65
+"China, Macao SAR",Country,Asia,Eastern Asia,2017,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2018,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2019,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2020,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2021,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2022,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2023,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2024,,,
+"China, Macao SAR",Country,Asia,Eastern Asia,2025,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2017,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2018,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2019,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2020,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2021,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2022,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2023,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2024,,,
+Democratic People's Republic of Korea,Country,Asia,Eastern Asia,2025,,,
+Japan,Country,Asia,Eastern Asia,2017,13.7,17.4,5.48
+Japan,Country,Asia,Eastern Asia,2018,16.7,21.2,5.65
+Japan,Country,Asia,Eastern Asia,2019,16.1,20.4,5.57
+Japan,Country,Asia,Eastern Asia,2020,14.8,18.7,5.8
+Japan,Country,Asia,Eastern Asia,2021,14.2,17.8,5.98
+Japan,Country,Asia,Eastern Asia,2022,13.5,16.8,6.62
+Japan,Country,Asia,Eastern Asia,2023,13.3,16.5,7.48
+Japan,Country,Asia,Eastern Asia,2024,13.3,16.4,7.79
+Japan,Country,Asia,Eastern Asia,2025,13.2,16.2,8.27
+Mongolia,Country,Asia,Eastern Asia,2017,51.9,1.6,4.11
+Mongolia,Country,Asia,Eastern Asia,2018,49.8,1.6,4.26
+Mongolia,Country,Asia,Eastern Asia,2019,44.9,1.5,4.56
+Mongolia,Country,Asia,Eastern Asia,2020,45.2,1.5,5.01
+Mongolia,Country,Asia,Eastern Asia,2021,43.2,1.4,5.55
+Mongolia,Country,Asia,Eastern Asia,2022,38.6,1.3,6.17
+Mongolia,Country,Asia,Eastern Asia,2023,36.6,1.3,6.74
+Mongolia,Country,Asia,Eastern Asia,2024,31.5,1.1,7.06
+Mongolia,Country,Asia,Eastern Asia,2025,29.8,1,7.28
+Republic of Korea,Country,Asia,Eastern Asia,2017,12.2,6.3,4.73
+Republic of Korea,Country,Asia,Eastern Asia,2018,10.3,5.3,4.92
+Republic of Korea,Country,Asia,Eastern Asia,2019,8.3,4.3,4.9
+Republic of Korea,Country,Asia,Eastern Asia,2020,6.8,3.5,5.18
+Republic of Korea,Country,Asia,Eastern Asia,2021,6.5,3.4,5.55
+Republic of Korea,Country,Asia,Eastern Asia,2022,5.9,3,6.25
+Republic of Korea,Country,Asia,Eastern Asia,2023,5.6,2.9,6.75
+Republic of Korea,Country,Asia,Eastern Asia,2024,5.5,2.8,7.09
+Republic of Korea,Country,Asia,Eastern Asia,2025,5.3,2.8,7.37
+South-eastern Asia,Subregion,Asia,,2017,50.3,330,3.58
+South-eastern Asia,Subregion,Asia,,2018,48.5,321.7,3.7
+South-eastern Asia,Subregion,Asia,,2019,47.2,316.1,3.78
+South-eastern Asia,Subregion,Asia,,2020,48.7,329,3.96
+South-eastern Asia,Subregion,Asia,,2021,48.7,331,4.05
+South-eastern Asia,Subregion,Asia,,2022,48.4,331.5,4.38
+South-eastern Asia,Subregion,Asia,,2023,48.1,332.2,4.68
+South-eastern Asia,Subregion,Asia,,2024,47.6,330.8,4.91
+South-eastern Asia,Subregion,Asia,,2025,46.5,325.5,5.19
+Brunei Darussalam,Country,Asia,South-eastern Asia,2017,,,4.11
+Brunei Darussalam,Country,Asia,South-eastern Asia,2018,,,4.26
+Brunei Darussalam,Country,Asia,South-eastern Asia,2019,,,4.36
+Brunei Darussalam,Country,Asia,South-eastern Asia,2020,,,4.55
+Brunei Darussalam,Country,Asia,South-eastern Asia,2021,,,4.85
+Brunei Darussalam,Country,Asia,South-eastern Asia,2022,,,5.32
+Brunei Darussalam,Country,Asia,South-eastern Asia,2023,,,5.67
+Brunei Darussalam,Country,Asia,South-eastern Asia,2024,,,5.89
+Brunei Darussalam,Country,Asia,South-eastern Asia,2025,,,6.04
+Cambodia,Country,Asia,South-eastern Asia,2017,,,3.55
+Cambodia,Country,Asia,South-eastern Asia,2018,,,3.62
+Cambodia,Country,Asia,South-eastern Asia,2019,,,3.68
+Cambodia,Country,Asia,South-eastern Asia,2020,,,3.84
+Cambodia,Country,Asia,South-eastern Asia,2021,,,3.95
+Cambodia,Country,Asia,South-eastern Asia,2022,,,4.25
+Cambodia,Country,Asia,South-eastern Asia,2023,,,4.47
+Cambodia,Country,Asia,South-eastern Asia,2024,,,4.62
+Cambodia,Country,Asia,South-eastern Asia,2025,,,4.77
+Indonesia,Country,Asia,South-eastern Asia,2017,74.4,198.9,3.61
+Indonesia,Country,Asia,South-eastern Asia,2018,71.7,193.5,3.68
+Indonesia,Country,Asia,South-eastern Asia,2019,70.5,192.1,3.68
+Indonesia,Country,Asia,South-eastern Asia,2020,70.2,193,3.86
+Indonesia,Country,Asia,South-eastern Asia,2021,69.7,192.8,4
+Indonesia,Country,Asia,South-eastern Asia,2022,72,200.7,4.39
+Indonesia,Country,Asia,South-eastern Asia,2023,71.6,201.4,4.63
+Indonesia,Country,Asia,South-eastern Asia,2024,70.6,200.2,4.84
+Indonesia,Country,Asia,South-eastern Asia,2025,68.6,195.9,5.09
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2017,59.9,4.2,3.74
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2018,58.4,4.2,3.77
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2019,56.7,4.1,3.91
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2020,58.2,4.3,4.22
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2021,56.6,4.2,4.33
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2022,54.7,4.1,4.6
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2023,54.9,4.2,5.07
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2024,51.9,4,5.19
+Lao People's Democratic Republic,Country,Asia,South-eastern Asia,2025,49.7,3.9,5.23
+Malaysia,Country,Asia,South-eastern Asia,2017,4.4,1.4,3.1
+Malaysia,Country,Asia,South-eastern Asia,2018,3.8,1.3,3.2
+Malaysia,Country,Asia,South-eastern Asia,2019,3,1,3.3
+Malaysia,Country,Asia,South-eastern Asia,2020,3.6,1.2,3.43
+Malaysia,Country,Asia,South-eastern Asia,2021,3.1,1.1,3.52
+Malaysia,Country,Asia,South-eastern Asia,2022,2.1,0.7,3.89
+Malaysia,Country,Asia,South-eastern Asia,2023,1.9,0.7,4.15
+Malaysia,Country,Asia,South-eastern Asia,2024,1.6,0.6,4.27
+Malaysia,Country,Asia,South-eastern Asia,2025,1.4,0.5,4.42
+Myanmar,Country,Asia,South-eastern Asia,2017,,,
+Myanmar,Country,Asia,South-eastern Asia,2018,,,
+Myanmar,Country,Asia,South-eastern Asia,2019,,,
+Myanmar,Country,Asia,South-eastern Asia,2020,,,
+Myanmar,Country,Asia,South-eastern Asia,2021,,,
+Myanmar,Country,Asia,South-eastern Asia,2022,,,
+Myanmar,Country,Asia,South-eastern Asia,2023,,,
+Myanmar,Country,Asia,South-eastern Asia,2024,,,
+Myanmar,Country,Asia,South-eastern Asia,2025,,,
+Philippines,Country,Asia,South-eastern Asia,2017,49.4,53.5,3.26
+Philippines,Country,Asia,South-eastern Asia,2018,48.4,52.9,3.4
+Philippines,Country,Asia,South-eastern Asia,2019,47.2,52.3,3.47
+Philippines,Country,Asia,South-eastern Asia,2020,53.3,59.7,3.55
+Philippines,Country,Asia,South-eastern Asia,2021,52.8,59.8,3.73
+Philippines,Country,Asia,South-eastern Asia,2022,50.2,57.2,3.97
+Philippines,Country,Asia,South-eastern Asia,2023,49.1,56.4,4.21
+Philippines,Country,Asia,South-eastern Asia,2024,47.4,54.9,4.39
+Philippines,Country,Asia,South-eastern Asia,2025,45,52.6,4.48
+Singapore,Country,Asia,South-eastern Asia,2017,,,2.78
+Singapore,Country,Asia,South-eastern Asia,2018,,,2.86
+Singapore,Country,Asia,South-eastern Asia,2019,,,2.93
+Singapore,Country,Asia,South-eastern Asia,2020,,,3
+Singapore,Country,Asia,South-eastern Asia,2021,,,3.09
+Singapore,Country,Asia,South-eastern Asia,2022,,,3.31
+Singapore,Country,Asia,South-eastern Asia,2023,,,3.45
+Singapore,Country,Asia,South-eastern Asia,2024,,,3.52
+Singapore,Country,Asia,South-eastern Asia,2025,,,3.62
+Thailand,Country,Asia,South-eastern Asia,2017,,,
+Thailand,Country,Asia,South-eastern Asia,2018,,,
+Thailand,Country,Asia,South-eastern Asia,2019,,,
+Thailand,Country,Asia,South-eastern Asia,2020,,,
+Thailand,Country,Asia,South-eastern Asia,2021,,,
+Thailand,Country,Asia,South-eastern Asia,2022,,,
+Thailand,Country,Asia,South-eastern Asia,2023,,,
+Thailand,Country,Asia,South-eastern Asia,2024,,,
+Thailand,Country,Asia,South-eastern Asia,2025,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2017,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2018,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2019,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2020,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2021,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2022,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2023,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2024,,,
+Timor-Leste,Country,Asia,South-eastern Asia,2025,,,
+Viet Nam,Country,Asia,South-eastern Asia,2017,11.1,10.6,3.27
+Viet Nam,Country,Asia,South-eastern Asia,2018,10,9.6,3.33
+Viet Nam,Country,Asia,South-eastern Asia,2019,8.4,8.2,3.47
+Viet Nam,Country,Asia,South-eastern Asia,2020,9.2,9,3.79
+Viet Nam,Country,Asia,South-eastern Asia,2021,9.6,9.5,3.88
+Viet Nam,Country,Asia,South-eastern Asia,2022,9.4,9.3,4.17
+Viet Nam,Country,Asia,South-eastern Asia,2023,8.6,8.6,4.35
+Viet Nam,Country,Asia,South-eastern Asia,2024,7.9,8,4.49
+Viet Nam,Country,Asia,South-eastern Asia,2025,7,7.1,4.59
+Southern Asia,Subregion,Asia,,2017,57.9,1110.4,2.85
+Southern Asia,Subregion,Asia,,2018,54.1,1049,2.93
+Southern Asia,Subregion,Asia,,2019,52.7,1033.3,3.06
+Southern Asia,Subregion,Asia,,2020,55.2,1094.4,3.26
+Southern Asia,Subregion,Asia,,2021,52,1041.9,3.44
+Southern Asia,Subregion,Asia,,2022,48.6,983,3.75
+Southern Asia,Subregion,Asia,,2023,45.3,926.1,3.97
+Southern Asia,Subregion,Asia,,2024,42.9,886.3,4.13
+Southern Asia,Subregion,Asia,,2025,39,813.7,4.18
+Afghanistan,Country,Asia,Southern Asia,2017,,,
+Afghanistan,Country,Asia,Southern Asia,2018,,,
+Afghanistan,Country,Asia,Southern Asia,2019,,,
+Afghanistan,Country,Asia,Southern Asia,2020,,,
+Afghanistan,Country,Asia,Southern Asia,2021,,,
+Afghanistan,Country,Asia,Southern Asia,2022,,,
+Afghanistan,Country,Asia,Southern Asia,2023,,,
+Afghanistan,Country,Asia,Southern Asia,2024,,,
+Afghanistan,Country,Asia,Southern Asia,2025,,,
+Bangladesh,Country,Asia,Southern Asia,2017,62.8,101.8,3.09
+Bangladesh,Country,Asia,Southern Asia,2018,58.5,95.6,3.26
+Bangladesh,Country,Asia,Southern Asia,2019,55.1,90.8,3.4
+Bangladesh,Country,Asia,Southern Asia,2020,51.6,85.9,3.61
+Bangladesh,Country,Asia,Southern Asia,2021,47.2,79.2,3.83
+Bangladesh,Country,Asia,Southern Asia,2022,43.3,73.4,4.13
+Bangladesh,Country,Asia,Southern Asia,2023,41.5,71.1,4.33
+Bangladesh,Country,Asia,Southern Asia,2024,40.4,70,4.49
+Bangladesh,Country,Asia,Southern Asia,2025,38.6,67.8,4.59
+Bhutan,Country,Asia,Southern Asia,2017,28.8,0.2,4.14
+Bhutan,Country,Asia,Southern Asia,2018,14.5,0.1,4.31
+Bhutan,Country,Asia,Southern Asia,2019,17.8,0.1,4.44
+Bhutan,Country,Asia,Southern Asia,2020,17,0.1,4.86
+Bhutan,Country,Asia,Southern Asia,2021,21.3,0.2,5.14
+Bhutan,Country,Asia,Southern Asia,2022,4.7,<0.1,5.48
+Bhutan,Country,Asia,Southern Asia,2023,4.3,<0.1,5.69
+Bhutan,Country,Asia,Southern Asia,2024,4.1,<0.1,5.96
+Bhutan,Country,Asia,Southern Asia,2025,3.7,<0.1,6.17
+India,Country,Asia,Southern Asia,2017,59.8,813.1,2.77
+India,Country,Asia,Southern Asia,2018,55.2,759.2,2.86
+India,Country,Asia,Southern Asia,2019,52.9,734.4,3.01
+India,Country,Asia,Southern Asia,2020,56.2,788.2,3.23
+India,Country,Asia,Southern Asia,2021,52.4,740.6,3.4
+India,Country,Asia,Southern Asia,2022,47.8,681.3,3.67
+India,Country,Asia,Southern Asia,2023,43.1,619.9,3.86
+India,Country,Asia,Southern Asia,2024,40.6,589.2,4.07
+India,Country,Asia,Southern Asia,2025,35.5,520.1,4.11
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2017,29.9,25.4,3.01
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2018,32.6,28.1,3.11
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2019,41.2,35.9,3.35
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2020,41.8,36.7,3.15
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2021,40.4,35.8,3.37
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2022,39.5,35.4,4.09
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2023,38.5,34.9,4.52
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2024,35.7,32.7,4.45
+Iran (Islamic Republic of),Country,Asia,Southern Asia,2025,37.4,34.5,4.8
+Maldives,Country,Asia,Southern Asia,2017,8.1,<0.1,3.36
+Maldives,Country,Asia,Southern Asia,2018,6.8,<0.1,3.34
+Maldives,Country,Asia,Southern Asia,2019,6.1,<0.1,3.28
+Maldives,Country,Asia,Southern Asia,2020,11.2,<0.1,3.33
+Maldives,Country,Asia,Southern Asia,2021,9.7,<0.1,3.39
+Maldives,Country,Asia,Southern Asia,2022,7.2,<0.1,3.74
+Maldives,Country,Asia,Southern Asia,2023,5.5,<0.1,4.01
+Maldives,Country,Asia,Southern Asia,2024,4.7,<0.1,4.3
+Maldives,Country,Asia,Southern Asia,2025,4.2,<0.1,4.45
+Nepal,Country,Asia,Southern Asia,2017,34.7,9.7,3.33
+Nepal,Country,Asia,Southern Asia,2018,28.9,8.1,3.32
+Nepal,Country,Asia,Southern Asia,2019,27.8,7.9,3.36
+Nepal,Country,Asia,Southern Asia,2020,29.2,8.5,3.51
+Nepal,Country,Asia,Southern Asia,2021,26,7.7,3.62
+Nepal,Country,Asia,Southern Asia,2022,22.7,6.8,3.88
+Nepal,Country,Asia,Southern Asia,2023,20.6,6.1,4
+Nepal,Country,Asia,Southern Asia,2024,20,5.9,4.18
+Nepal,Country,Asia,Southern Asia,2025,17.9,5.3,4.19
+Pakistan,Country,Asia,Southern Asia,2017,59.3,132.4,2.97
+Pakistan,Country,Asia,Southern Asia,2018,58,131.6,2.91
+Pakistan,Country,Asia,Southern Asia,2019,59.7,137.7,2.95
+Pakistan,Country,Asia,Southern Asia,2020,62.1,145.9,3.18
+Pakistan,Country,Asia,Southern Asia,2021,62.6,150,3.3
+Pakistan,Country,Asia,Southern Asia,2022,64.5,157.2,3.7
+Pakistan,Country,Asia,Southern Asia,2023,67.2,166.3,4.08
+Pakistan,Country,Asia,Southern Asia,2024,64.4,161.7,3.95
+Pakistan,Country,Asia,Southern Asia,2025,63,160.7,3.94
+Sri Lanka,Country,Asia,Southern Asia,2017,32.3,7.1,3.86
+Sri Lanka,Country,Asia,Southern Asia,2018,29.3,6.5,3.81
+Sri Lanka,Country,Asia,Southern Asia,2019,28.6,6.4,3.7
+Sri Lanka,Country,Asia,Southern Asia,2020,33.5,7.6,3.65
+Sri Lanka,Country,Asia,Southern Asia,2021,33.8,7.7,4.27
+Sri Lanka,Country,Asia,Southern Asia,2022,40.5,9.2,4.87
+Sri Lanka,Country,Asia,Southern Asia,2023,38.8,8.9,4.89
+Sri Lanka,Country,Asia,Southern Asia,2024,36.3,8.4,5.03
+Sri Lanka,Country,Asia,Southern Asia,2025,34.9,8.1,5.21
+Western Asia,Subregion,Asia,,2017,18.9,52,2.97
+Western Asia,Subregion,Asia,,2018,17,47.6,3.09
+Western Asia,Subregion,Asia,,2019,17,48.1,3.22
+Western Asia,Subregion,Asia,,2020,21.6,62.2,3.32
+Western Asia,Subregion,Asia,,2021,21.1,61.7,3.47
+Western Asia,Subregion,Asia,,2022,20.5,61,3.98
+Western Asia,Subregion,Asia,,2023,19.1,58,4.27
+Western Asia,Subregion,Asia,,2024,19.3,59.6,4.44
+Western Asia,Subregion,Asia,,2025,18.1,56.7,4.47
+Armenia,Country,Asia,Western Asia,2017,51.4,1.5,3.22
+Armenia,Country,Asia,Western Asia,2018,51.6,1.5,3.31
+Armenia,Country,Asia,Western Asia,2019,55.5,1.6,3.44
+Armenia,Country,Asia,Western Asia,2020,56.5,1.6,3.54
+Armenia,Country,Asia,Western Asia,2021,56.8,1.6,3.8
+Armenia,Country,Asia,Western Asia,2022,57,1.6,4.27
+Armenia,Country,Asia,Western Asia,2023,57.4,1.7,4.33
+Armenia,Country,Asia,Western Asia,2024,46.6,1.4,4.37
+Armenia,Country,Asia,Western Asia,2025,44,1.3,4.56
+Azerbaijan,Country,Asia,Western Asia,2017,1.5,0.1,2.9
+Azerbaijan,Country,Asia,Western Asia,2018,1.3,0.1,2.95
+Azerbaijan,Country,Asia,Western Asia,2019,1.1,0.1,3.1
+Azerbaijan,Country,Asia,Western Asia,2020,1.9,0.2,3.28
+Azerbaijan,Country,Asia,Western Asia,2021,1.4,0.1,3.44
+Azerbaijan,Country,Asia,Western Asia,2022,1.2,0.1,3.92
+Azerbaijan,Country,Asia,Western Asia,2023,1.1,0.1,4.13
+Azerbaijan,Country,Asia,Western Asia,2024,0.7,<0.1,4.2
+Azerbaijan,Country,Asia,Western Asia,2025,0.7,<0.1,4.37
+Bahrain,Country,Asia,Western Asia,2017,,,3.04
+Bahrain,Country,Asia,Western Asia,2018,,,3.19
+Bahrain,Country,Asia,Western Asia,2019,,,3.3
+Bahrain,Country,Asia,Western Asia,2020,,,3.42
+Bahrain,Country,Asia,Western Asia,2021,,,3.25
+Bahrain,Country,Asia,Western Asia,2022,,,3.74
+Bahrain,Country,Asia,Western Asia,2023,,,4.12
+Bahrain,Country,Asia,Western Asia,2024,,,4.33
+Bahrain,Country,Asia,Western Asia,2025,,,4.32
+Cyprus,Country,Asia,Western Asia,2017,5.5,<0.1,2.89
+Cyprus,Country,Asia,Western Asia,2018,3.3,<0.1,2.93
+Cyprus,Country,Asia,Western Asia,2019,3,<0.1,3.04
+Cyprus,Country,Asia,Western Asia,2020,3,<0.1,3.14
+Cyprus,Country,Asia,Western Asia,2021,2.6,<0.1,3.1
+Cyprus,Country,Asia,Western Asia,2022,2.3,<0.1,3.5
+Cyprus,Country,Asia,Western Asia,2023,1.8,<0.1,3.94
+Cyprus,Country,Asia,Western Asia,2024,1.7,<0.1,4.08
+Cyprus,Country,Asia,Western Asia,2025,1.5,<0.1,4.18
+Georgia,Country,Asia,Western Asia,2017,,,
+Georgia,Country,Asia,Western Asia,2018,,,
+Georgia,Country,Asia,Western Asia,2019,,,
+Georgia,Country,Asia,Western Asia,2020,,,
+Georgia,Country,Asia,Western Asia,2021,,,
+Georgia,Country,Asia,Western Asia,2022,,,
+Georgia,Country,Asia,Western Asia,2023,,,
+Georgia,Country,Asia,Western Asia,2024,,,
+Georgia,Country,Asia,Western Asia,2025,,,
+Iraq,Country,Asia,Western Asia,2017,23.4,9.2,3.32
+Iraq,Country,Asia,Western Asia,2018,22.9,9.2,3.48
+Iraq,Country,Asia,Western Asia,2019,21,8.6,3.5
+Iraq,Country,Asia,Western Asia,2020,27.3,11.5,3.5
+Iraq,Country,Asia,Western Asia,2021,27,11.6,3.42
+Iraq,Country,Asia,Western Asia,2022,24.5,10.8,3.76
+Iraq,Country,Asia,Western Asia,2023,25.4,11.4,3.97
+Iraq,Country,Asia,Western Asia,2024,27.1,12.5,4.78
+Iraq,Country,Asia,Western Asia,2025,28,13.2,4.88
+Israel,Country,Asia,Western Asia,2017,22.3,1.9,2.51
+Israel,Country,Asia,Western Asia,2018,21.2,1.8,2.58
+Israel,Country,Asia,Western Asia,2019,22,1.9,2.59
+Israel,Country,Asia,Western Asia,2020,21.8,1.9,2.61
+Israel,Country,Asia,Western Asia,2021,21.2,1.9,2.75
+Israel,Country,Asia,Western Asia,2022,20.9,1.9,3.12
+Israel,Country,Asia,Western Asia,2023,22.5,2.1,3.41
+Israel,Country,Asia,Western Asia,2024,22.7,2.1,3.55
+Israel,Country,Asia,Western Asia,2025,22.5,2.1,3.65
+Jordan,Country,Asia,Western Asia,2017,2.6,0.3,2.88
+Jordan,Country,Asia,Western Asia,2018,2.5,0.3,2.9
+Jordan,Country,Asia,Western Asia,2019,2.5,0.3,2.94
+Jordan,Country,Asia,Western Asia,2020,3,0.3,3.02
+Jordan,Country,Asia,Western Asia,2021,2.7,0.3,2.99
+Jordan,Country,Asia,Western Asia,2022,2.5,0.3,3.2
+Jordan,Country,Asia,Western Asia,2023,2.4,0.3,3.28
+Jordan,Country,Asia,Western Asia,2024,2.3,0.3,3.37
+Jordan,Country,Asia,Western Asia,2025,2.2,0.3,3.45
+Kuwait,Country,Asia,Western Asia,2017,,,2.13
+Kuwait,Country,Asia,Western Asia,2018,,,2.18
+Kuwait,Country,Asia,Western Asia,2019,,,2.19
+Kuwait,Country,Asia,Western Asia,2020,,,2.22
+Kuwait,Country,Asia,Western Asia,2021,,,2.46
+Kuwait,Country,Asia,Western Asia,2022,,,2.74
+Kuwait,Country,Asia,Western Asia,2023,,,2.93
+Kuwait,Country,Asia,Western Asia,2024,,,3.09
+Kuwait,Country,Asia,Western Asia,2025,,,3.26
+Lebanon,Country,Asia,Western Asia,2017,0.1,<0.1,1.71
+Lebanon,Country,Asia,Western Asia,2018,0.1,<0.1,1.86
+Lebanon,Country,Asia,Western Asia,2019,0.1,<0.1,1.88
+Lebanon,Country,Asia,Western Asia,2020,3.6,0.2,3.15
+Lebanon,Country,Asia,Western Asia,2021,22.9,1.3,3.71
+Lebanon,Country,Asia,Western Asia,2022,36.9,2.1,5.58
+Lebanon,Country,Asia,Western Asia,2023,45.2,2.6,6.42
+Lebanon,Country,Asia,Western Asia,2024,45.6,2.6,6.45
+Lebanon,Country,Asia,Western Asia,2025,46.4,2.7,6.97
+Oman,Country,Asia,Western Asia,2017,,,2.29
+Oman,Country,Asia,Western Asia,2018,,,2.39
+Oman,Country,Asia,Western Asia,2019,,,2.49
+Oman,Country,Asia,Western Asia,2020,,,2.48
+Oman,Country,Asia,Western Asia,2021,,,2.45
+Oman,Country,Asia,Western Asia,2022,,,2.7
+Oman,Country,Asia,Western Asia,2023,,,2.87
+Oman,Country,Asia,Western Asia,2024,,,3.02
+Oman,Country,Asia,Western Asia,2025,,,3.07
+Palestine,Country,Asia,Western Asia,2017,5.9,0.3,2.52
+Palestine,Country,Asia,Western Asia,2018,6.2,0.3,2.65
+Palestine,Country,Asia,Western Asia,2019,6.6,0.3,2.76
+Palestine,Country,Asia,Western Asia,2020,8.8,0.4,2.77
+Palestine,Country,Asia,Western Asia,2021,8.3,0.4,2.72
+Palestine,Country,Asia,Western Asia,2022,6.7,0.4,3.03
+Palestine,Country,Asia,Western Asia,2023,7.8,0.4,3.16
+Palestine,Country,Asia,Western Asia,2024,14.3,0.8,3.28
+Palestine,Country,Asia,Western Asia,2025,17.3,1,3.95
+Qatar,Country,Asia,Western Asia,2017,1.7,<0.1,2.32
+Qatar,Country,Asia,Western Asia,2018,1.7,<0.1,2.43
+Qatar,Country,Asia,Western Asia,2019,1.9,0.1,2.45
+Qatar,Country,Asia,Western Asia,2020,3.3,0.1,2.44
+Qatar,Country,Asia,Western Asia,2021,1.6,<0.1,2.35
+Qatar,Country,Asia,Western Asia,2022,1.8,0.1,2.52
+Qatar,Country,Asia,Western Asia,2023,1.6,<0.1,2.58
+Qatar,Country,Asia,Western Asia,2024,2.2,0.1,2.66
+Qatar,Country,Asia,Western Asia,2025,1.9,0.1,2.73
+Saudi Arabia,Country,Asia,Western Asia,2017,,,2.46
+Saudi Arabia,Country,Asia,Western Asia,2018,,,2.46
+Saudi Arabia,Country,Asia,Western Asia,2019,,,2.48
+Saudi Arabia,Country,Asia,Western Asia,2020,,,2.43
+Saudi Arabia,Country,Asia,Western Asia,2021,,,2.62
+Saudi Arabia,Country,Asia,Western Asia,2022,,,2.87
+Saudi Arabia,Country,Asia,Western Asia,2023,,,2.96
+Saudi Arabia,Country,Asia,Western Asia,2024,,,3.02
+Saudi Arabia,Country,Asia,Western Asia,2025,,,3.07
+Syrian Arab Republic,Country,Asia,Western Asia,2017,57.3,11,2.5
+Syrian Arab Republic,Country,Asia,Western Asia,2018,44.2,8.7,2.55
+Syrian Arab Republic,Country,Asia,Western Asia,2019,41,8.3,2.61
+Syrian Arab Republic,Country,Asia,Western Asia,2020,74,15.6,3.91
+Syrian Arab Republic,Country,Asia,Western Asia,2021,71.2,15.4,5.01
+Syrian Arab Republic,Country,Asia,Western Asia,2022,70.7,15.9,5.96
+Syrian Arab Republic,Country,Asia,Western Asia,2023,74.4,17.6,7.26
+Syrian Arab Republic,Country,Asia,Western Asia,2024,73.5,18.1,7.62
+Syrian Arab Republic,Country,Asia,Western Asia,2025,61.1,15.6,6.85
+Türkiye,Country,Asia,Western Asia,2017,15.1,12.6,3.45
+Türkiye,Country,Asia,Western Asia,2018,14.1,11.9,3.59
+Türkiye,Country,Asia,Western Asia,2019,15.1,12.9,3.88
+Türkiye,Country,Asia,Western Asia,2020,14.4,12.4,3.73
+Türkiye,Country,Asia,Western Asia,2021,12.9,11.1,3.8
+Türkiye,Country,Asia,Western Asia,2022,11.7,10.2,4.44
+Türkiye,Country,Asia,Western Asia,2023,5.5,4.8,4.65
+Türkiye,Country,Asia,Western Asia,2024,4.6,4,4.51
+Türkiye,Country,Asia,Western Asia,2025,4,3.5,4.58
+United Arab Emirates,Country,Asia,Western Asia,2017,3.7,0.3,2.46
+United Arab Emirates,Country,Asia,Western Asia,2018,3.1,0.3,2.74
+United Arab Emirates,Country,Asia,Western Asia,2019,2.9,0.3,2.87
+United Arab Emirates,Country,Asia,Western Asia,2020,2.9,0.3,2.85
+United Arab Emirates,Country,Asia,Western Asia,2021,2.9,0.3,2.66
+United Arab Emirates,Country,Asia,Western Asia,2022,2.3,0.2,2.93
+United Arab Emirates,Country,Asia,Western Asia,2023,2,0.2,3.11
+United Arab Emirates,Country,Asia,Western Asia,2024,2,0.2,3.22
+United Arab Emirates,Country,Asia,Western Asia,2025,1.9,0.2,3.27
+Yemen,Country,Asia,Western Asia,2017,,,
+Yemen,Country,Asia,Western Asia,2018,,,
+Yemen,Country,Asia,Western Asia,2019,,,
+Yemen,Country,Asia,Western Asia,2020,,,
+Yemen,Country,Asia,Western Asia,2021,,,
+Yemen,Country,Asia,Western Asia,2022,,,
+Yemen,Country,Asia,Western Asia,2023,,,
+Yemen,Country,Asia,Western Asia,2024,,,
+Yemen,Country,Asia,Western Asia,2025,,,
+Latin America and the Caribbean,Region,,,2017,31.2,197.1,3.16
+Latin America and the Caribbean,Region,,,2018,30.5,194.2,3.21
+Latin America and the Caribbean,Region,,,2019,30.5,195.7,3.33
+Latin America and the Caribbean,Region,,,2020,31.3,202.4,3.54
+Latin America and the Caribbean,Region,,,2021,32.2,209.2,3.76
+Latin America and the Caribbean,Region,,,2022,29.7,194.7,4.23
+Latin America and the Caribbean,Region,,,2023,28.4,187.3,4.57
+Latin America and the Caribbean,Region,,,2024,26.4,174.8,4.75
+Latin America and the Caribbean,Region,,,2025,25.7,172,4.91
+Caribbean,Subregion,Latin America and the Caribbean,,2017,47.9,20.6,3.8
+Caribbean,Subregion,Latin America and the Caribbean,,2018,46,19.9,3.89
+Caribbean,Subregion,Latin America and the Caribbean,,2019,46.1,20.1,4.09
+Caribbean,Subregion,Latin America and the Caribbean,,2020,49.4,21.6,4.36
+Caribbean,Subregion,Latin America and the Caribbean,,2021,50,21.9,4.65
+Caribbean,Subregion,Latin America and the Caribbean,,2022,49.8,21.9,5.11
+Caribbean,Subregion,Latin America and the Caribbean,,2023,48.7,21.5,5.41
+Caribbean,Subregion,Latin America and the Caribbean,,2024,48.7,21.6,5.8
+Caribbean,Subregion,Latin America and the Caribbean,,2025,48.9,21.8,6.04
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2017,,,3.77
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2018,,,4.24
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2019,,,4.38
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2020,,,4.67
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2021,,,4.92
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2022,,,5.46
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2023,,,5.8
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2024,,,5.92
+Antigua and Barbuda,Country,Latin America and the Caribbean,Caribbean,2025,,,6.05
+Aruba,Country,Latin America and the Caribbean,Caribbean,2017,,,3.75
+Aruba,Country,Latin America and the Caribbean,Caribbean,2018,,,3.99
+Aruba,Country,Latin America and the Caribbean,Caribbean,2019,,,4.28
+Aruba,Country,Latin America and the Caribbean,Caribbean,2020,,,4.29
+Aruba,Country,Latin America and the Caribbean,Caribbean,2021,,,4.43
+Aruba,Country,Latin America and the Caribbean,Caribbean,2022,,,5.01
+Aruba,Country,Latin America and the Caribbean,Caribbean,2023,,,5.18
+Aruba,Country,Latin America and the Caribbean,Caribbean,2024,,,5.3
+Aruba,Country,Latin America and the Caribbean,Caribbean,2025,,,5.49
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2017,,,4.2
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2018,,,4.24
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2019,,,4.12
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2020,,,4.19
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2021,,,4.28
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2022,,,4.97
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2023,,,5.26
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2024,,,5.55
+Bahamas,Country,Latin America and the Caribbean,Caribbean,2025,,,5.63
+Barbados,Country,Latin America and the Caribbean,Caribbean,2017,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2018,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2019,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2020,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2021,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2022,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2023,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2024,,,
+Barbados,Country,Latin America and the Caribbean,Caribbean,2025,,,
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2017,,,3.45
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2018,,,3.51
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2019,,,3.61
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2020,,,3.74
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2021,,,3.94
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2022,,,5.15
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2023,,,5.61
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2024,,,5.96
+British Virgin Islands,Country,Latin America and the Caribbean,Caribbean,2025,,,6.42
+Cuba,Country,Latin America and the Caribbean,Caribbean,2017,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2018,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2019,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2020,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2021,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2022,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2023,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2024,,,
+Cuba,Country,Latin America and the Caribbean,Caribbean,2025,,,
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2017,,,3.5
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2018,,,3.64
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2019,,,3.61
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2020,,,3.81
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2021,,,4.09
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2022,,,4.36
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2023,,,4.58
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2024,,,4.65
+Cayman Islands,Country,Latin America and the Caribbean,Caribbean,2025,,,4.8
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2017,,,2.95
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2018,,,3.13
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2019,,,3.35
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2020,,,3.65
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2021,,,4
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2022,,,4.45
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2023,,,5.07
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2024,,,5.42
+Curaçao,Country,Latin America and the Caribbean,Caribbean,2025,,,5.02
+Dominica,Country,Latin America and the Caribbean,Caribbean,2017,,,4.17
+Dominica,Country,Latin America and the Caribbean,Caribbean,2018,,,4.43
+Dominica,Country,Latin America and the Caribbean,Caribbean,2019,,,4.63
+Dominica,Country,Latin America and the Caribbean,Caribbean,2020,,,5.03
+Dominica,Country,Latin America and the Caribbean,Caribbean,2021,,,5.26
+Dominica,Country,Latin America and the Caribbean,Caribbean,2022,,,5.68
+Dominica,Country,Latin America and the Caribbean,Caribbean,2023,,,6.15
+Dominica,Country,Latin America and the Caribbean,Caribbean,2024,,,6.45
+Dominica,Country,Latin America and the Caribbean,Caribbean,2025,,,6.69
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2017,26,2.8,3.39
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2018,22.6,2.4,3.48
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2019,21.2,2.3,3.74
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2020,25,2.7,4.05
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2021,25.4,2.8,4.41
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2022,23.9,2.7,4.87
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2023,20.5,2.3,5.21
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2024,16.8,1.9,5.4
+Dominican Republic,Country,Latin America and the Caribbean,Caribbean,2025,16.2,1.9,5.6
+Grenada,Country,Latin America and the Caribbean,Caribbean,2017,23.4,<0.1,4.43
+Grenada,Country,Latin America and the Caribbean,Caribbean,2018,22.2,<0.1,4.5
+Grenada,Country,Latin America and the Caribbean,Caribbean,2019,22.2,<0.1,4.44
+Grenada,Country,Latin America and the Caribbean,Caribbean,2020,29.4,<0.1,4.5
+Grenada,Country,Latin America and the Caribbean,Caribbean,2021,27.9,<0.1,4.59
+Grenada,Country,Latin America and the Caribbean,Caribbean,2022,25.4,<0.1,5.11
+Grenada,Country,Latin America and the Caribbean,Caribbean,2023,24.2,<0.1,5.58
+Grenada,Country,Latin America and the Caribbean,Caribbean,2024,23.2,<0.1,5.83
+Grenada,Country,Latin America and the Caribbean,Caribbean,2025,22.9,<0.1,6.01
+Haiti,Country,Latin America and the Caribbean,Caribbean,2017,77.6,8.4,3.93
+Haiti,Country,Latin America and the Caribbean,Caribbean,2018,78.1,8.6,4.05
+Haiti,Country,Latin America and the Caribbean,Caribbean,2019,79.5,8.8,4.28
+Haiti,Country,Latin America and the Caribbean,Caribbean,2020,81.5,9.2,4.57
+Haiti,Country,Latin America and the Caribbean,Caribbean,2021,82.5,9.4,4.88
+Haiti,Country,Latin America and the Caribbean,Caribbean,2022,83.7,9.6,5.3
+Haiti,Country,Latin America and the Caribbean,Caribbean,2023,84.4,9.8,5.53
+Haiti,Country,Latin America and the Caribbean,Caribbean,2024,87.9,10.3,6.19
+Haiti,Country,Latin America and the Caribbean,Caribbean,2025,88.9,10.6,6.51
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2017,31.1,0.9,4.88
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2018,23,0.6,4.78
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2019,24,0.7,4.83
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2020,29,0.8,4.9
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2021,28.3,0.8,4.9
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2022,26.8,0.8,5.41
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2023,26.8,0.8,5.83
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2024,27.1,0.8,6.02
+Jamaica,Country,Latin America and the Caribbean,Caribbean,2025,26.4,0.7,6.21
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2017,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2018,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2019,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2020,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2021,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2022,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2023,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2024,,,
+Puerto Rico,Country,Latin America and the Caribbean,Caribbean,2025,,,
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2017,,,3.37
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2018,,,3.51
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2019,,,3.65
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2020,,,3.81
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2021,,,3.95
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2022,,,4.59
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2023,,,4.84
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2024,,,4.97
+Saint Kitts and Nevis,Country,Latin America and the Caribbean,Caribbean,2025,,,5.15
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2017,8.3,<0.1,3.6
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2018,8.1,<0.1,3.8
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2019,8.3,<0.1,4.03
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2020,11.2,<0.1,4.41
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2021,9.1,<0.1,4.57
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2022,7.8,<0.1,4.9
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2023,7.8,<0.1,5.22
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2024,7.4,<0.1,5.18
+Saint Lucia,Country,Latin America and the Caribbean,Caribbean,2025,7.1,<0.1,5.24
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2017,,,4.3
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2018,,,4.44
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2019,,,4.48
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2020,,,4.65
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2021,,,4.87
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2022,,,5.48
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2023,,,6.03
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2024,,,6.43
+Saint Vincent and the Grenadines,Country,Latin America and the Caribbean,Caribbean,2025,,,6.71
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2017,,,4.43
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2018,,,4.58
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2019,,,4.67
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2020,,,4.78
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2021,,,4.82
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2022,,,4.89
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2023,,,4.99
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2024,,,5.11
+Sint Maarten (Dutch part),Country,Latin America and the Caribbean,Caribbean,2025,,,5.25
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2017,28,0.4,3.72
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2018,28.5,0.4,3.87
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2019,28.4,0.4,3.93
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2020,32.8,0.5,4.11
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2021,33.4,0.5,4.43
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2022,33.4,0.5,4.98
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2023,33,0.5,5.35
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2024,32,0.5,5.56
+Trinidad and Tobago,Country,Latin America and the Caribbean,Caribbean,2025,32,0.5,5.82
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2017,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2018,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2019,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2020,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2021,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2022,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2023,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2024,,,
+Turks and Caicos Islands,Country,Latin America and the Caribbean,Caribbean,2025,,,
+Central America,Subregion,Latin America and the Caribbean,,2017,34.4,59.1,3.02
+Central America,Subregion,Latin America and the Caribbean,,2018,33.6,58.2,3.1
+Central America,Subregion,Latin America and the Caribbean,,2019,33.5,58.7,3.14
+Central America,Subregion,Latin America and the Caribbean,,2020,36.5,64.5,3.24
+Central America,Subregion,Latin America and the Caribbean,,2021,31.8,56.7,3.43
+Central America,Subregion,Latin America and the Caribbean,,2022,30.2,54.4,3.92
+Central America,Subregion,Latin America and the Caribbean,,2023,27.8,50.5,4.39
+Central America,Subregion,Latin America and the Caribbean,,2024,25.8,47.3,4.54
+Central America,Subregion,Latin America and the Caribbean,,2025,25.4,47,4.66
+Belize,Country,Latin America and the Caribbean,Central America,2017,25.7,<0.1,2.56
+Belize,Country,Latin America and the Caribbean,Central America,2018,21.7,<0.1,2.69
+Belize,Country,Latin America and the Caribbean,Central America,2019,17.5,<0.1,2.9
+Belize,Country,Latin America and the Caribbean,Central America,2020,21.6,<0.1,3.16
+Belize,Country,Latin America and the Caribbean,Central America,2021,18.7,<0.1,3.52
+Belize,Country,Latin America and the Caribbean,Central America,2022,16.8,<0.1,3.85
+Belize,Country,Latin America and the Caribbean,Central America,2023,18.4,<0.1,4.32
+Belize,Country,Latin America and the Caribbean,Central America,2024,17.7,<0.1,4.54
+Belize,Country,Latin America and the Caribbean,Central America,2025,17.8,<0.1,4.69
+Costa Rica,Country,Latin America and the Caribbean,Central America,2017,53.6,2.6,3.54
+Costa Rica,Country,Latin America and the Caribbean,Central America,2018,53.7,2.7,3.58
+Costa Rica,Country,Latin America and the Caribbean,Central America,2019,54.7,2.7,3.67
+Costa Rica,Country,Latin America and the Caribbean,Central America,2020,61.4,3.1,3.56
+Costa Rica,Country,Latin America and the Caribbean,Central America,2021,55.2,2.8,3.7
+Costa Rica,Country,Latin America and the Caribbean,Central America,2022,56.4,2.9,4.17
+Costa Rica,Country,Latin America and the Caribbean,Central America,2023,52.5,2.7,4.73
+Costa Rica,Country,Latin America and the Caribbean,Central America,2024,47.5,2.4,4.84
+Costa Rica,Country,Latin America and the Caribbean,Central America,2025,41.8,2.2,5.04
+El Salvador,Country,Latin America and the Caribbean,Central America,2017,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2018,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2019,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2020,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2021,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2022,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2023,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2024,,,
+El Salvador,Country,Latin America and the Caribbean,Central America,2025,,,
+Guatemala,Country,Latin America and the Caribbean,Central America,2017,45.5,7.5,2.88
+Guatemala,Country,Latin America and the Caribbean,Central America,2018,46.6,7.8,3.12
+Guatemala,Country,Latin America and the Caribbean,Central America,2019,47.3,8.1,3.45
+Guatemala,Country,Latin America and the Caribbean,Central America,2020,50.9,8.8,3.74
+Guatemala,Country,Latin America and the Caribbean,Central America,2021,48.7,8.6,4.01
+Guatemala,Country,Latin America and the Caribbean,Central America,2022,49.2,8.8,4.43
+Guatemala,Country,Latin America and the Caribbean,Central America,2023,50,9.1,4.78
+Guatemala,Country,Latin America and the Caribbean,Central America,2024,48.6,8.9,5.03
+Guatemala,Country,Latin America and the Caribbean,Central America,2025,47.3,8.8,5.18
+Honduras,Country,Latin America and the Caribbean,Central America,2017,40.6,3.9,3.69
+Honduras,Country,Latin America and the Caribbean,Central America,2018,39.6,3.9,3.66
+Honduras,Country,Latin America and the Caribbean,Central America,2019,39.5,3.9,3.64
+Honduras,Country,Latin America and the Caribbean,Central America,2020,44.4,4.5,3.76
+Honduras,Country,Latin America and the Caribbean,Central America,2021,39.4,4.1,3.81
+Honduras,Country,Latin America and the Caribbean,Central America,2022,39.4,4.1,4.28
+Honduras,Country,Latin America and the Caribbean,Central America,2023,39.9,4.2,4.64
+Honduras,Country,Latin America and the Caribbean,Central America,2024,35.2,3.8,4.75
+Honduras,Country,Latin America and the Caribbean,Central America,2025,34.2,3.8,4.85
+Mexico,Country,Latin America and the Caribbean,Central America,2017,31.6,39,2.9
+Mexico,Country,Latin America and the Caribbean,Central America,2018,30.4,37.9,2.97
+Mexico,Country,Latin America and the Caribbean,Central America,2019,30.1,37.8,2.98
+Mexico,Country,Latin America and the Caribbean,Central America,2020,32.6,41.3,3.07
+Mexico,Country,Latin America and the Caribbean,Central America,2021,27.4,35,3.27
+Mexico,Country,Latin America and the Caribbean,Central America,2022,25.2,32.4,3.78
+Mexico,Country,Latin America and the Caribbean,Central America,2023,21.9,28.4,4.28
+Mexico,Country,Latin America and the Caribbean,Central America,2024,20.1,26.2,4.42
+Mexico,Country,Latin America and the Caribbean,Central America,2025,20,26.4,4.54
+Nicaragua,Country,Latin America and the Caribbean,Central America,2017,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2018,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2019,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2020,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2021,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2022,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2023,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2024,,,
+Nicaragua,Country,Latin America and the Caribbean,Central America,2025,,,
+Panama,Country,Latin America and the Caribbean,Central America,2017,52.7,2.2,4.19
+Panama,Country,Latin America and the Caribbean,Central America,2018,50,2.1,3.88
+Panama,Country,Latin America and the Caribbean,Central America,2019,49.1,2.1,3.78
+Panama,Country,Latin America and the Caribbean,Central America,2020,55.6,2.4,3.65
+Panama,Country,Latin America and the Caribbean,Central America,2021,55.2,2.4,3.63
+Panama,Country,Latin America and the Caribbean,Central America,2022,54.8,2.4,3.96
+Panama,Country,Latin America and the Caribbean,Central America,2023,54.3,2.4,4.2
+Panama,Country,Latin America and the Caribbean,Central America,2024,52.3,2.4,4.32
+Panama,Country,Latin America and the Caribbean,Central America,2025,51.4,2.4,4.46
+South America,Subregion,Latin America and the Caribbean,,2017,28.7,119.6,3.17
+South America,Subregion,Latin America and the Caribbean,,2018,28.1,118.2,3.22
+South America,Subregion,Latin America and the Caribbean,,2019,28.1,119.1,3.36
+South America,Subregion,Latin America and the Caribbean,,2020,27.8,118.7,3.61
+South America,Subregion,Latin America and the Caribbean,,2021,31.1,133.2,3.83
+South America,Subregion,Latin America and the Caribbean,,2022,28.2,121.3,4.3
+South America,Subregion,Latin America and the Caribbean,,2023,27.3,118.2,4.58
+South America,Subregion,Latin America and the Caribbean,,2024,25.1,109.2,4.77
+South America,Subregion,Latin America and the Caribbean,,2025,24.3,106.6,4.94
+Argentina,Country,Latin America and the Caribbean,South America,2017,,,
+Argentina,Country,Latin America and the Caribbean,South America,2018,,,
+Argentina,Country,Latin America and the Caribbean,South America,2019,,,
+Argentina,Country,Latin America and the Caribbean,South America,2020,,,
+Argentina,Country,Latin America and the Caribbean,South America,2021,,,
+Argentina,Country,Latin America and the Caribbean,South America,2022,,,
+Argentina,Country,Latin America and the Caribbean,South America,2023,,,
+Argentina,Country,Latin America and the Caribbean,South America,2024,,,
+Argentina,Country,Latin America and the Caribbean,South America,2025,,,
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2017,14.4,1.6,3.62
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2018,13,1.5,3.61
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2019,9.7,1.1,3.75
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2020,10.8,1.3,3.78
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2021,8.9,1.1,3.96
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2022,9.6,1.2,4.3
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2023,9,1.1,4.57
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2024,9.5,1.2,4.82
+Bolivia (Plurinational State of),Country,Latin America and the Caribbean,South America,2025,10.5,1.3,5.38
+Brazil,Country,Latin America and the Caribbean,South America,2017,28.8,58.9,3.15
+Brazil,Country,Latin America and the Caribbean,South America,2018,27.7,57.1,3.23
+Brazil,Country,Latin America and the Caribbean,South America,2019,27.3,56.6,3.39
+Brazil,Country,Latin America and the Caribbean,South America,2020,20.8,43.5,3.69
+Brazil,Country,Latin America and the Caribbean,South America,2021,31.2,65.3,3.97
+Brazil,Country,Latin America and the Caribbean,South America,2022,26.4,55.5,4.39
+Brazil,Country,Latin America and the Caribbean,South America,2023,24.1,50.9,4.55
+Brazil,Country,Latin America and the Caribbean,South America,2024,21.4,45.4,4.69
+Brazil,Country,Latin America and the Caribbean,South America,2025,21.1,44.8,4.89
+Chile,Country,Latin America and the Caribbean,South America,2017,50.1,9.3,3.38
+Chile,Country,Latin America and the Caribbean,South America,2018,47.9,9.1,3.52
+Chile,Country,Latin America and the Caribbean,South America,2019,47.5,9.1,3.66
+Chile,Country,Latin America and the Caribbean,South America,2020,51.7,10,3.79
+Chile,Country,Latin America and the Caribbean,South America,2021,44.5,8.7,3.87
+Chile,Country,Latin America and the Caribbean,South America,2022,42.5,8.3,4.45
+Chile,Country,Latin America and the Caribbean,South America,2023,42.3,8.3,5.2
+Chile,Country,Latin America and the Caribbean,South America,2024,38.1,7.5,5.54
+Chile,Country,Latin America and the Caribbean,South America,2025,36.8,7.3,5.65
+Colombia,Country,Latin America and the Caribbean,South America,2017,36.7,17.7,2.84
+Colombia,Country,Latin America and the Caribbean,South America,2018,36.6,18,2.87
+Colombia,Country,Latin America and the Caribbean,South America,2019,37.7,18.8,2.95
+Colombia,Country,Latin America and the Caribbean,South America,2020,44.9,22.7,3.15
+Colombia,Country,Latin America and the Caribbean,South America,2021,41.3,21.1,3.3
+Colombia,Country,Latin America and the Caribbean,South America,2022,39.8,20.6,4.12
+Colombia,Country,Latin America and the Caribbean,South America,2023,39.3,20.5,4.82
+Colombia,Country,Latin America and the Caribbean,South America,2024,36.6,19.3,4.9
+Colombia,Country,Latin America and the Caribbean,South America,2025,35.9,19.2,5.04
+Ecuador,Country,Latin America and the Caribbean,South America,2017,23.7,4,2.5
+Ecuador,Country,Latin America and the Caribbean,South America,2018,24.4,4.2,2.54
+Ecuador,Country,Latin America and the Caribbean,South America,2019,25.5,4.4,2.63
+Ecuador,Country,Latin America and the Caribbean,South America,2020,30.9,5.4,2.77
+Ecuador,Country,Latin America and the Caribbean,South America,2021,27.9,4.9,2.91
+Ecuador,Country,Latin America and the Caribbean,South America,2022,26.4,4.7,3.19
+Ecuador,Country,Latin America and the Caribbean,South America,2023,26.6,4.8,3.43
+Ecuador,Country,Latin America and the Caribbean,South America,2024,28.7,5.2,3.56
+Ecuador,Country,Latin America and the Caribbean,South America,2025,25.7,4.7,3.66
+Guyana,Country,Latin America and the Caribbean,South America,2017,78.2,0.6,4.62
+Guyana,Country,Latin America and the Caribbean,South America,2018,77.8,0.6,4.79
+Guyana,Country,Latin America and the Caribbean,South America,2019,76.9,0.6,5.06
+Guyana,Country,Latin America and the Caribbean,South America,2020,58,0.5,5.41
+Guyana,Country,Latin America and the Caribbean,South America,2021,49.1,0.4,5.9
+Guyana,Country,Latin America and the Caribbean,South America,2022,24.9,0.2,6.37
+Guyana,Country,Latin America and the Caribbean,South America,2023,15.2,0.1,6.64
+Guyana,Country,Latin America and the Caribbean,South America,2024,10,<0.1,6.83
+Guyana,Country,Latin America and the Caribbean,South America,2025,9.3,<0.1,7.02
+Paraguay,Country,Latin America and the Caribbean,South America,2017,27.1,1.7,3.74
+Paraguay,Country,Latin America and the Caribbean,South America,2018,25.5,1.6,3.73
+Paraguay,Country,Latin America and the Caribbean,South America,2019,25,1.6,3.71
+Paraguay,Country,Latin America and the Caribbean,South America,2020,27.8,1.8,3.73
+Paraguay,Country,Latin America and the Caribbean,South America,2021,27.7,1.9,3.95
+Paraguay,Country,Latin America and the Caribbean,South America,2022,27.5,1.9,4.47
+Paraguay,Country,Latin America and the Caribbean,South America,2023,24.6,1.7,4.71
+Paraguay,Country,Latin America and the Caribbean,South America,2024,23.2,1.6,5.04
+Paraguay,Country,Latin America and the Caribbean,South America,2025,22.3,1.6,5.31
+Peru,Country,Latin America and the Caribbean,South America,2017,36,11.3,3.25
+Peru,Country,Latin America and the Caribbean,South America,2018,33.3,10.6,3.19
+Peru,Country,Latin America and the Caribbean,South America,2019,31.3,10.2,3.24
+Peru,Country,Latin America and the Caribbean,South America,2020,45.9,15.1,3.34
+Peru,Country,Latin America and the Caribbean,South America,2021,37.3,12.4,3.5
+Peru,Country,Latin America and the Caribbean,South America,2022,36.7,12.3,3.94
+Peru,Country,Latin America and the Caribbean,South America,2023,38.3,13,4.3
+Peru,Country,Latin America and the Caribbean,South America,2024,35.8,12.3,4.34
+Peru,Country,Latin America and the Caribbean,South America,2025,34.8,12,4.45
+Suriname,Country,Latin America and the Caribbean,South America,2017,21.6,0.1,4.4
+Suriname,Country,Latin America and the Caribbean,South America,2018,20.4,0.1,4.33
+Suriname,Country,Latin America and the Caribbean,South America,2019,20.9,0.1,4.67
+Suriname,Country,Latin America and the Caribbean,South America,2020,26.2,0.2,4.94
+Suriname,Country,Latin America and the Caribbean,South America,2021,27.3,0.2,5.44
+Suriname,Country,Latin America and the Caribbean,South America,2022,26.8,0.2,5.88
+Suriname,Country,Latin America and the Caribbean,South America,2023,27.2,0.2,6.4
+Suriname,Country,Latin America and the Caribbean,South America,2024,25.6,0.2,6.16
+Suriname,Country,Latin America and the Caribbean,South America,2025,23.7,0.2,5.94
+Uruguay,Country,Latin America and the Caribbean,South America,2017,30.7,1,2.78
+Uruguay,Country,Latin America and the Caribbean,South America,2018,32,1.1,2.93
+Uruguay,Country,Latin America and the Caribbean,South America,2019,32.8,1.1,3.08
+Uruguay,Country,Latin America and the Caribbean,South America,2020,37.6,1.3,3.45
+Uruguay,Country,Latin America and the Caribbean,South America,2021,37.4,1.3,3.65
+Uruguay,Country,Latin America and the Caribbean,South America,2022,35.5,1.2,4.01
+Uruguay,Country,Latin America and the Caribbean,South America,2023,35.4,1.2,4.29
+Uruguay,Country,Latin America and the Caribbean,South America,2024,33.2,1.1,4.41
+Uruguay,Country,Latin America and the Caribbean,South America,2025,32,1.1,4.54
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2017,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2018,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2019,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2020,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2021,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2022,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2023,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2024,,,
+Venezuela (Bolivarian Republic of),Country,Latin America and the Caribbean,South America,2025,,,
+Oceania,Region,,,2017,5.2,2.2,2.41
+Oceania,Region,,,2018,5.5,2.3,2.42
+Oceania,Region,,,2019,5.7,2.5,2.48
+Oceania,Region,,,2020,5.9,2.6,2.59
+Oceania,Region,,,2021,5.9,2.6,2.68
+Oceania,Region,,,2022,5.4,2.5,3.04
+Oceania,Region,,,2023,5.1,2.3,3.29
+Oceania,Region,,,2024,5.1,2.4,3.32
+Oceania,Region,,,2025,5,2.3,3.43
+Australia and New Zealand,Subregion,Oceania,,2017,3.5,1,2.38
+Australia and New Zealand,Subregion,Oceania,,2018,3.8,1.1,2.39
+Australia and New Zealand,Subregion,Oceania,,2019,3.8,1.2,2.45
+Australia and New Zealand,Subregion,Oceania,,2020,3.8,1.2,2.56
+Australia and New Zealand,Subregion,Oceania,,2021,3.6,1.1,2.65
+Australia and New Zealand,Subregion,Oceania,,2022,3.4,1.1,3.01
+Australia and New Zealand,Subregion,Oceania,,2023,3.2,1,3.26
+Australia and New Zealand,Subregion,Oceania,,2024,3.2,1,3.28
+Australia and New Zealand,Subregion,Oceania,,2025,3.2,1,3.39
+Australia,Country,Oceania,Australia and New Zealand,2017,3.5,0.9,2.33
+Australia,Country,Oceania,Australia and New Zealand,2018,3.8,0.9,2.36
+Australia,Country,Oceania,Australia and New Zealand,2019,3.8,1,2.4
+Australia,Country,Oceania,Australia and New Zealand,2020,3.8,1,2.51
+Australia,Country,Oceania,Australia and New Zealand,2021,3.6,0.9,2.61
+Australia,Country,Oceania,Australia and New Zealand,2022,3.4,0.9,2.96
+Australia,Country,Oceania,Australia and New Zealand,2023,3.2,0.8,3.19
+Australia,Country,Oceania,Australia and New Zealand,2024,3.2,0.9,3.23
+Australia,Country,Oceania,Australia and New Zealand,2025,3.2,0.9,3.33
+New Zealand,Country,Oceania,Australia and New Zealand,2017,,,2.65
+New Zealand,Country,Oceania,Australia and New Zealand,2018,,,2.57
+New Zealand,Country,Oceania,Australia and New Zealand,2019,,,2.7
+New Zealand,Country,Oceania,Australia and New Zealand,2020,,,2.83
+New Zealand,Country,Oceania,Australia and New Zealand,2021,,,2.86
+New Zealand,Country,Oceania,Australia and New Zealand,2022,,,3.28
+New Zealand,Country,Oceania,Australia and New Zealand,2023,,,3.59
+New Zealand,Country,Oceania,Australia and New Zealand,2024,,,3.54
+New Zealand,Country,Oceania,Australia and New Zealand,2025,,,3.71
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2017,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2018,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2019,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2020,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2021,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2022,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2023,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2024,,,
+Oceania excluding Australia and New Zealand,Subregion,Oceania,,2025,,,
+Melanesia,Subregion,Oceania,,2017,,,
+Melanesia,Subregion,Oceania,,2018,,,
+Melanesia,Subregion,Oceania,,2019,,,
+Melanesia,Subregion,Oceania,,2020,,,
+Melanesia,Subregion,Oceania,,2021,,,
+Melanesia,Subregion,Oceania,,2022,,,
+Melanesia,Subregion,Oceania,,2023,,,
+Melanesia,Subregion,Oceania,,2024,,,
+Melanesia,Subregion,Oceania,,2025,,,
+Fiji,Country,Oceania,Melanesia,2017,50.6,0.5,3.2
+Fiji,Country,Oceania,Melanesia,2018,52.5,0.5,3.26
+Fiji,Country,Oceania,Melanesia,2019,57.5,0.5,3.41
+Fiji,Country,Oceania,Melanesia,2020,66.6,0.6,3.48
+Fiji,Country,Oceania,Melanesia,2021,70.1,0.6,3.81
+Fiji,Country,Oceania,Melanesia,2022,63.8,0.6,4.12
+Fiji,Country,Oceania,Melanesia,2023,61.1,0.6,4.48
+Fiji,Country,Oceania,Melanesia,2024,60.5,0.6,4.75
+Fiji,Country,Oceania,Melanesia,2025,58,0.5,4.75
+New Caledonia,Country,Oceania,Melanesia,2017,,,
+New Caledonia,Country,Oceania,Melanesia,2018,,,
+New Caledonia,Country,Oceania,Melanesia,2019,,,
+New Caledonia,Country,Oceania,Melanesia,2020,,,
+New Caledonia,Country,Oceania,Melanesia,2021,,,
+New Caledonia,Country,Oceania,Melanesia,2022,,,
+New Caledonia,Country,Oceania,Melanesia,2023,,,
+New Caledonia,Country,Oceania,Melanesia,2024,,,
+New Caledonia,Country,Oceania,Melanesia,2025,,,
+Papua New Guinea,Country,Oceania,Melanesia,2017,,,
+Papua New Guinea,Country,Oceania,Melanesia,2018,,,
+Papua New Guinea,Country,Oceania,Melanesia,2019,,,
+Papua New Guinea,Country,Oceania,Melanesia,2020,,,
+Papua New Guinea,Country,Oceania,Melanesia,2021,,,
+Papua New Guinea,Country,Oceania,Melanesia,2022,,,
+Papua New Guinea,Country,Oceania,Melanesia,2023,,,
+Papua New Guinea,Country,Oceania,Melanesia,2024,,,
+Papua New Guinea,Country,Oceania,Melanesia,2025,,,
+Solomon Islands,Country,Oceania,Melanesia,2017,,,
+Solomon Islands,Country,Oceania,Melanesia,2018,,,
+Solomon Islands,Country,Oceania,Melanesia,2019,,,
+Solomon Islands,Country,Oceania,Melanesia,2020,,,
+Solomon Islands,Country,Oceania,Melanesia,2021,,,
+Solomon Islands,Country,Oceania,Melanesia,2022,,,
+Solomon Islands,Country,Oceania,Melanesia,2023,,,
+Solomon Islands,Country,Oceania,Melanesia,2024,,,
+Solomon Islands,Country,Oceania,Melanesia,2025,,,
+Vanuatu,Country,Oceania,Melanesia,2017,,,
+Vanuatu,Country,Oceania,Melanesia,2018,,,
+Vanuatu,Country,Oceania,Melanesia,2019,,,
+Vanuatu,Country,Oceania,Melanesia,2020,,,
+Vanuatu,Country,Oceania,Melanesia,2021,,,
+Vanuatu,Country,Oceania,Melanesia,2022,,,
+Vanuatu,Country,Oceania,Melanesia,2023,,,
+Vanuatu,Country,Oceania,Melanesia,2024,,,
+Vanuatu,Country,Oceania,Melanesia,2025,,,
+Micronesia,Subregion,Oceania,,2017,,,
+Micronesia,Subregion,Oceania,,2018,,,
+Micronesia,Subregion,Oceania,,2019,,,
+Micronesia,Subregion,Oceania,,2020,,,
+Micronesia,Subregion,Oceania,,2021,,,
+Micronesia,Subregion,Oceania,,2022,,,
+Micronesia,Subregion,Oceania,,2023,,,
+Micronesia,Subregion,Oceania,,2024,,,
+Micronesia,Subregion,Oceania,,2025,,,
+Kiribati,Country,Oceania,Micronesia,2017,,,
+Kiribati,Country,Oceania,Micronesia,2018,,,
+Kiribati,Country,Oceania,Micronesia,2019,,,
+Kiribati,Country,Oceania,Micronesia,2020,,,
+Kiribati,Country,Oceania,Micronesia,2021,,,
+Kiribati,Country,Oceania,Micronesia,2022,,,
+Kiribati,Country,Oceania,Micronesia,2023,,,
+Kiribati,Country,Oceania,Micronesia,2024,,,
+Kiribati,Country,Oceania,Micronesia,2025,,,
+Marshall Islands,Country,Oceania,Micronesia,2017,,,
+Marshall Islands,Country,Oceania,Micronesia,2018,,,
+Marshall Islands,Country,Oceania,Micronesia,2019,,,
+Marshall Islands,Country,Oceania,Micronesia,2020,,,
+Marshall Islands,Country,Oceania,Micronesia,2021,,,
+Marshall Islands,Country,Oceania,Micronesia,2022,,,
+Marshall Islands,Country,Oceania,Micronesia,2023,,,
+Marshall Islands,Country,Oceania,Micronesia,2024,,,
+Marshall Islands,Country,Oceania,Micronesia,2025,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2017,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2018,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2019,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2020,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2021,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2022,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2023,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2024,,,
+Micronesia (Federated States of),Country,Oceania,Micronesia,2025,,,
+Naoero,Country,Oceania,Micronesia,2017,,,
+Naoero,Country,Oceania,Micronesia,2018,,,
+Naoero,Country,Oceania,Micronesia,2019,,,
+Naoero,Country,Oceania,Micronesia,2020,,,
+Naoero,Country,Oceania,Micronesia,2021,,,
+Naoero,Country,Oceania,Micronesia,2022,,,
+Naoero,Country,Oceania,Micronesia,2023,,,
+Naoero,Country,Oceania,Micronesia,2024,,,
+Naoero,Country,Oceania,Micronesia,2025,,,
+Palau,Country,Oceania,Micronesia,2017,,,
+Palau,Country,Oceania,Micronesia,2018,,,
+Palau,Country,Oceania,Micronesia,2019,,,
+Palau,Country,Oceania,Micronesia,2020,,,
+Palau,Country,Oceania,Micronesia,2021,,,
+Palau,Country,Oceania,Micronesia,2022,,,
+Palau,Country,Oceania,Micronesia,2023,,,
+Palau,Country,Oceania,Micronesia,2024,,,
+Palau,Country,Oceania,Micronesia,2025,,,
+Polynesia,Subregion,Oceania,,2017,,,
+Polynesia,Subregion,Oceania,,2018,,,
+Polynesia,Subregion,Oceania,,2019,,,
+Polynesia,Subregion,Oceania,,2020,,,
+Polynesia,Subregion,Oceania,,2021,,,
+Polynesia,Subregion,Oceania,,2022,,,
+Polynesia,Subregion,Oceania,,2023,,,
+Polynesia,Subregion,Oceania,,2024,,,
+Polynesia,Subregion,Oceania,,2025,,,
+American Samoa,Country,Oceania,Polynesia,2017,,,
+American Samoa,Country,Oceania,Polynesia,2018,,,
+American Samoa,Country,Oceania,Polynesia,2019,,,
+American Samoa,Country,Oceania,Polynesia,2020,,,
+American Samoa,Country,Oceania,Polynesia,2021,,,
+American Samoa,Country,Oceania,Polynesia,2022,,,
+American Samoa,Country,Oceania,Polynesia,2023,,,
+American Samoa,Country,Oceania,Polynesia,2024,,,
+American Samoa,Country,Oceania,Polynesia,2025,,,
+Cook Islands,Country,Oceania,Polynesia,2017,,,
+Cook Islands,Country,Oceania,Polynesia,2018,,,
+Cook Islands,Country,Oceania,Polynesia,2019,,,
+Cook Islands,Country,Oceania,Polynesia,2020,,,
+Cook Islands,Country,Oceania,Polynesia,2021,,,
+Cook Islands,Country,Oceania,Polynesia,2022,,,
+Cook Islands,Country,Oceania,Polynesia,2023,,,
+Cook Islands,Country,Oceania,Polynesia,2024,,,
+Cook Islands,Country,Oceania,Polynesia,2025,,,
+French Polynesia,Country,Oceania,Polynesia,2017,,,
+French Polynesia,Country,Oceania,Polynesia,2018,,,
+French Polynesia,Country,Oceania,Polynesia,2019,,,
+French Polynesia,Country,Oceania,Polynesia,2020,,,
+French Polynesia,Country,Oceania,Polynesia,2021,,,
+French Polynesia,Country,Oceania,Polynesia,2022,,,
+French Polynesia,Country,Oceania,Polynesia,2023,,,
+French Polynesia,Country,Oceania,Polynesia,2024,,,
+French Polynesia,Country,Oceania,Polynesia,2025,,,
+Niue,Country,Oceania,Polynesia,2017,,,
+Niue,Country,Oceania,Polynesia,2018,,,
+Niue,Country,Oceania,Polynesia,2019,,,
+Niue,Country,Oceania,Polynesia,2020,,,
+Niue,Country,Oceania,Polynesia,2021,,,
+Niue,Country,Oceania,Polynesia,2022,,,
+Niue,Country,Oceania,Polynesia,2023,,,
+Niue,Country,Oceania,Polynesia,2024,,,
+Niue,Country,Oceania,Polynesia,2025,,,
+Samoa,Country,Oceania,Polynesia,2017,,,
+Samoa,Country,Oceania,Polynesia,2018,,,
+Samoa,Country,Oceania,Polynesia,2019,,,
+Samoa,Country,Oceania,Polynesia,2020,,,
+Samoa,Country,Oceania,Polynesia,2021,,,
+Samoa,Country,Oceania,Polynesia,2022,,,
+Samoa,Country,Oceania,Polynesia,2023,,,
+Samoa,Country,Oceania,Polynesia,2024,,,
+Samoa,Country,Oceania,Polynesia,2025,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2017,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2018,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2019,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2020,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2021,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2022,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2023,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2024,,,
+Tokelau (Associate Member),Country,Oceania,Polynesia,2025,,,
+Tonga,Country,Oceania,Polynesia,2017,,,
+Tonga,Country,Oceania,Polynesia,2018,,,
+Tonga,Country,Oceania,Polynesia,2019,,,
+Tonga,Country,Oceania,Polynesia,2020,,,
+Tonga,Country,Oceania,Polynesia,2021,,,
+Tonga,Country,Oceania,Polynesia,2022,,,
+Tonga,Country,Oceania,Polynesia,2023,,,
+Tonga,Country,Oceania,Polynesia,2024,,,
+Tonga,Country,Oceania,Polynesia,2025,,,
+Tuvalu,Country,Oceania,Polynesia,2017,,,
+Tuvalu,Country,Oceania,Polynesia,2018,,,
+Tuvalu,Country,Oceania,Polynesia,2019,,,
+Tuvalu,Country,Oceania,Polynesia,2020,,,
+Tuvalu,Country,Oceania,Polynesia,2021,,,
+Tuvalu,Country,Oceania,Polynesia,2022,,,
+Tuvalu,Country,Oceania,Polynesia,2023,,,
+Tuvalu,Country,Oceania,Polynesia,2024,,,
+Tuvalu,Country,Oceania,Polynesia,2025,,,
+Northern America and Europe,Region,,,2017,10.9,122.1,2.43
+Northern America and Europe,Region,,,2018,10.1,112.7,2.47
+Northern America and Europe,Region,,,2019,9.1,102.7,2.57
+Northern America and Europe,Region,,,2020,8.1,91.7,2.66
+Northern America and Europe,Region,,,2021,7.7,87.4,2.76
+Northern America and Europe,Region,,,2022,8.4,94.6,3.13
+Northern America and Europe,Region,,,2023,7.7,86.6,3.46
+Northern America and Europe,Region,,,2024,7.1,79.7,3.53
+Northern America and Europe,Region,,,2025,6.8,77.5,3.64
+Northern America,Subregion,Northern America and Europe,,2017,5.6,20.6,2.26
+Northern America,Subregion,Northern America and Europe,,2018,5.1,19.1,2.28
+Northern America,Subregion,Northern America and Europe,,2019,4.5,17.1,2.3
+Northern America,Subregion,Northern America and Europe,,2020,3.5,13.2,2.38
+Northern America,Subregion,Northern America and Europe,,2021,2.8,10.6,2.48
+Northern America,Subregion,Northern America and Europe,,2022,5.1,19.4,2.76
+Northern America,Subregion,Northern America and Europe,,2023,4.9,18.9,2.91
+Northern America,Subregion,Northern America and Europe,,2024,4.5,17.2,2.94
+Northern America,Subregion,Northern America and Europe,,2025,4.4,17,3.02
+Bermuda,Country,Northern America and Europe,Northern America,2017,,,2.88
+Bermuda,Country,Northern America and Europe,Northern America,2018,,,2.94
+Bermuda,Country,Northern America and Europe,Northern America,2019,,,3.12
+Bermuda,Country,Northern America and Europe,Northern America,2020,,,3.33
+Bermuda,Country,Northern America and Europe,Northern America,2021,,,3.55
+Bermuda,Country,Northern America and Europe,Northern America,2022,,,3.96
+Bermuda,Country,Northern America and Europe,Northern America,2023,,,4.31
+Bermuda,Country,Northern America and Europe,Northern America,2024,,,4.53
+Bermuda,Country,Northern America and Europe,Northern America,2025,,,4.78
+Canada,Country,Northern America and Europe,Northern America,2017,3.7,1.3,3.08
+Canada,Country,Northern America and Europe,Northern America,2018,3.3,1.2,3.13
+Canada,Country,Northern America and Europe,Northern America,2019,3,1.1,3.19
+Canada,Country,Northern America and Europe,Northern America,2020,1.4,0.5,3.33
+Canada,Country,Northern America and Europe,Northern America,2021,1.8,0.7,3.52
+Canada,Country,Northern America and Europe,Northern America,2022,2.8,1.1,3.9
+Canada,Country,Northern America and Europe,Northern America,2023,2.9,1.2,4.22
+Canada,Country,Northern America and Europe,Northern America,2024,3,1.2,4.27
+Canada,Country,Northern America and Europe,Northern America,2025,3,1.2,4.46
+Greenland,Country,Northern America and Europe,Northern America,2017,,,
+Greenland,Country,Northern America and Europe,Northern America,2018,,,
+Greenland,Country,Northern America and Europe,Northern America,2019,,,
+Greenland,Country,Northern America and Europe,Northern America,2020,,,
+Greenland,Country,Northern America and Europe,Northern America,2021,,,
+Greenland,Country,Northern America and Europe,Northern America,2022,,,
+Greenland,Country,Northern America and Europe,Northern America,2023,,,
+Greenland,Country,Northern America and Europe,Northern America,2024,,,
+Greenland,Country,Northern America and Europe,Northern America,2025,,,
+United States of America,Country,Northern America and Europe,Northern America,2017,5.8,19.3,2.17
+United States of America,Country,Northern America and Europe,Northern America,2018,5.3,17.9,2.18
+United States of America,Country,Northern America and Europe,Northern America,2019,4.7,15.9,2.2
+United States of America,Country,Northern America and Europe,Northern America,2020,3.7,12.7,2.28
+United States of America,Country,Northern America and Europe,Northern America,2021,2.9,9.9,2.36
+United States of America,Country,Northern America and Europe,Northern America,2022,5.4,18.3,2.63
+United States of America,Country,Northern America and Europe,Northern America,2023,5.2,17.7,2.76
+United States of America,Country,Northern America and Europe,Northern America,2024,4.6,16,2.79
+United States of America,Country,Northern America and Europe,Northern America,2025,4.5,15.7,2.86
+Europe,Subregion,Northern America and Europe,,2017,13.8,102.8,2.51
+Europe,Subregion,Northern America and Europe,,2018,12.7,94.7,2.58
+Europe,Subregion,Northern America and Europe,,2019,11.6,86.7,2.72
+Europe,Subregion,Northern America and Europe,,2020,10.6,79.6,2.81
+Europe,Subregion,Northern America and Europe,,2021,10.4,78,2.91
+Europe,Subregion,Northern America and Europe,,2022,10.2,75.9,3.33
+Europe,Subregion,Northern America and Europe,,2023,9.2,68.3,3.76
+Europe,Subregion,Northern America and Europe,,2024,8.5,63,3.84
+Europe,Subregion,Northern America and Europe,,2025,8.2,61,3.97
+Eastern Europe,Subregion,Northern America and Europe,,2017,25,73.7,2.54
+Eastern Europe,Subregion,Northern America and Europe,,2018,23,67.8,2.58
+Eastern Europe,Subregion,Northern America and Europe,,2019,21,61.8,2.76
+Eastern Europe,Subregion,Northern America and Europe,,2020,18.7,55,2.87
+Eastern Europe,Subregion,Northern America and Europe,,2021,18.7,54.7,3
+Eastern Europe,Subregion,Northern America and Europe,,2022,18,52,3.37
+Eastern Europe,Subregion,Northern America and Europe,,2023,14.8,42.4,3.64
+Eastern Europe,Subregion,Northern America and Europe,,2024,13.1,37.5,3.72
+Eastern Europe,Subregion,Northern America and Europe,,2025,12.7,36.1,3.85
+Belarus,Country,Northern America and Europe,Eastern Europe,2017,4.7,0.4,3.13
+Belarus,Country,Northern America and Europe,Eastern Europe,2018,2.8,0.3,3.13
+Belarus,Country,Northern America and Europe,Eastern Europe,2019,3.1,0.3,3.19
+Belarus,Country,Northern America and Europe,Eastern Europe,2020,1.9,0.2,3.22
+Belarus,Country,Northern America and Europe,Eastern Europe,2021,1.5,0.1,3.3
+Belarus,Country,Northern America and Europe,Eastern Europe,2022,1.5,0.1,3.6
+Belarus,Country,Northern America and Europe,Eastern Europe,2023,1.1,<0.1,3.72
+Belarus,Country,Northern America and Europe,Eastern Europe,2024,0.7,<0.1,3.83
+Belarus,Country,Northern America and Europe,Eastern Europe,2025,0.6,<0.1,4.01
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2017,51.7,3.7,3.39
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2018,43.4,3,3.47
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2019,40.4,2.8,3.67
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2020,34.4,2.4,3.8
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2021,35,2.4,3.93
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2022,27.9,1.9,4.77
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2023,24.8,1.7,5.51
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2024,23.1,1.6,5.52
+Bulgaria,Country,Northern America and Europe,Eastern Europe,2025,20.7,1.4,5.75
+Czechia,Country,Northern America and Europe,Eastern Europe,2017,5.7,0.6,2.81
+Czechia,Country,Northern America and Europe,Eastern Europe,2018,5.1,0.5,2.83
+Czechia,Country,Northern America and Europe,Eastern Europe,2019,4.2,0.4,2.97
+Czechia,Country,Northern America and Europe,Eastern Europe,2020,4.4,0.5,3
+Czechia,Country,Northern America and Europe,Eastern Europe,2021,4.2,0.4,2.9
+Czechia,Country,Northern America and Europe,Eastern Europe,2022,5.5,0.6,3.42
+Czechia,Country,Northern America and Europe,Eastern Europe,2023,6.4,0.7,3.94
+Czechia,Country,Northern America and Europe,Eastern Europe,2024,6.1,0.7,3.81
+Czechia,Country,Northern America and Europe,Eastern Europe,2025,5.8,0.6,3.99
+Hungary,Country,Northern America and Europe,Eastern Europe,2017,41,4,3.36
+Hungary,Country,Northern America and Europe,Eastern Europe,2018,37.4,3.7,3.45
+Hungary,Country,Northern America and Europe,Eastern Europe,2019,34.2,3.3,3.6
+Hungary,Country,Northern America and Europe,Eastern Europe,2020,35.3,3.4,3.69
+Hungary,Country,Northern America and Europe,Eastern Europe,2021,31.8,3.1,3.68
+Hungary,Country,Northern America and Europe,Eastern Europe,2022,29.4,2.9,4.5
+Hungary,Country,Northern America and Europe,Eastern Europe,2023,30.5,3,5.4
+Hungary,Country,Northern America and Europe,Eastern Europe,2024,30,2.9,5.25
+Hungary,Country,Northern America and Europe,Eastern Europe,2025,29.8,2.9,5.36
+Poland,Country,Northern America and Europe,Eastern Europe,2017,19.8,7.6,2.95
+Poland,Country,Northern America and Europe,Eastern Europe,2018,17.4,6.7,3.03
+Poland,Country,Northern America and Europe,Eastern Europe,2019,12.2,4.7,3.25
+Poland,Country,Northern America and Europe,Eastern Europe,2020,11.6,4.4,3.38
+Poland,Country,Northern America and Europe,Eastern Europe,2021,9,3.4,3.35
+Poland,Country,Northern America and Europe,Eastern Europe,2022,9,3.4,3.83
+Poland,Country,Northern America and Europe,Eastern Europe,2023,8.7,3.4,4.27
+Poland,Country,Northern America and Europe,Eastern Europe,2024,7.8,3,4.38
+Poland,Country,Northern America and Europe,Eastern Europe,2025,7.3,2.8,4.55
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2017,11.3,0.4,2.34
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2018,9.3,0.3,2.47
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2019,10.1,0.3,2.65
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2020,11.2,0.3,2.9
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2021,10.6,0.3,3.08
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2022,14.6,0.4,3.42
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2023,15,0.5,3.56
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2024,12.5,0.4,3.69
+Republic of Moldova,Country,Northern America and Europe,Eastern Europe,2025,11.4,0.3,3.81
+Romania,Country,Northern America and Europe,Eastern Europe,2017,55.9,11,2.79
+Romania,Country,Northern America and Europe,Eastern Europe,2018,50,9.8,2.84
+Romania,Country,Northern America and Europe,Eastern Europe,2019,43.4,8.5,3.03
+Romania,Country,Northern America and Europe,Eastern Europe,2020,36.2,7,3.17
+Romania,Country,Northern America and Europe,Eastern Europe,2021,31,6,3.22
+Romania,Country,Northern America and Europe,Eastern Europe,2022,27.9,5.4,3.57
+Romania,Country,Northern America and Europe,Eastern Europe,2023,22.7,4.3,4.15
+Romania,Country,Northern America and Europe,Eastern Europe,2024,20.7,3.9,4.12
+Romania,Country,Northern America and Europe,Eastern Europe,2025,20.1,3.8,4.21
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2017,22.9,33.4,2.25
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2018,21.9,32,2.28
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2019,21.2,31,2.45
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2020,18.5,27.1,2.57
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2021,20.2,29.4,2.77
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2022,19.5,28.4,3.06
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2023,14.9,21.6,3.14
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2024,12.8,18.5,3.26
+Russian Federation,Country,Northern America and Europe,Eastern Europe,2025,12.4,17.8,3.39
+Slovakia,Country,Northern America and Europe,Eastern Europe,2017,22.8,1.2,2.46
+Slovakia,Country,Northern America and Europe,Eastern Europe,2018,21.4,1.2,2.53
+Slovakia,Country,Northern America and Europe,Eastern Europe,2019,18.1,1,2.69
+Slovakia,Country,Northern America and Europe,Eastern Europe,2020,23,1.3,2.89
+Slovakia,Country,Northern America and Europe,Eastern Europe,2021,22.2,1.2,3.01
+Slovakia,Country,Northern America and Europe,Eastern Europe,2022,27.4,1.5,3.57
+Slovakia,Country,Northern America and Europe,Eastern Europe,2023,29.2,1.6,4.41
+Slovakia,Country,Northern America and Europe,Eastern Europe,2024,27.7,1.5,4.49
+Slovakia,Country,Northern America and Europe,Eastern Europe,2025,27.2,1.5,4.57
+Ukraine,Country,Northern America and Europe,Eastern Europe,2017,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2018,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2019,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2020,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2021,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2022,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2023,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2024,,,
+Ukraine,Country,Northern America and Europe,Eastern Europe,2025,,,
+Northern Europe,Subregion,Northern America and Europe,,2017,4.6,4.8,2.06
+Northern Europe,Subregion,Northern America and Europe,,2018,4.5,4.7,2.11
+Northern Europe,Subregion,Northern America and Europe,,2019,3.9,4.1,2.2
+Northern Europe,Subregion,Northern America and Europe,,2020,3.3,3.5,2.23
+Northern Europe,Subregion,Northern America and Europe,,2021,3.3,3.6,2.29
+Northern Europe,Subregion,Northern America and Europe,,2022,3.5,3.7,2.65
+Northern Europe,Subregion,Northern America and Europe,,2023,3.5,3.8,3.08
+Northern Europe,Subregion,Northern America and Europe,,2024,3.4,3.7,3.13
+Northern Europe,Subregion,Northern America and Europe,,2025,3.4,3.7,3.25
+Denmark,Country,Northern America and Europe,Northern Europe,2017,0.9,<0.1,2.2
+Denmark,Country,Northern America and Europe,Northern Europe,2018,1.2,<0.1,2.26
+Denmark,Country,Northern America and Europe,Northern Europe,2019,1.2,<0.1,2.34
+Denmark,Country,Northern America and Europe,Northern Europe,2020,1.3,<0.1,2.41
+Denmark,Country,Northern America and Europe,Northern Europe,2021,0.9,<0.1,2.49
+Denmark,Country,Northern America and Europe,Northern Europe,2022,1.9,0.1,2.78
+Denmark,Country,Northern America and Europe,Northern Europe,2023,1.4,<0.1,3.21
+Denmark,Country,Northern America and Europe,Northern Europe,2024,1.3,<0.1,3.28
+Denmark,Country,Northern America and Europe,Northern Europe,2025,1.3,<0.1,3.47
+Estonia,Country,Northern America and Europe,Northern Europe,2017,13.7,0.2,3.14
+Estonia,Country,Northern America and Europe,Northern Europe,2018,11.9,0.2,3.21
+Estonia,Country,Northern America and Europe,Northern Europe,2019,10.1,0.1,3.35
+Estonia,Country,Northern America and Europe,Northern Europe,2020,9.2,0.1,3.43
+Estonia,Country,Northern America and Europe,Northern Europe,2021,6.4,<0.1,3.34
+Estonia,Country,Northern America and Europe,Northern Europe,2022,11.2,0.2,3.81
+Estonia,Country,Northern America and Europe,Northern Europe,2023,10.1,0.1,4.55
+Estonia,Country,Northern America and Europe,Northern Europe,2024,10.2,0.1,4.67
+Estonia,Country,Northern America and Europe,Northern Europe,2025,10.2,0.1,4.89
+Finland,Country,Northern America and Europe,Northern Europe,2017,1.1,<0.1,2.53
+Finland,Country,Northern America and Europe,Northern Europe,2018,1.3,<0.1,2.61
+Finland,Country,Northern America and Europe,Northern Europe,2019,1,<0.1,2.72
+Finland,Country,Northern America and Europe,Northern Europe,2020,0.8,<0.1,2.81
+Finland,Country,Northern America and Europe,Northern Europe,2021,1.1,<0.1,2.87
+Finland,Country,Northern America and Europe,Northern Europe,2022,1.4,<0.1,3.33
+Finland,Country,Northern America and Europe,Northern Europe,2023,2,0.1,3.78
+Finland,Country,Northern America and Europe,Northern Europe,2024,2,0.1,3.82
+Finland,Country,Northern America and Europe,Northern Europe,2025,2,0.1,4
+Iceland,Country,Northern America and Europe,Northern Europe,2017,0.9,<0.1,2.37
+Iceland,Country,Northern America and Europe,Northern Europe,2018,1.6,<0.1,2.41
+Iceland,Country,Northern America and Europe,Northern Europe,2019,2.1,<0.1,2.52
+Iceland,Country,Northern America and Europe,Northern Europe,2020,2.2,<0.1,2.69
+Iceland,Country,Northern America and Europe,Northern Europe,2021,2.1,<0.1,2.77
+Iceland,Country,Northern America and Europe,Northern Europe,2022,1.8,<0.1,3.07
+Iceland,Country,Northern America and Europe,Northern Europe,2023,1.8,<0.1,3.43
+Iceland,Country,Northern America and Europe,Northern Europe,2024,1.8,<0.1,3.5
+Iceland,Country,Northern America and Europe,Northern Europe,2025,1.8,<0.1,3.64
+Ireland,Country,Northern America and Europe,Northern Europe,2017,4.1,0.2,2.33
+Ireland,Country,Northern America and Europe,Northern Europe,2018,2.9,0.1,2.27
+Ireland,Country,Northern America and Europe,Northern Europe,2019,2.3,0.1,2.3
+Ireland,Country,Northern America and Europe,Northern Europe,2020,2,<0.1,2.22
+Ireland,Country,Northern America and Europe,Northern Europe,2021,2.2,0.1,2.29
+Ireland,Country,Northern America and Europe,Northern Europe,2022,1.7,<0.1,2.58
+Ireland,Country,Northern America and Europe,Northern Europe,2023,1.2,<0.1,2.91
+Ireland,Country,Northern America and Europe,Northern Europe,2024,1.2,<0.1,3
+Ireland,Country,Northern America and Europe,Northern Europe,2025,0.9,<0.1,3.14
+Latvia,Country,Northern America and Europe,Northern Europe,2017,32.5,0.6,3.04
+Latvia,Country,Northern America and Europe,Northern Europe,2018,26.4,0.5,3.03
+Latvia,Country,Northern America and Europe,Northern Europe,2019,22,0.4,3.19
+Latvia,Country,Northern America and Europe,Northern Europe,2020,20.4,0.4,3.28
+Latvia,Country,Northern America and Europe,Northern Europe,2021,17.3,0.3,3.55
+Latvia,Country,Northern America and Europe,Northern Europe,2022,19.9,0.4,4.19
+Latvia,Country,Northern America and Europe,Northern Europe,2023,17.5,0.3,4.78
+Latvia,Country,Northern America and Europe,Northern Europe,2024,17.3,0.3,4.91
+Latvia,Country,Northern America and Europe,Northern Europe,2025,16.9,0.3,5.16
+Lithuania,Country,Northern America and Europe,Northern Europe,2017,24.3,0.7,2.85
+Lithuania,Country,Northern America and Europe,Northern Europe,2018,19.3,0.5,2.87
+Lithuania,Country,Northern America and Europe,Northern Europe,2019,15,0.4,3.04
+Lithuania,Country,Northern America and Europe,Northern Europe,2020,10.5,0.3,3.07
+Lithuania,Country,Northern America and Europe,Northern Europe,2021,10.3,0.3,3.12
+Lithuania,Country,Northern America and Europe,Northern Europe,2022,12.6,0.4,3.7
+Lithuania,Country,Northern America and Europe,Northern Europe,2023,14,0.4,4.2
+Lithuania,Country,Northern America and Europe,Northern Europe,2024,13.3,0.4,4.23
+Lithuania,Country,Northern America and Europe,Northern Europe,2025,12.3,0.3,4.37
+Norway,Country,Northern America and Europe,Northern Europe,2017,1.9,0.1,3.32
+Norway,Country,Northern America and Europe,Northern Europe,2018,1.7,<0.1,3.43
+Norway,Country,Northern America and Europe,Northern Europe,2019,1.5,<0.1,3.53
+Norway,Country,Northern America and Europe,Northern Europe,2020,1.8,<0.1,3.61
+Norway,Country,Northern America and Europe,Northern Europe,2021,1.2,<0.1,3.63
+Norway,Country,Northern America and Europe,Northern Europe,2022,1.3,<0.1,4.02
+Norway,Country,Northern America and Europe,Northern Europe,2023,1.3,<0.1,4.51
+Norway,Country,Northern America and Europe,Northern Europe,2024,1.2,<0.1,4.67
+Norway,Country,Northern America and Europe,Northern Europe,2025,1.2,<0.1,4.91
+Sweden,Country,Northern America and Europe,Northern Europe,2017,4.2,0.4,2.71
+Sweden,Country,Northern America and Europe,Northern Europe,2018,5.3,0.5,2.77
+Sweden,Country,Northern America and Europe,Northern Europe,2019,4.3,0.4,2.91
+Sweden,Country,Northern America and Europe,Northern Europe,2020,3.6,0.4,3
+Sweden,Country,Northern America and Europe,Northern Europe,2021,4.3,0.4,3.06
+Sweden,Country,Northern America and Europe,Northern Europe,2022,5.4,0.6,3.56
+Sweden,Country,Northern America and Europe,Northern Europe,2023,4.9,0.5,4.06
+Sweden,Country,Northern America and Europe,Northern Europe,2024,4.8,0.5,4.09
+Sweden,Country,Northern America and Europe,Northern Europe,2025,4.9,0.5,4.35
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2017,3.7,2.4,1.7
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2018,3.9,2.6,1.75
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2019,3.6,2.4,1.83
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2020,3,2.1,1.86
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2021,3.1,2.1,1.9
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2022,2.8,1.9,2.23
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2023,3,2,2.64
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2024,2.9,2,2.67
+United Kingdom of Great Britain and Northern Ireland,Country,Northern America and Europe,Northern Europe,2025,2.9,2,2.75
+Southern Europe,Subregion,Northern America and Europe,,2017,16.1,24.6,2.79
+Southern Europe,Subregion,Northern America and Europe,,2018,14.6,22.3,2.86
+Southern Europe,Subregion,Northern America and Europe,,2019,12.7,19.4,3.01
+Southern Europe,Subregion,Northern America and Europe,,2020,12.9,19.7,3.07
+Southern Europe,Subregion,Northern America and Europe,,2021,11.3,17.2,3.2
+Southern Europe,Subregion,Northern America and Europe,,2022,10.7,16.2,3.73
+Southern Europe,Subregion,Northern America and Europe,,2023,11,16.7,4.36
+Southern Europe,Subregion,Northern America and Europe,,2024,10.6,16,4.47
+Southern Europe,Subregion,Northern America and Europe,,2025,10.3,15.5,4.62
+Albania,Country,Northern America and Europe,Southern Europe,2017,29.2,0.8,3.04
+Albania,Country,Northern America and Europe,Southern Europe,2018,20.9,0.6,3.13
+Albania,Country,Northern America and Europe,Southern Europe,2019,18.4,0.5,3.32
+Albania,Country,Northern America and Europe,Southern Europe,2020,17.6,0.5,3.4
+Albania,Country,Northern America and Europe,Southern Europe,2021,16,0.5,3.49
+Albania,Country,Northern America and Europe,Southern Europe,2022,14.2,0.4,4.17
+Albania,Country,Northern America and Europe,Southern Europe,2023,13.9,0.4,4.88
+Albania,Country,Northern America and Europe,Southern Europe,2024,12.6,0.4,4.99
+Albania,Country,Northern America and Europe,Southern Europe,2025,11.9,0.3,5.16
+Andorra,Country,Northern America and Europe,Southern Europe,2017,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2018,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2019,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2020,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2021,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2022,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2023,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2024,,,
+Andorra,Country,Northern America and Europe,Southern Europe,2025,,,
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2017,18.3,0.6,4.07
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2018,16.9,0.6,4.13
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2019,15.9,0.5,4.34
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2020,16.1,0.5,4.34
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2021,14.8,0.5,4.54
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2022,14.1,0.5,5.54
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2023,13.8,0.4,6.31
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2024,12.7,0.4,6.45
+Bosnia and Herzegovina,Country,Northern America and Europe,Southern Europe,2025,12.7,0.4,6.88
+Croatia,Country,Northern America and Europe,Southern Europe,2017,32.6,1.3,3.31
+Croatia,Country,Northern America and Europe,Southern Europe,2018,27.6,1.1,3.35
+Croatia,Country,Northern America and Europe,Southern Europe,2019,23.5,0.9,3.44
+Croatia,Country,Northern America and Europe,Southern Europe,2020,23,0.9,3.53
+Croatia,Country,Northern America and Europe,Southern Europe,2021,18.4,0.7,3.71
+Croatia,Country,Northern America and Europe,Southern Europe,2022,18.5,0.7,4.25
+Croatia,Country,Northern America and Europe,Southern Europe,2023,14.3,0.6,4.82
+Croatia,Country,Northern America and Europe,Southern Europe,2024,12.9,0.5,4.89
+Croatia,Country,Northern America and Europe,Southern Europe,2025,12,0.5,5.1
+Greece,Country,Northern America and Europe,Southern Europe,2017,35.7,3.8,2.93
+Greece,Country,Northern America and Europe,Southern Europe,2018,33.3,3.6,2.99
+Greece,Country,Northern America and Europe,Southern Europe,2019,28.4,3,3.1
+Greece,Country,Northern America and Europe,Southern Europe,2020,28.7,3.1,3.13
+Greece,Country,Northern America and Europe,Southern Europe,2021,25.3,2.7,3.25
+Greece,Country,Northern America and Europe,Southern Europe,2022,25.5,2.7,3.79
+Greece,Country,Northern America and Europe,Southern Europe,2023,24.6,2.5,4.44
+Greece,Country,Northern America and Europe,Southern Europe,2024,23.8,2.4,4.55
+Greece,Country,Northern America and Europe,Southern Europe,2025,22.7,2.3,4.65
+Italy,Country,Northern America and Europe,Southern Europe,2017,11.1,6.7,2.74
+Italy,Country,Northern America and Europe,Southern Europe,2018,10.5,6.3,2.83
+Italy,Country,Northern America and Europe,Southern Europe,2019,9.2,5.5,3.01
+Italy,Country,Northern America and Europe,Southern Europe,2020,9.5,5.7,3.09
+Italy,Country,Northern America and Europe,Southern Europe,2021,8.5,5.1,3.17
+Italy,Country,Northern America and Europe,Southern Europe,2022,7.1,4.3,3.67
+Italy,Country,Northern America and Europe,Southern Europe,2023,8.6,5.1,4.22
+Italy,Country,Northern America and Europe,Southern Europe,2024,8.5,5,4.37
+Italy,Country,Northern America and Europe,Southern Europe,2025,8.4,4.9,4.55
+Malta,Country,Northern America and Europe,Southern Europe,2017,5.6,<0.1,3.35
+Malta,Country,Northern America and Europe,Southern Europe,2018,4.8,<0.1,3.49
+Malta,Country,Northern America and Europe,Southern Europe,2019,4.3,<0.1,3.75
+Malta,Country,Northern America and Europe,Southern Europe,2020,4.4,<0.1,3.74
+Malta,Country,Northern America and Europe,Southern Europe,2021,3.3,<0.1,3.79
+Malta,Country,Northern America and Europe,Southern Europe,2022,5.5,<0.1,4.43
+Malta,Country,Northern America and Europe,Southern Europe,2023,4.8,<0.1,5.07
+Malta,Country,Northern America and Europe,Southern Europe,2024,4.5,<0.1,5.17
+Malta,Country,Northern America and Europe,Southern Europe,2025,4.5,<0.1,5.37
+Montenegro,Country,Northern America and Europe,Southern Europe,2017,18.5,0.1,3.21
+Montenegro,Country,Northern America and Europe,Southern Europe,2018,19.7,0.1,3.24
+Montenegro,Country,Northern America and Europe,Southern Europe,2019,16.6,0.1,3.49
+Montenegro,Country,Northern America and Europe,Southern Europe,2020,16.7,0.1,3.43
+Montenegro,Country,Northern America and Europe,Southern Europe,2021,14,<0.1,3.63
+Montenegro,Country,Northern America and Europe,Southern Europe,2022,12.2,<0.1,4.48
+Montenegro,Country,Northern America and Europe,Southern Europe,2023,10.2,<0.1,5.03
+Montenegro,Country,Northern America and Europe,Southern Europe,2024,8,<0.1,4.96
+Montenegro,Country,Northern America and Europe,Southern Europe,2025,7.5,<0.1,5.08
+North Macedonia,Country,Northern America and Europe,Southern Europe,2017,24.5,0.5,3.29
+North Macedonia,Country,Northern America and Europe,Southern Europe,2018,22.6,0.4,3.3
+North Macedonia,Country,Northern America and Europe,Southern Europe,2019,20.4,0.4,3.48
+North Macedonia,Country,Northern America and Europe,Southern Europe,2020,21.7,0.4,3.51
+North Macedonia,Country,Northern America and Europe,Southern Europe,2021,18.5,0.3,3.84
+North Macedonia,Country,Northern America and Europe,Southern Europe,2022,17.6,0.3,4.5
+North Macedonia,Country,Northern America and Europe,Southern Europe,2023,17.2,0.3,5.05
+North Macedonia,Country,Northern America and Europe,Southern Europe,2024,16.1,0.3,5.19
+North Macedonia,Country,Northern America and Europe,Southern Europe,2025,15.6,0.3,5.39
+Portugal,Country,Northern America and Europe,Southern Europe,2017,22.1,2.3,2.64
+Portugal,Country,Northern America and Europe,Southern Europe,2018,19,2,2.73
+Portugal,Country,Northern America and Europe,Southern Europe,2019,15.1,1.6,2.85
+Portugal,Country,Northern America and Europe,Southern Europe,2020,16.1,1.7,2.87
+Portugal,Country,Northern America and Europe,Southern Europe,2021,15.7,1.6,2.99
+Portugal,Country,Northern America and Europe,Southern Europe,2022,16.9,1.8,3.57
+Portugal,Country,Northern America and Europe,Southern Europe,2023,15,1.6,4.1
+Portugal,Country,Northern America and Europe,Southern Europe,2024,14.8,1.5,4.17
+Portugal,Country,Northern America and Europe,Southern Europe,2025,14.4,1.5,4.3
+Serbia,Country,Northern America and Europe,Southern Europe,2017,26.8,2.4,3.56
+Serbia,Country,Northern America and Europe,Southern Europe,2018,21.1,1.9,3.64
+Serbia,Country,Northern America and Europe,Southern Europe,2019,15.6,1.4,3.84
+Serbia,Country,Northern America and Europe,Southern Europe,2020,13,1.1,3.86
+Serbia,Country,Northern America and Europe,Southern Europe,2021,9.8,0.8,4.01
+Serbia,Country,Northern America and Europe,Southern Europe,2022,11.3,1,4.66
+Serbia,Country,Northern America and Europe,Southern Europe,2023,10.3,0.9,5.55
+Serbia,Country,Northern America and Europe,Southern Europe,2024,9.4,0.8,5.58
+Serbia,Country,Northern America and Europe,Southern Europe,2025,8.5,0.7,5.74
+Slovenia,Country,Northern America and Europe,Southern Europe,2017,4.7,<0.1,2.6
+Slovenia,Country,Northern America and Europe,Southern Europe,2018,3.2,<0.1,2.7
+Slovenia,Country,Northern America and Europe,Southern Europe,2019,2.7,<0.1,2.85
+Slovenia,Country,Northern America and Europe,Southern Europe,2020,2.4,<0.1,2.98
+Slovenia,Country,Northern America and Europe,Southern Europe,2021,2.2,<0.1,3.01
+Slovenia,Country,Northern America and Europe,Southern Europe,2022,2,<0.1,3.49
+Slovenia,Country,Northern America and Europe,Southern Europe,2023,2.4,<0.1,3.97
+Slovenia,Country,Northern America and Europe,Southern Europe,2024,2.3,<0.1,4.02
+Slovenia,Country,Northern America and Europe,Southern Europe,2025,2.3,<0.1,4.26
+Spain,Country,Northern America and Europe,Southern Europe,2017,12.6,5.9,2.53
+Spain,Country,Northern America and Europe,Southern Europe,2018,12,5.7,2.57
+Spain,Country,Northern America and Europe,Southern Europe,2019,11.3,5.4,2.7
+Spain,Country,Northern America and Europe,Southern Europe,2020,11.7,5.6,2.75
+Spain,Country,Northern America and Europe,Southern Europe,2021,10.2,4.9,2.94
+Spain,Country,Northern America and Europe,Southern Europe,2022,9.5,4.5,3.45
+Spain,Country,Northern America and Europe,Southern Europe,2023,9.9,4.8,4.13
+Spain,Country,Northern America and Europe,Southern Europe,2024,9.6,4.6,4.22
+Spain,Country,Northern America and Europe,Southern Europe,2025,9.3,4.5,4.33
+Western Europe,Subregion,Northern America and Europe,,2017,2.5,4.8,2.51
+Western Europe,Subregion,Northern America and Europe,,2018,2.3,4.5,2.6
+Western Europe,Subregion,Northern America and Europe,,2019,2.8,5.5,2.73
+Western Europe,Subregion,Northern America and Europe,,2020,2.5,5,2.83
+Western Europe,Subregion,Northern America and Europe,,2021,3.1,6.1,2.9
+Western Europe,Subregion,Northern America and Europe,,2022,3.6,7.1,3.33
+Western Europe,Subregion,Northern America and Europe,,2023,3.8,7.5,3.83
+Western Europe,Subregion,Northern America and Europe,,2024,3.8,7.6,3.91
+Western Europe,Subregion,Northern America and Europe,,2025,3.8,7.5,4.03
+Austria,Country,Northern America and Europe,Western Europe,2017,2.5,0.2,2.06
+Austria,Country,Northern America and Europe,Western Europe,2018,2.4,0.2,2.11
+Austria,Country,Northern America and Europe,Western Europe,2019,2.8,0.2,2.19
+Austria,Country,Northern America and Europe,Western Europe,2020,2.5,0.2,2.3
+Austria,Country,Northern America and Europe,Western Europe,2021,3.4,0.3,2.42
+Austria,Country,Northern America and Europe,Western Europe,2022,2.4,0.2,2.81
+Austria,Country,Northern America and Europe,Western Europe,2023,2.8,0.3,3.12
+Austria,Country,Northern America and Europe,Western Europe,2024,2.9,0.3,3.19
+Austria,Country,Northern America and Europe,Western Europe,2025,2.9,0.3,3.28
+Belgium,Country,Northern America and Europe,Western Europe,2017,2.6,0.3,2
+Belgium,Country,Northern America and Europe,Western Europe,2018,1.4,0.2,2.07
+Belgium,Country,Northern America and Europe,Western Europe,2019,1.4,0.2,2.16
+Belgium,Country,Northern America and Europe,Western Europe,2020,1.1,0.1,2.28
+Belgium,Country,Northern America and Europe,Western Europe,2021,0.9,<0.1,2.26
+Belgium,Country,Northern America and Europe,Western Europe,2022,0.8,<0.1,2.53
+Belgium,Country,Northern America and Europe,Western Europe,2023,1,0.1,2.97
+Belgium,Country,Northern America and Europe,Western Europe,2024,1,0.1,3.03
+Belgium,Country,Northern America and Europe,Western Europe,2025,0.9,0.1,3.12
+France,Country,Northern America and Europe,Western Europe,2017,2.3,1.5,2.58
+France,Country,Northern America and Europe,Western Europe,2018,2.5,1.6,2.65
+France,Country,Northern America and Europe,Western Europe,2019,3.8,2.5,2.83
+France,Country,Northern America and Europe,Western Europe,2020,3.2,2.1,2.94
+France,Country,Northern America and Europe,Western Europe,2021,3.6,2.4,2.96
+France,Country,Northern America and Europe,Western Europe,2022,3.5,2.3,3.38
+France,Country,Northern America and Europe,Western Europe,2023,3.7,2.4,3.93
+France,Country,Northern America and Europe,Western Europe,2024,3.6,2.4,4
+France,Country,Northern America and Europe,Western Europe,2025,3.5,2.4,4.12
+Germany,Country,Northern America and Europe,Western Europe,2017,2.8,2.3,2.64
+Germany,Country,Northern America and Europe,Western Europe,2018,2.5,2,2.76
+Germany,Country,Northern America and Europe,Western Europe,2019,2.6,2.2,2.87
+Germany,Country,Northern America and Europe,Western Europe,2020,2.5,2.1,2.97
+Germany,Country,Northern America and Europe,Western Europe,2021,3.5,3,3.1
+Germany,Country,Northern America and Europe,Western Europe,2022,5,4.2,3.59
+Germany,Country,Northern America and Europe,Western Europe,2023,5.2,4.4,4.14
+Germany,Country,Northern America and Europe,Western Europe,2024,5.3,4.5,4.22
+Germany,Country,Northern America and Europe,Western Europe,2025,5.3,4.5,4.35
+Luxembourg,Country,Northern America and Europe,Western Europe,2017,3,<0.1,2.46
+Luxembourg,Country,Northern America and Europe,Western Europe,2018,2.4,<0.1,2.59
+Luxembourg,Country,Northern America and Europe,Western Europe,2019,1.4,<0.1,2.62
+Luxembourg,Country,Northern America and Europe,Western Europe,2020,0.8,<0.1,2.62
+Luxembourg,Country,Northern America and Europe,Western Europe,2021,2.3,<0.1,2.65
+Luxembourg,Country,Northern America and Europe,Western Europe,2022,1.2,<0.1,3.05
+Luxembourg,Country,Northern America and Europe,Western Europe,2023,0.8,<0.1,3.55
+Luxembourg,Country,Northern America and Europe,Western Europe,2024,0.9,<0.1,3.65
+Luxembourg,Country,Northern America and Europe,Western Europe,2025,0.9,<0.1,3.73
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2017,1.9,0.3,2.21
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2018,1.7,0.3,2.27
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2019,1.8,0.3,2.39
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2020,1.8,0.3,2.49
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2021,1.4,0.2,2.54
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2022,1.1,0.2,2.96
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2023,1.1,0.2,3.38
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2024,1.1,0.2,3.45
+Netherlands (Kingdom of the),Country,Northern America and Europe,Western Europe,2025,1.1,0.2,3.56
+Switzerland,Country,Northern America and Europe,Western Europe,2017,1.9,0.2,2.39
+Switzerland,Country,Northern America and Europe,Western Europe,2018,1.8,0.1,2.45
+Switzerland,Country,Northern America and Europe,Western Europe,2019,1.7,0.1,2.55
+Switzerland,Country,Northern America and Europe,Western Europe,2020,1.6,0.1,2.59
+Switzerland,Country,Northern America and Europe,Western Europe,2021,1.2,0.1,2.63
+Switzerland,Country,Northern America and Europe,Western Europe,2022,1.1,<0.1,2.84
+Switzerland,Country,Northern America and Europe,Western Europe,2023,1.1,<0.1,3.01
+Switzerland,Country,Northern America and Europe,Western Europe,2024,1.1,<0.1,3.16
+Switzerland,Country,Northern America and Europe,Western Europe,2025,1.1,<0.1,3.22
