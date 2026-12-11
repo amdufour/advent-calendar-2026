@@ -348,11 +348,22 @@ export const STORIES = {
 		]
 	},
 	17: {
-		subject: 'Terrorism deaths lowest since 2007',
-		headline: 'Deaths −28% to 5,582; incidents −22% to 2,944',
+		subject: 'Terrorism deaths fall to their lowest since 2007',
+		headline:
+			'Terrorism killed 5,582 people in 2025, 28% fewer than in 2024 and half as many as in 2015. In Iraq, deaths fell from 4,514 in 2016 to 5.',
 		caution: 'Deaths in the West rose 280% (to 57).',
 		changePeriod: '2024 → 2025',
-		sourceType: 'Research / NGO'
+		sourceType: 'Research / NGO',
+		source: [
+			{
+				label: 'Institute for Economics & Peace, Global Terrorism Index 2026',
+				url: 'https://www.visionofhumanity.org/maps/global-terrorism-index/'
+			},
+			{
+				label: 'IEP, Global Terrorism Index 2026 report (March 2026)',
+				url: 'https://www.visionofhumanity.org/resources/'
+			}
+		]
 	},
 	18: {
 		subject: 'Cerrado deforestation record low',
