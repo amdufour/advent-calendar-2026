@@ -137,7 +137,6 @@ function findLedges(scene) {
 
 // Village objects: footprint width and height in scene units
 const OBJECTS = {
-	fountain: { w: 24, h: 18 },
 	cart: { w: 30, h: 18 },
 	lamp: { w: 8, h: 32 },
 	gifts: { w: 16, h: 10 },
@@ -150,8 +149,7 @@ function furnishGaps(scene, rand) {
 		.sort((a, b) => b.x1 - b.x0 - (a.x1 - a.x0)); // widest first
 
 	// a shuffled bag so each kind of object turns up before any repeats.
-	// Fountains go in the middle of open squares, lamps by the doors and carts
-	// on the roads, so none of those are in the bag.
+	// Lamps go by the doors and carts on the roads, so neither is in the bag.
 	const kinds = ['xmas', 'gifts'];
 	let bag = [];
 	const used = {};
@@ -172,7 +170,6 @@ function furnishGaps(scene, rand) {
 	const lights = [];
 	// trees and lamps placed beside doors, keyed by day: { tree?: side, lamp?: side }
 	const doorDecor = {};
-	let fountains = 0;
 	for (const l of ledges) {
 		const W = l.x1 - l.x0;
 		const mid = (l.x0 + l.x1) / 2;
@@ -195,11 +192,10 @@ function furnishGaps(scene, rand) {
 		};
 
 		if (W >= 46 && l.head >= 24) {
-			// an open square: a centrepiece (the fountain first) set to the left, high in
-			// the square but tucked under the lights; a decorated tree on the right with
-			// the gifts at its foot; a tree and a lamp beside the doors onto the square
-			const centre = fountains === 0 && room(OBJECTS.fountain) ? 'fountain' : nextKind(room);
-			if (centre === 'fountain') fountains++;
+			// an open square: a centrepiece set to the left, high in the square but
+			// tucked under the lights; a decorated tree on the right with the gifts at
+			// its foot; a tree and a lamp beside the doors onto the square
+			const centre = nextKind(room);
 			if (centre) {
 				const o = OBJECTS[centre];
 				const x = Math.max(l.x0 + o.w / 2 + 3, mid - W * 0.22);

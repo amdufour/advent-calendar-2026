@@ -11,6 +11,7 @@
 	import TongueLamp from './eggs/TongueLamp.svelte';
 	import LightShow from './eggs/LightShow.svelte';
 	import ChristmasVacation from './eggs/ChristmasVacation.svelte';
+	import PolarExpress from './eggs/PolarExpress.svelte';
 	import Grinch from './eggs/Grinch.svelte';
 	import Gremlins from './eggs/Gremlins.svelte';
 	import Elf from './eggs/Elf.svelte';
@@ -38,7 +39,7 @@
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: car, tongue, lights, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
+		egg = null, // easter egg on this house: car, tongue, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
 		hovered = false,
 		hush = false, // a neighbour's egg is playing: this house's egg steps back
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
@@ -893,6 +894,11 @@
 				/>
 			{/if}
 
+			{#if egg === 'polar' && unlocked}
+				<!-- easter egg (The Polar Express): a kid in a dressing gown catches a golden
+				     ticket and a silver bell (the train and the cocoa are the village's) -->
+				<PolarExpress {cols} cy={floorsY.at(-1)} wh={win[1]} active={play} />
+			{/if}
 			{#if egg === 'pigeons' && unlocked}
 				<!-- easter egg (Home Alone 2): a woman scatters crumbs from the middle top
 				     window and pigeons flock in, onto the roof, the sills, her arm and her hat -->

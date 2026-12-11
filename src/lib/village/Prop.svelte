@@ -3,40 +3,18 @@
 <script>
 	// Small village objects for the gaps between houses. Origin is the centre of
 	// the object's footprint on the ground; y grows downward (so up is negative).
-	/** @type {{ prop: {kind: string, x: number, y: number, scale?: number}, snow?: number, lit?: boolean, pour?: boolean }} */
-	let { prop, snow = 0, lit = true, pour = false } = $props();
+	/** @type {{ prop: {kind: string, x: number, y: number, scale?: number}, snow?: number, lit?: boolean }} */
+	let { prop, snow = 0, lit = true } = $props();
 
 	// shadow half-widths per object
-	const SHADOW = { fountain: 14, cart: 0, lamp: 4, gifts: 9, xmas: 8 };
+	const SHADOW = { cart: 0, lamp: 4, gifts: 9, xmas: 8 };
 	const PALETTE = ['#21BDC2', '#F87575', '#FFB7C3', '#E6AA68', '#CACF85', '#D36135'];
 	// thickness of snow caps
 	const cap = $derived(0.6 + 2.4 * snow);
 </script>
 
 <g transform={`translate(${prop.x},${prop.y}) scale(${prop.scale ?? 1})`} aria-hidden="true">
-	{#if prop.kind === 'fountain'}
-		<!-- stone basin, central column and bowl; the water freezes as snow arrives -->
-		<path d="M-12,0V-7Q0,-10 12,-7V0Z" class="stone" />
-		<ellipse cx="0" cy="-7" rx="12" ry="2.6" class="stone-light" />
-		<ellipse cx="0" cy="-7" rx="9.5" ry="1.7" fill={snow > 0.6 && !pour ? '#e3eef4' : '#7fc4d6'} />
-		<rect x="-1.6" y="-15" width="3.2" height="8" class="stone" />
-		<ellipse cx="0" cy="-15" rx="4.5" ry="1.4" class="stone-light" />
-		{#if pour}
-			<!-- easter egg: water pouring (even when frozen) -->
-			<path
-				d="M0,-16V-23M0,-23Q-5,-26 -9,-8M0,-23Q5,-26 9,-8M0,-16Q-3,-19 -5,-8M0,-16Q3,-19 5,-8"
-				class="jet"
-			/>
-			<circle cx="-8" cy="-8.5" r="0.7" class="drop" />
-			<circle cx="8" cy="-8.5" r="0.7" class="drop d2" />
-		{:else if snow <= 0.6}
-			<path d="M0,-16Q-3,-21 -6,-9M0,-16Q3,-21 6,-9" class="spray" />
-		{/if}
-		{#if snow > 0}
-			<ellipse cx="0" cy={-7.8} rx="12" ry={cap * 0.6} class="snow" />
-			<ellipse cx="0" cy={-15.6} rx="4.5" ry={cap * 0.5} class="snow" />
-		{/if}
-	{:else if prop.kind === 'cart'}
+	{#if prop.kind === 'cart'}
 		<!-- wooden hand cart loaded with presents, parked on the road -->
 		<g transform={`scale(${prop.dir ?? 1},1)`}>
 			<g>
@@ -105,57 +83,9 @@
 </g>
 
 <style>
-	.stone {
-		fill: #646b73;
-	}
-	.stone-light {
-		fill: #8e959d;
-	}
 	.shadow {
 		fill: #000;
 		opacity: 0.25;
-	}
-	.jet {
-		fill: none;
-		stroke: #a9e2f0;
-		stroke-width: 1.1;
-		stroke-linecap: round;
-		stroke-dasharray: 2 1.6;
-		animation: flow 0.45s linear infinite;
-	}
-	.drop {
-		fill: #a9e2f0;
-		animation: splash 0.6s ease-out infinite;
-	}
-	.d2 {
-		animation-delay: 0.3s;
-	}
-	@keyframes flow {
-		to {
-			stroke-dashoffset: -3.6;
-		}
-	}
-	@keyframes splash {
-		from {
-			transform: translateY(0);
-			opacity: 1;
-		}
-		to {
-			transform: translateY(-3px);
-			opacity: 0;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.jet,
-		.drop {
-			animation: none;
-		}
-	}
-	.spray {
-		fill: none;
-		stroke: #9fd6e4;
-		stroke-width: 0.9;
-		opacity: 0.8;
 	}
 	.wood {
 		fill: #8a5a3a;

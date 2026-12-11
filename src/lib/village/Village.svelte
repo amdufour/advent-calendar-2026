@@ -29,6 +29,7 @@
 	import Wolf from './eggs/Wolf.svelte';
 	import Snowman from './eggs/Snowman.svelte';
 	import Saplings from './eggs/Saplings.svelte';
+	import Train from './eggs/Train.svelte';
 
 	// Easter eggs that live on a house: which house gets which
 	const HOUSE_EGGS = {
@@ -52,6 +53,7 @@
 		13: 'rudolph',
 		14: 'charliebrown',
 		16: 'edward',
+		18: 'polar',
 		22: 'pigeons'
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
@@ -73,7 +75,7 @@
 	const HUSHED_BY = { 10: 11 };
 	const KLAUS_DAY = 9; // hover → Márgu plays with the snowman (or comes to the window)
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
-	const FOUNTAIN_DAY = 18; // hover → the fountain pours
+	const POLAR_DAY = 18; // hover → the train passes along the bottom of the screen
 	const SAPLING_DAY = 24; // hover → saplings sprout along the forest
 
 	let width = $state(0);
@@ -159,9 +161,9 @@
 		].sort((a, b) => b.base - a.base || a.z - b.z)
 	);
 	// while a house plays its own easter egg it grows and comes to the front...
-	// (18's egg is the fountain in the square, 24's the saplings along the forest,
-	// and 21 has none yet, but they grow all the same)
-	const GROWS = new Set([FOUNTAIN_DAY, SAPLING_DAY, 21]);
+	// (24's egg is the saplings along the forest and 21 has none yet, but they grow
+	// all the same)
+	const GROWS = new Set([SAPLING_DAY, 21]);
 	const zoomDay = $derived(
 		hoverDay != null && (HOUSE_EGGS[hoverDay] || GROWS.has(hoverDay)) && plays(hoverDay)
 			? hoverDay
@@ -545,12 +547,7 @@
 					{#if p.kind === 'tree'}
 						<Tree tree={{ ...p, sx: p.x, sy: p.y }} {progress} />
 					{:else}
-						<Prop
-							prop={p}
-							{snow}
-							lit={p.day ? opened(p.day) : true}
-							pour={p.kind === 'fountain' && plays(FOUNTAIN_DAY)}
-						/>
+						<Prop prop={p} {snow} lit={p.day ? opened(p.day) : true} />
 					{/if}
 				{/each}
 
@@ -652,6 +649,8 @@
 					/>
 				{/if}
 				<Saplings xs={forest.saplings} active={plays(SAPLING_DAY)} />
+				<!-- The Polar Express: a train chugs along the bottom of the screen -->
+				<Train from={forest.from} to={forest.to} active={plays(POLAR_DAY)} />
 				{#if forest.bird}
 					<Bird x={forest.bird.x} y={forest.bird.y} away={forestHover === 'left'} />
 				{/if}
