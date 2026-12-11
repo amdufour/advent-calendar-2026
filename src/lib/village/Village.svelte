@@ -27,7 +27,6 @@
 	import { buildScenery } from './scenery.js';
 	import Bird from './eggs/Bird.svelte';
 	import Wolf from './eggs/Wolf.svelte';
-	import Santa from './eggs/Santa.svelte';
 	import Snowman from './eggs/Snowman.svelte';
 	import Saplings from './eggs/Saplings.svelte';
 
@@ -57,7 +56,7 @@
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
 	// only where it hides no window of a house behind in any layout, and clear of
-	// the roof eggs (Santa takes off from the middle of 24)
+	// the roof eggs
 	const CHIMNEYS = {
 		1: 0.7,
 		3: 0.3,
@@ -75,7 +74,6 @@
 	const KLAUS_DAY = 9; // hover → Márgu plays with the snowman (or comes to the window)
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const FOUNTAIN_DAY = 18; // hover → the fountain pours
-	const SANTA_DAY = 24; // hover → Santa takes off
 	const SAPLING_DAY = 24; // hover → saplings sprout along the forest
 
 	let width = $state(0);
@@ -154,12 +152,6 @@
 	// during the page-load intro)
 	const plays = (day) => hoverDay === day && opened(day) && awake(day);
 
-	// Santa takes off from the top of house 24 and flies up and to the right
-	const santa = $derived.by(() => {
-		const h = scene.houses.find((x) => x.d.day === SANTA_DAY);
-		return { x: h.sx + h.w / 2 + 6, y: h.sy - h.totalH - 10 };
-	});
-
 	const depthOrder = $derived(
 		[
 			...scene.houses.map((h) => ({ key: `h${h.d.day}`, base: h.base, z: h.z, house: h })),
@@ -167,8 +159,13 @@
 		].sort((a, b) => b.base - a.base || a.z - b.z)
 	);
 	// while a house plays its own easter egg it grows and comes to the front...
+	// (18's egg is the fountain in the square, 24's the saplings along the forest,
+	// and 21 has none yet, but they grow all the same)
+	const GROWS = new Set([FOUNTAIN_DAY, SAPLING_DAY, 21]);
 	const zoomDay = $derived(
-		hoverDay != null && HOUSE_EGGS[hoverDay] && plays(hoverDay) ? hoverDay : null
+		hoverDay != null && (HOUSE_EGGS[hoverDay] || GROWS.has(hoverDay)) && plays(hoverDay)
+			? hoverDay
+			: null
 	);
 	// it comes to the front at once, but only goes back once it has shrunk again (400ms)
 	/** @type {number | null} */
@@ -616,15 +613,6 @@
 						/>
 					{/if}
 				{/each}
-
-				<!-- easter eggs in the sky -->
-				<Santa
-					x={santa.x}
-					y={santa.y}
-					dx={scene.width * 0.9}
-					dy={-scene.height * 0.18}
-					active={plays(SANTA_DAY)}
-				/>
 			</svg>
 		</div>
 

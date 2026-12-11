@@ -10,6 +10,7 @@
 	import WetBandits from './eggs/WetBandits.svelte';
 	import TongueLamp from './eggs/TongueLamp.svelte';
 	import LightShow from './eggs/LightShow.svelte';
+	import ChristmasVacation from './eggs/ChristmasVacation.svelte';
 	import Grinch from './eggs/Grinch.svelte';
 	import Gremlins from './eggs/Gremlins.svelte';
 	import Elf from './eggs/Elf.svelte';
@@ -771,8 +772,19 @@
 			{/if}
 
 			{#if egg === 'lights'}
-				<!-- easter egg (Christmas Vacation): far too many lights -->
-				<LightShow strands={lightStrands} active={play && unlocked} />
+				<!-- easter egg (Christmas Vacation): far too many lights, once the dad gets
+				     his plugs to work; then a squirrel bursts out of the roof garland -->
+				<LightShow strands={lightStrands} active={play && unlocked} delay={3.45} />
+				{#if unlocked}
+					<ChristmasVacation
+						{w}
+						{cols}
+						cy={floorsY.at(-1)}
+						wh={win[1]}
+						roofAt={(x) => roofTopAt(x) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+						active={play}
+					/>
+				{/if}
 			{/if}
 
 			{#if (nope || nopePreview) && !openable}
@@ -1064,34 +1076,53 @@
 	.shutter {
 		fill: #3d3239;
 	}
-	/* the light-show house next door blows the fuses for a moment */
+	/* the light-show house next door blows the fuses: a few flickers, then a
+	   blackout of almost 3s before the lights come back */
 	.brownout .glass {
-		animation: brownout-glass 1.6s ease-in-out 1.1s;
+		animation: brownout-glass 3.6s ease-in-out 4.55s;
 	}
 	.brownout .spill {
-		animation: brownout-spill 1.6s ease-in-out 1.1s;
+		animation: brownout-spill 3.6s ease-in-out 4.55s;
 	}
 	@keyframes brownout-glass {
-		8%,
-		22%,
-		34%,
-		80% {
+		3.6%,
+		9.8%,
+		15.1%,
+		92% {
 			fill: #4a3f3a;
 		}
-		15%,
-		28% {
+		6.7%,
+		12.4% {
 			fill: #f9dcb3;
 		}
 	}
+	/* ...and the open houses go as dark as the ones not open yet */
+	.unlocked .paint.brownout {
+		animation: brownout-paint 3.6s ease-in-out 4.55s;
+	}
+	@keyframes brownout-paint {
+		0%,
+		6.7%,
+		12.4%,
+		100% {
+			filter: brightness(1.06);
+		}
+		3.6%,
+		9.8%,
+		15.1%,
+		92% {
+			filter: brightness(0.32) saturate(0.6);
+		}
+	}
 	@keyframes brownout-spill {
-		8%,
-		22%,
-		34%,
-		80% {
+		3.6%,
+		9.8%,
+		15.1%,
+		92% {
 			opacity: 0;
 		}
-		15%,
-		28% {
+		6.7%,
+		12.4% {
 			opacity: 1;
 		}
 	}
