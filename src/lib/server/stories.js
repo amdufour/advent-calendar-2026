@@ -330,13 +330,22 @@ export const STORIES = {
 		}
 	},
 	16: {
-		subject: "China's CO2 emissions falling",
-		headline: '−3.1% in Q3 2026, biggest drop since Covid',
+		subject: "China's CO2 emissions have stopped rising",
 		caution: 'Partly driven by the Hormuz oil shock, not only policy.',
-		changePeriod: 'Q3 2025 → Q3 2026',
+		changePeriod: '2024 peak → Sep 2026',
 		goal: 'Peak before 2030, neutrality by 2060',
 		sourceType: 'Research / NGO',
-		cluster: 'Emissions'
+		cluster: 'Emissions',
+		source: [
+			{
+				label: 'Carbon Brief, analysis by CREA: China’s quarterly CO2 emissions (Nov 2026)',
+				url: 'https://www.carbonbrief.org/wp-content/uploads/2026/11/chinas-quarterly-co2-8-2500x1516.png'
+			},
+			{
+				label: 'Ember, Yearly electricity data',
+				url: 'https://ember-energy.org/data/yearly-electricity-data/'
+			}
+		]
 	},
 	17: {
 		subject: 'Terrorism deaths lowest since 2007',

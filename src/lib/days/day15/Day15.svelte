@@ -389,9 +389,6 @@
 	.text p {
 		margin: 0;
 	}
-	.text .soft {
-		color: var(--ink-soft);
-	}
 	.classroom {
 		display: block;
 		width: 100%;

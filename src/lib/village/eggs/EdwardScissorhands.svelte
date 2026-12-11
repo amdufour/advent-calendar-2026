@@ -1,7 +1,7 @@
 <svelte:options namespace="svg" />
 
 <script>
-	// Edward Scissorhands (house 16, pointed roof), kept subtle: a generic figure and
+	// Edward Scissorhands (house 16, flat roof), kept subtle: a generic figure and
 	// the telling props, not the film's look. On hover: a pale figure in black, spiky
 	// hair, blades for hands, stands on the roof by a block of ice and carves it into
 	// an angel; the shavings drift down over the house as snow, and a girl leans out
