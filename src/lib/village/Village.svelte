@@ -36,7 +36,7 @@
 		11: 'simpsons',
 		6: 'santaclause',
 		3: 'car',
-		19: 'tongue',
+		19: 'nutcracker',
 		17: 'lights',
 		23: 'festivus',
 		20: 'grinch',

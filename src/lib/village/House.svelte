@@ -8,7 +8,7 @@
 	import NotYet from './eggs/NotYet.svelte';
 	import PizzaCar from './eggs/PizzaCar.svelte';
 	import WetBandits from './eggs/WetBandits.svelte';
-	import TongueLamp from './eggs/TongueLamp.svelte';
+	import Nutcracker from './eggs/Nutcracker.svelte';
 	import LightShow from './eggs/LightShow.svelte';
 	import ChristmasVacation from './eggs/ChristmasVacation.svelte';
 	import PolarExpress from './eggs/PolarExpress.svelte';
@@ -39,7 +39,7 @@
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: car, tongue, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
+		egg = null, // easter egg on this house: car, nutcracker, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
 		hovered = false,
 		hush = false, // a neighbour's egg is playing: this house's egg steps back
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
@@ -194,12 +194,6 @@
 		];
 		return taken.includes(1) && !taken.includes(-1) ? -1 : 1;
 	});
-
-	// Easter egg (A Christmas Story): the lamp post the kid licks. The door's own
-	// lamp if it has one, otherwise one of our own on the free side.
-	const tongueLamp = $derived(
-		decor.lamp ? { x: w / 2 + decor.lamp, own: false } : { x: w / 2 + freeSide * 24, own: true }
-	);
 
 	// Easter egg (Seinfeld): the Festivus pole goes on a free side of the door
 	// that isn't hidden behind the houses in front
@@ -715,17 +709,6 @@
 						><PizzaCar active={play && unlocked} {snow} /></g
 					>
 				{/if}
-				{#if egg === 'tongue'}
-					<!-- easter egg (A Christmas Story): a tongue stuck to the frozen lamp post -->
-					<g transform={`translate(${tongueLamp.x},0)`}>
-						<TongueLamp
-							active={play && unlocked}
-							lamp={tongueLamp.own}
-							flip={tongueLamp.x > w / 2}
-							{snow}
-						/>
-					</g>
-				{/if}
 				{#if egg === 'nightmare'}
 					<!-- easter egg (The Nightmare Before Christmas): a spooky present and a ghost dog -->
 					<Nightmare
@@ -927,6 +910,17 @@
 				/>
 			{/if}
 
+			{#if egg === 'nutcracker' && unlocked}
+				<!-- easter egg (The Nutcracker): a soldier and a mouse king duel on the roof -->
+				<Nutcracker
+					{w}
+					roof={roofTopAt(w / 2) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					{cols}
+					cy={floorsY.at(-1)}
+					wh={win[1]}
+					active={play}
+				/>
+			{/if}
 			{#if egg === 'charliebrown' && unlocked}
 				<!-- easter egg (A Charlie Brown Christmas): the little tree on the roof, the
 				     one red ball, the blanket, and the dance -->
