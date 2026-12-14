@@ -366,11 +366,15 @@ export const STORIES = {
 		]
 	},
 	18: {
-		subject: 'Cerrado deforestation record low',
-		headline: '>20% drop to a record low',
+		subject: 'Cerrado clearing falls to a record low',
+		headline: 'Deforestation of the Brazilian Cerrado region fell to a record low in 2026',
 		changePeriod: '1 year (Aug → Jul)',
 		sourceType: 'Government',
-		cluster: 'Forests'
+		cluster: 'Forests',
+		source: {
+			label: 'INPE, PRODES Cerrado, via TerraBrasilis (December 2026)',
+			url: 'https://terrabrasilis.dpi.inpe.br/app/dashboard/deforestation/biomes/cerrado/increments'
+		}
 	},
 	19: {
 		subject: 'HPV vaccine expanding',

@@ -19,5 +19,6 @@ export const DAYS = {
 	14: () => import('./day14/Day14.svelte'),
 	15: () => import('./day15/Day15.svelte'),
 	16: () => import('./day16/Day16.svelte'),
-	17: () => import('./day17/Day17.svelte')
+	17: () => import('./day17/Day17.svelte'),
+	18: () => import('./day18/Day18.svelte')
 };
