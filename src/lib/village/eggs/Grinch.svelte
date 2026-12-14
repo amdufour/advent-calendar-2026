@@ -8,34 +8,46 @@
 	// win = the window's outline (same origin), ww = window width.
 	let { active = false, side = 1, win = '', ww = 12 } = $props();
 	const uid = $props.id();
-	// presents start beyond the open shutter; the hand grabs each at x - 1
+	const S = 1.5; // the hand and the presents are drawn bigger than life, to be seen
+	// presents start beyond the open shutter, side by side; the hand grabs each at x - S
 	const x0 = $derived(ww + 4);
-	const GIFTS = $derived([
-		{ x: x0 + 2.6, w: 5.2, h: 4.6, fill: '#F87575', ribbon: '#ffd166' },
-		{ x: x0 + 8.4, w: 4.4, h: 6, fill: '#FFB7C3', ribbon: '#fffbf3' },
-		{ x: x0 + 14, w: 5, h: 4, fill: '#E6AA68', ribbon: '#D36135' }
-	]);
-	const START = $derived(-ww / 2 - 6); // where the hand waits, inside the room
+	const GIFTS = $derived.by(() => {
+		let at = x0;
+		return [
+			{ w: 5.2, h: 4.6, fill: '#F87575', ribbon: '#ffd166' },
+			{ w: 4.4, h: 6, fill: '#FFB7C3', ribbon: '#fffbf3' },
+			{ w: 5, h: 4, fill: '#E6AA68', ribbon: '#D36135' }
+		].map((g) => {
+			const gift = { ...g, w: g.w * S, h: g.h * S, x: at + (g.w * S) / 2 };
+			at += g.w * S + 0.8;
+			return gift;
+		});
+	});
+	const ledge = $derived(GIFTS.at(-1).x + GIFTS.at(-1).w / 2 + 2);
+	const START = $derived(-ww / 2 - 6 * S); // where the hand waits, inside the room
 </script>
 
 <g transform={`scale(${side},1)`} class:active aria-hidden="true">
 	<clipPath id={`out-${uid}`}>
-		<rect x={-ww / 2} y="-30" width="80" height="31" />
+		<rect x={-ww / 2} y="-30" width={ledge + ww / 2 + 2} height="31" />
 	</clipPath>
 	<!-- the stone ledge the presents stand on -->
-	<rect x={-ww / 2 - 1.5} y="0" width={x0 + 19 + ww / 2} height="1.8" rx="0.5" class="ledge" />
+	<rect x={-ww / 2 - 1.5} y="0" width={ledge + ww / 2} height="1.8" rx="0.5" class="ledge" />
 	<!-- the room goes dark while the arm is out -->
 	<path d={win} class="dark" />
 	<g clip-path={`url(#out-${uid})`}>
 		{#each GIFTS as g, i (i)}
-			<g class="gift" style:--g={g.x - 1 - START} style:--d={`${0.35 + i * 1.05}s`}>
+			<g class="gift" style:--g={g.x - S - START} style:--d={`${0.35 + i * 1.05}s`}>
 				<rect x={g.x - g.w / 2} y={-g.h} width={g.w} height={g.h} fill={g.fill} />
-				<rect x={g.x - 0.5} y={-g.h} width="1" height={g.h} fill={g.ribbon} />
-				<path d={`M${g.x},${-g.h}l-1.8,-1.4v1.4ZM${g.x},${-g.h}l1.8,-1.4v1.4Z`} fill={g.ribbon} />
+				<rect x={g.x - 0.5 * S} y={-g.h} width={S} height={g.h} fill={g.ribbon} />
+				<path
+					d={`M${g.x},${-g.h}l${-1.8 * S},${-1.4 * S}v${1.4 * S}ZM${g.x},${-g.h}l${1.8 * S},${-1.4 * S}v${1.4 * S}Z`}
+					fill={g.ribbon}
+				/>
 			</g>
 			<!-- the arm: hand at x = START, furry forearm trailing back into the room -->
-			<g class="arm" style:--g={g.x - 1 - START} style:--d={`${0.35 + i * 1.05}s`}>
-				<g transform={`translate(${START},0)`}>
+			<g class="arm" style:--g={g.x - S - START} style:--d={`${0.35 + i * 1.05}s`}>
+				<g transform={`translate(${START},0) scale(${S})`}>
 					<path d="M-60,-7.4H-3.4L-2.6,-6L-3.4,-4.2H-60Z" class="fur" />
 					<path
 						d="M-58,-7.4l1.4,-1l1.2,1l1.4,-1.1l1.2,1.1l1.4,-1l1.2,1l1.4,-1.1l1.2,1.1l1.4,-1l1.2,1l1.4,-1.1l1.2,1.1l1.4,-1l1.2,1l1.4,-1.1l1.2,1.1l1.4,-1l1.2,1l1.4,-1.1l1.2,1.1l1.4,-1l1.2,1l1.4,-1.1l1.2,1.1l1.4,-1l1.2,1l1.4,-1l1.2,1l1.4,-1l1.2,1l1.4,-1l1.2,1l1.4,-1l1.2,1l1.4,-1l1.2,1l1.4,-1l1.2,1Z"
