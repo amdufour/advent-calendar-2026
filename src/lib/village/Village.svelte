@@ -28,7 +28,6 @@
 	import Bird from './eggs/Bird.svelte';
 	import Wolf from './eggs/Wolf.svelte';
 	import Snowman from './eggs/Snowman.svelte';
-	import Saplings from './eggs/Saplings.svelte';
 	import Train from './eggs/Train.svelte';
 
 	// Easter eggs that live on a house: which house gets which
@@ -55,7 +54,8 @@
 		16: 'edward',
 		18: 'polar',
 		21: 'poppins',
-		22: 'pigeons'
+		22: 'pigeons',
+		24: 'miracle'
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
 	// only where it hides no window of a house behind in any layout, and clear of
@@ -77,7 +77,7 @@
 	const KLAUS_DAY = 9; // hover → Márgu plays with the snowman (or comes to the window)
 	const LIGHTS_DAY = 17; // hover → the house lights up and the neighbours' windows flicker
 	const POLAR_DAY = 18; // hover → the train passes along the bottom of the screen
-	const SAPLING_DAY = 24; // hover → saplings sprout along the forest
+	const FINALE_DAY = 24; // hover → the finale: a wave of light up the village, then the closing words
 
 	let width = $state(0);
 	/** @type {Date | null} — set on the client so SSR and visitor timezone never disagree */
@@ -173,13 +173,34 @@
 		].sort((a, b) => b.base - a.base || a.z - b.z)
 	);
 	// while a house plays its own easter egg it grows and comes to the front...
-	// (24's egg is the saplings along the forest, but it grows all the same)
-	const GROWS = new Set([SAPLING_DAY]);
 	const zoomDay = $derived(
-		hoverDay != null && (HOUSE_EGGS[hoverDay] || GROWS.has(hoverDay)) && plays(hoverDay)
-			? hoverDay
-			: null
+		hoverDay != null && HOUSE_EGGS[hoverDay] && plays(hoverDay) ? hoverDay : null
 	);
+	// the finale (house 24): once the star has formed, a wave of light runs up the
+	// hill, the bottom row first (seconds after the hover starts)
+	const finale = $derived(plays(FINALE_DAY));
+	// ...the page around the village fades out with it (styles in app.css)
+	$effect(() => {
+		document.body.classList.toggle('finale-on', finale);
+		return () => document.body.classList.remove('finale-on');
+	});
+	const finaleAt = $derived.by(() => {
+		const ys = scene.houses.map((h) => h.sy);
+		const [lo, hi] = [Math.min(...ys), Math.max(...ys)];
+		return Object.fromEntries(
+			scene.houses.map((h) => [h.d.day, 6.5 + (1.8 * (hi - h.sy)) / (hi - lo || 1)])
+		);
+	});
+	// the star shines on the side of house 24 with more open sky
+	const finaleSide = $derived.by(() => {
+		const h = scene.houses.find((d) => d.d.day === FINALE_DAY);
+		return h.sx + h.w / 2 < scene.width / 2 ? 1 : -1;
+	});
+	// the closing words are centred over the hill (% of the stage's width)
+	const hillMid = $derived.by(() => {
+		const xs = scene.houses.flatMap((h) => [h.sx, h.sx + h.w]);
+		return ((Math.min(...xs) + Math.max(...xs)) / 2 / scene.width) * 100;
+	});
 	// it comes to the front at once, but only goes back once it has shrunk again (400ms)
 	/** @type {number | null} */
 	let frontDay = $state(null);
@@ -285,17 +306,7 @@
 		const wolfX = room > 50 && wolfAt <= linkEdge && wolfAt + 22 <= to ? wolfAt : null;
 		// snowman: in front of the right-hand trees, close to the houses
 		const snowmanX = to - rowR > 60 ? rowR + 28 : null;
-		// saplings: a row along the ground on both sides, from the houses outwards
-		const saplings = [];
-		for (let x = rowL - 10; x > from + 6; x -= 22) saplings.push(x);
-		for (let x = rowR + 10; x < to - 6; x += 22)
-			if (snowmanX == null || Math.abs(x - snowmanX) > 22) saplings.push(x);
-		saplings.sort(
-			(a, b) =>
-				Math.min(Math.abs(a - rowL), Math.abs(a - rowR)) -
-				Math.min(Math.abs(b - rowL), Math.abs(b - rowR))
-		);
-		return { from, wu, trees, rowL, rowR, to, bird, wolfX, snowmanX, saplings };
+		return { from, wu, trees, rowL, rowR, to, bird, wolfX, snowmanX };
 	});
 	// On hover over the right-hand trees, those near the wolf part to let it through.
 	// Only the front trees are drawn over the wolf. The two nearest on each side part
@@ -454,6 +465,7 @@
 			style:--aspect={scene.width / scene.height}
 			class:fit={profile !== 'phone'}
 			class:waking={intro}
+			class:finale
 			style:--lamps-at={`${lampsAt}ms`}
 		>
 			<svg
@@ -601,6 +613,8 @@
 							zoom={zoomDay === h.d.day}
 							front={frontDay === h.d.day}
 							brownout={plays(LIGHTS_DAY) && h.d.day !== LIGHTS_DAY}
+							finaleAt={finale ? finaleAt[h.d.day] : null}
+							{finaleSide}
 							shoe={h.d.day === 6}
 							nopePreview={nopeDay === h.d.day}
 							covered={coveredFor(h.d.day)}
@@ -623,6 +637,14 @@
 					{/if}
 				{/each}
 			</svg>
+
+			<!-- the finale's closing words, over the hill -->
+			<div class="words" class:on={finale} style:--mid={`${hillMid}%`} aria-hidden="true">
+				<div class="inner">
+					<p class="merry">Merry Christmas</p>
+					<p class="next">see you next year</p>
+				</div>
+			</div>
 		</div>
 
 		{#if stageW && viewportW}
@@ -660,7 +682,6 @@
 						margu={plays(KLAUS_DAY)}
 					/>
 				{/if}
-				<Saplings xs={forest.saplings} active={plays(SAPLING_DAY)} />
 				<!-- The Polar Express: a train chugs along the bottom of the screen -->
 				<Train from={forest.from} to={forest.to} active={plays(POLAR_DAY)} />
 				{#if forest.bird}
@@ -756,6 +777,104 @@
 	}
 	.shift {
 		transition: transform 600ms ease;
+	}
+	/* the finale (house 24): the string lights go out with the houses, then come
+	   back twinkling once the wave of light has passed... */
+	.finale :global(.glowing) {
+		animation:
+			lights-off 0.5s ease-in 5.6s forwards,
+			twinkle 0.5s ease-in-out 8.2s infinite alternate;
+	}
+	@keyframes lights-off {
+		to {
+			opacity: 0.1;
+		}
+	}
+	@keyframes twinkle {
+		from {
+			opacity: 1;
+		}
+		to {
+			opacity: 0.45;
+		}
+	}
+	/* ...and the closing words rise in, large, over the hill */
+	.words {
+		position: absolute;
+		left: var(--mid);
+		width: 0;
+		top: 34%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		white-space: nowrap;
+		text-align: center;
+		pointer-events: none;
+		opacity: 0;
+		color: #ffe9a8;
+		font-family: var(--font-body);
+		text-shadow:
+			0 2px 4px rgba(14, 18, 36, 0.9),
+			0 0 18px rgba(14, 18, 36, 0.8),
+			0 0 30px rgba(255, 209, 102, 0.45);
+	}
+	/* a soft dark night-sky plate behind the words, so they read over the lit houses */
+	.words .inner {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.words .inner::before {
+		content: '';
+		position: absolute;
+		inset: -0.6em -1.4em;
+		z-index: -1;
+		background: radial-gradient(
+			closest-side,
+			rgba(12, 16, 34, 0.88),
+			rgba(12, 16, 34, 0.7) 55%,
+			rgba(12, 16, 34, 0)
+		);
+		filter: blur(6px);
+	}
+	.words p {
+		margin: 0;
+		line-height: 1.05;
+	}
+	.merry {
+		font-family: var(--font-script);
+		font-style: italic;
+		font-weight: 400;
+		font-size: clamp(2.6rem, 9.5vw, 6.5rem);
+		line-height: 1.2;
+	}
+	.words .next {
+		margin-top: 0.1em;
+		font-size: clamp(1.5rem, 3.8vw, 2.6rem);
+		font-weight: 300;
+	}
+	.words.on {
+		animation: words 1.4s ease-out 8.6s forwards;
+	}
+	@keyframes words {
+		from {
+			opacity: 0;
+			transform: translateY(16px) scale(0.96);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.finale :global(.glowing) {
+			animation: none;
+		}
+		.words.on {
+			animation: none;
+			opacity: 1;
+		}
 	}
 	/* page-load intro: lamps, string lights and decorated trees flicker on */
 	.waking :global(.glowing) {

@@ -10,6 +10,7 @@
 	import WetBandits from './eggs/WetBandits.svelte';
 	import Nutcracker from './eggs/Nutcracker.svelte';
 	import MaryPoppins from './eggs/MaryPoppins.svelte';
+	import MiracleOn34th from './eggs/MiracleOn34th.svelte';
 	import LightShow from './eggs/LightShow.svelte';
 	import ChristmasVacation from './eggs/ChristmasVacation.svelte';
 	import PolarExpress from './eggs/PolarExpress.svelte';
@@ -34,14 +35,14 @@
 	import CharlieBrown from './eggs/CharlieBrown.svelte';
 	import ElfBuddy from './eggs/ElfBuddy.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, poleAt?: number | null, egg?: string | null, hovered?: boolean, hush?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, poleAt?: number | null, egg?: string | null, hovered?: boolean, hush?: boolean, awake?: boolean, zoom?: boolean, front?: boolean,brownout?: boolean, finaleAt?: number | null, finaleSide?: number, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
 		decor = {},
 		roofTree = null,
 		poleAt = 0.5, // the Festivus pole on the roof, at this fraction of the width
-		egg = null, // easter egg on this house: car, nutcracker, poppins, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
+		egg = null, // easter egg on this house: car, nutcracker, poppins, miracle, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
 		hovered = false,
 		hush = false, // a neighbour's egg is playing: this house's egg steps back
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
@@ -53,6 +54,8 @@
 		covered = () => false, // is a scene point hidden behind a house in front?
 		nopeUp = false, // "Not yet!" lady at the first upper floor window instead
 		brownout = false, // the light-show house next door is draining the power: windows flicker
+		finaleAt = null, // the finale on house 24: this house lights up brighter after this many seconds
+		finaleSide = 1, // ...and which side of house 24 its star shines
 		subject = undefined, // the door's subject, once released (sent by the server)
 		unlocked, // looks open (at the date shown)
 		wake = null, // page-load intro: ms before this house's ground floor lights up
@@ -523,7 +526,12 @@
 	>
 		<g class="body" class:zoom={grown} style:transform-origin={`${house.w / 2}px 0px`}>
 			<!-- darkened until the house opens; the number plaque stays readable -->
-			<g class="paint" class:brownout>
+			<g
+				class="paint"
+				class:brownout
+				class:finale={finaleAt != null}
+				style:--fin={finaleAt != null ? `${finaleAt}s` : null}
+			>
 				{#if chimney}
 					<!-- a brick chimney: the roof covers its foot -->
 					{@const c = chimney}
@@ -930,6 +938,18 @@
 					active={play}
 				/>
 			{/if}
+			{#if egg === 'miracle' && unlocked}
+				<!-- easter egg (Miracle on 34th Street): the finale, letters to Santa become a star -->
+				<MiracleOn34th
+					{w}
+					peak={roofTopAt(w / 2) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					{cols}
+					{floorsY}
+					wh={win[1]}
+					side={finaleSide}
+					active={play}
+				/>
+			{/if}
 			{#if egg === 'charliebrown' && unlocked}
 				<!-- easter egg (A Charlie Brown Christmas): the little tree on the roof, the
 				     one red ball, the blanket, and the dance -->
@@ -1121,6 +1141,80 @@
 		15.1%,
 		92% {
 			filter: brightness(0.32) saturate(0.6);
+		}
+	}
+	/* the finale (house 24): as the last letters reach the star the whole
+	   village goes dark, back to its not-yet-open look; then a wave of light runs
+	   up the hill, each open house flaring bright and settling, windows blazing */
+	.unlocked .paint.finale {
+		animation:
+			finale-dark 0.5s ease-in 5.6s forwards,
+			finale-paint 1.4s ease-out var(--fin) forwards;
+	}
+	@keyframes finale-dark {
+		from {
+			filter: brightness(1.06);
+		}
+		to {
+			filter: brightness(0.32) saturate(0.6);
+		}
+	}
+	@keyframes finale-paint {
+		0% {
+			filter: brightness(0.32) saturate(0.6);
+		}
+		30% {
+			filter: brightness(1.7) saturate(1.35);
+		}
+		100% {
+			filter: brightness(1.2) saturate(1.12);
+		}
+	}
+	.finale .glass {
+		animation:
+			finale-glass-off 0.5s ease-in 5.6s forwards,
+			finale-glass 1.4s ease-out var(--fin) forwards;
+	}
+	@keyframes finale-glass-off {
+		to {
+			fill: #4a3f3a;
+		}
+	}
+	@keyframes finale-glass {
+		0% {
+			fill: #4a3f3a;
+		}
+		30% {
+			fill: #fffbe8;
+		}
+		100% {
+			fill: #ffe9a8;
+		}
+	}
+	.finale .spill {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation:
+			finale-spill-off 0.5s ease-in 5.6s forwards,
+			finale-spill 1.4s ease-out var(--fin) forwards;
+	}
+	@keyframes finale-spill-off {
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes finale-spill {
+		0% {
+			opacity: 0;
+			transform: scale(0.6);
+		}
+		30% {
+			opacity: 1;
+			transform: scale(1.8);
+		}
+		100% {
+			opacity: 1;
+			transform: scale(1.35);
 		}
 	}
 	@keyframes brownout-spill {

@@ -98,7 +98,7 @@
 	<!-- bottom-right corner, over the village's ground; on phones the date slider is fixed
 	     at the bottom of the screen, so the link sits in the flow below the village instead -->
 	<footer
-		class="relative z-10 px-6 pt-6 pb-6 text-center font-secondary text-sm text-[#f3efe6] min-[641px]:absolute min-[641px]:right-3 min-[641px]:bottom-3 min-[641px]:p-0"
+		class="ai-corner relative z-10 px-6 pt-6 pb-6 text-center font-secondary text-sm text-[#f3efe6] min-[641px]:absolute min-[641px]:right-3 min-[641px]:bottom-3 min-[641px]:p-0"
 	>
 		<span
 			class="inline-block rounded-full border border-[#f3efe6]/15 bg-[#0f1f38]/70 px-2.5 py-1 backdrop-blur-sm"
