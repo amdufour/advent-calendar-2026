@@ -377,12 +377,27 @@ export const STORIES = {
 		}
 	},
 	19: {
-		subject: 'HPV vaccine expanding',
-		headline: '15 countries introduced HPV vaccine in 2025, incl. China',
+		subject: 'Gavi beats its goal for the HPV vaccine',
+		headline:
+			'By the end of 2025, Gavi had helped vaccinate 95 million girls against HPV, the main cause of cervical cancer: 7 times as many as in 2022, and past its goal of 86 million.',
 		caution: 'Only ~1/3 of eligible girls got a dose in 2025.',
-		changePeriod: '2025',
+		changePeriod: 'End 2022 → end 2025',
 		goal: '90% of girls vaccinated by age 15 by 2030 (WHO)',
-		sourceType: 'UN / intergovernmental'
+		sourceType: 'UN / intergovernmental',
+		source: [
+			{
+				label: 'Gavi, press release, 15 July 2026',
+				url: 'https://www.gavi.org/news/media-room/strong-progress-lower-income-countries-underscores-need-sustained-investment'
+			},
+			{
+				label: 'Gavi, HPV programme page',
+				url: 'https://www.gavi.org/programmes-and-impact/types-support/vaccine-support/hpv'
+			},
+			{
+				label: 'Gavi Board paper, HPV revitalisation update (October 2024)',
+				url: 'https://www.gavi.org/news/document-library/03b-annex-b-hpv-revitalisation-update-pdf'
+			}
+		]
 	},
 	20: {
 		subject: 'China and India fossil power falls',
