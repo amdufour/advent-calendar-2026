@@ -1,0 +1,9 @@
+﻿Item,Detail
+Data,"Ember, Yearly electricity data (global), release_generation_yearly_global.csv, supplied by user; covers 1985–2025."
+Link,https://ember-energy.org/data/yearly-electricity-data/
+Explorer,https://ember-energy.org/data/electricity-data-explorer/
+Selection,"Top 10 countries by fossil electricity generation (TWh) in 2000, plus World."
+Definitions,"Fossil = coal + gas + other fossil. Renewables = hydro + wind + solar + bioenergy + other renewables. Clean = renewables + nuclear. Shares are of total generation; the nine sources add to 100%."
+Caveats,"Electricity only, not total energy use. 2025 Ember data are preliminary and cover fewer countries; all ten here are included. Germany closed its last reactors in 2023."
+Licence,"Ember data are published under CC BY 4.0; credit Ember."
+Suggested credit,"Data: Ember, Yearly electricity data (2026)"

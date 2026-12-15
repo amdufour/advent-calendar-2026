@@ -400,12 +400,17 @@ export const STORIES = {
 		]
 	},
 	20: {
-		subject: 'China and India fossil power falls',
-		headline: 'Fossil generation: China −0.9%, India −3.3% (2025)',
-		caution: 'First fall this century outside 2020.',
-		changePeriod: '2024 → 2025 (India; China −0.9%)',
+		subject: 'The biggest fossil power users turn to cleaner sources',
+		headline:
+			'9 of the 10 countries that made the most electricity from fossil fuels in 2000 use cleaner sources today.',
+		caution: 'Fossil generation still grew 86% worldwide since 2000, mostly in China and India.',
+		changePeriod: '2000 → 2025',
 		sourceType: 'Research / NGO',
-		cluster: 'Emissions'
+		cluster: 'Emissions',
+		source: {
+			label: 'Ember, Yearly electricity data (2026)',
+			url: 'https://ember-energy.org/data/yearly-electricity-data/'
+		}
 	},
 	21: {
 		subject: 'Tuberculosis deaths down',
