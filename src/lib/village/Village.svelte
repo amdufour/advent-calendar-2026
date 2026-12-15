@@ -115,6 +115,17 @@
 		const h24 = scene.houses.find((h) => h.d.day === 24);
 		return h24.sx + h24.w / 2 < h23.sx + h23.w / 2 ? 0.82 : 0.18;
 	});
+	// the Festivus pole on house 23's roof: in the gap between the tree and house 24
+	const poleAt = $derived.by(() => {
+		const h23 = scene.houses.find((h) => h.d.day === 23);
+		const h24 = scene.houses.find((h) => h.d.day === 24);
+		const TREE = 10; // the tree's half-width
+		const [a, b] =
+			roofTreeAt < 0.5
+				? [h23.w * roofTreeAt + TREE, h24.sx - h23.sx]
+				: [h24.sx + h24.w - h23.sx, h23.w * roofTreeAt - TREE];
+		return (a + b) / 2 / h23.w;
+	});
 
 	// has the door for this day opened yet?
 	const opened = (day) => (today ? isUnlocked(DOORS[day - 1], today) : false);
@@ -582,6 +593,7 @@
 							{snow}
 							decor={scenery.doorDecor[h.d.day]}
 							roofTree={h.d.day === 23 ? roofTreeAt : null}
+							poleAt={h.d.day === 23 ? poleAt : null}
 							egg={HOUSE_EGGS[h.d.day] ?? null}
 							hovered={hoverDay === h.d.day}
 							hush={HUSHED_BY[h.d.day] != null && zoomDay === HUSHED_BY[h.d.day]}

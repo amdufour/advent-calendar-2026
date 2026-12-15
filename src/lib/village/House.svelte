@@ -34,12 +34,13 @@
 	import CharlieBrown from './eggs/CharlieBrown.svelte';
 	import ElfBuddy from './eggs/ElfBuddy.svelte';
 
-	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, egg?: string | null, hovered?: boolean, hush?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
+	/** @type {{ house: any, snow?: number, decor?: {tree?: number, lamp?: number}, roofTree?: number | null, poleAt?: number | null, egg?: string | null, hovered?: boolean, hush?: boolean, awake?: boolean, zoom?: boolean, front?: boolean, brownout?: boolean, onhover?: (day: number | null) => void, shoe?: boolean, nopePreview?: boolean, covered?: (x: number, y: number) => boolean, nopeUp?: boolean, subject?: string, unlocked: boolean, openable?: boolean, wake?: number | null, floorStep?: number, wreathAt?: number | null, bounceAt?: number | null, chimneyAt?: number | null, marguHere?: boolean, today: boolean, href: string }} */
 	let {
 		house,
 		snow = 0,
 		decor = {},
 		roofTree = null,
+		poleAt = 0.5, // the Festivus pole on the roof, at this fraction of the width
 		egg = null, // easter egg on this house: car, nutcracker, poppins, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
 		hovered = false,
 		hush = false, // a neighbour's egg is playing: this house's egg steps back
@@ -194,15 +195,6 @@
 			Math.sign(decor.lamp ?? 0)
 		];
 		return taken.includes(1) && !taken.includes(-1) ? -1 : 1;
-	});
-
-	// Easter egg (Seinfeld): the Festivus pole goes on a free side of the door
-	// that isn't hidden behind the houses in front
-	const festivusPole = $derived.by(() => {
-		if (egg !== 'festivus') return 0;
-		const hidden = (x) => [-6, -16, -26].filter((y) => covered(house.sx + x, house.sy + y)).length;
-		const [a, b] = [w / 2 + freeSide * 14, w / 2 - freeSide * 14];
-		return hidden(b) < hidden(a) ? b : a;
 	});
 
 	// Easter egg (Christmas Vacation): strands of bulbs all over the house
@@ -617,8 +609,12 @@
 				{#if egg === 'festivus'}
 					<!-- easter egg (Seinfeld): a Festivus pole and the Airing of Grievances -->
 					<Festivus
-						pole={festivusPole}
+						pole={{
+							x: w * (poleAt ?? 0.5),
+							y: roofTopAt(w * (poleAt ?? 0.5)) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)
+						}}
 						win={{ cx: cols[Math.floor(perFloor / 2)], cy: floorsY[0], ww: win[0], wh: win[1] }}
+						son={cols.at(-1)}
 						active={play && unlocked}
 					/>
 				{/if}
