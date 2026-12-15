@@ -9,6 +9,7 @@
 	import PizzaCar from './eggs/PizzaCar.svelte';
 	import WetBandits from './eggs/WetBandits.svelte';
 	import Nutcracker from './eggs/Nutcracker.svelte';
+	import MaryPoppins from './eggs/MaryPoppins.svelte';
 	import LightShow from './eggs/LightShow.svelte';
 	import ChristmasVacation from './eggs/ChristmasVacation.svelte';
 	import PolarExpress from './eggs/PolarExpress.svelte';
@@ -39,7 +40,7 @@
 		snow = 0,
 		decor = {},
 		roofTree = null,
-		egg = null, // easter egg on this house: car, nutcracker, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
+		egg = null, // easter egg on this house: car, nutcracker, poppins, lights, polar, grinch, gremlins, elf, festivus, nightmare, diehard, love, bean, friends, santaclause, klaus, garfield, simpsons
 		hovered = false,
 		hush = false, // a neighbour's egg is playing: this house's egg steps back
 		awake = true, // false while the page-load intro hasn't lit this house yet: its egg waits
@@ -915,6 +916,18 @@
 				<Nutcracker
 					{w}
 					roof={roofTopAt(w / 2) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					{cols}
+					cy={floorsY.at(-1)}
+					wh={win[1]}
+					active={play}
+				/>
+			{/if}
+			{#if egg === 'poppins' && unlocked && chimney}
+				<!-- easter egg (Mary Poppins): sweeps dance on the roof, she floats down -->
+				<MaryPoppins
+					{w}
+					roof={roofTopAt(w / 2) - (houseSnow > 0 ? 1 + 3 * houseSnow : 0)}
+					{chimney}
 					{cols}
 					cy={floorsY.at(-1)}
 					wh={win[1]}

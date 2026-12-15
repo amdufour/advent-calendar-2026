@@ -54,6 +54,7 @@
 		14: 'charliebrown',
 		16: 'edward',
 		18: 'polar',
+		21: 'poppins',
 		22: 'pigeons'
 	};
 	// houses with a brick chimney on the roof, at this fraction of the width:
@@ -161,9 +162,8 @@
 		].sort((a, b) => b.base - a.base || a.z - b.z)
 	);
 	// while a house plays its own easter egg it grows and comes to the front...
-	// (24's egg is the saplings along the forest and 21 has none yet, but they grow
-	// all the same)
-	const GROWS = new Set([SAPLING_DAY, 21]);
+	// (24's egg is the saplings along the forest, but it grows all the same)
+	const GROWS = new Set([SAPLING_DAY]);
 	const zoomDay = $derived(
 		hoverDay != null && (HOUSE_EGGS[hoverDay] || GROWS.has(hoverDay)) && plays(hoverDay)
 			? hoverDay
