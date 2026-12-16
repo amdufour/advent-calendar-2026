@@ -421,12 +421,17 @@ export const STORIES = {
 		sourceType: 'UN / intergovernmental'
 	},
 	22: {
-		subject: 'Battery storage record',
-		headline: 'Record 108 GW of battery storage added globally in 2025, up ~40% from 2024 (IEA)',
+		subject: 'Battery storage sets a new record',
+		headline:
+			'The world added a record 108 GW of battery storage in 2025, 40% more than in 2024 and 2.5 times as much as in 2023.',
 		caution: 'Figures vary by source: BNEF reports 112 GW (+48%).',
 		changePeriod: '2024 → 2025',
-		sourceType: 'Commercial',
-		cluster: 'Clean power'
+		sourceType: 'UN / intergovernmental',
+		cluster: 'Clean power',
+		source: {
+			label: 'IEA, Global Energy Review 2026: Battery storage',
+			url: 'https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage'
+		}
 	},
 	23: {
 		subject: 'Global hunger falls for 3rd year',
