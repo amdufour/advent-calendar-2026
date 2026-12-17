@@ -413,12 +413,23 @@ export const STORIES = {
 		}
 	},
 	21: {
-		subject: 'Tuberculosis deaths down',
-		headline: 'TB deaths −35% since 2015; first End TB milestone reached',
-		caution: 'Milestone reached five years late.',
-		changePeriod: '2015 → 2025',
+		subject: 'TB deaths more than halved since 2000',
+		headline:
+			'Tuberculosis killed 1.2 million people in 2024, down from 2.9 million in 2000. Treatment averted an estimated [86 million deaths](--color-teal) between 2000 and 2025: about 1.7 lives saved for every person who died.',
+		caution: 'Deaths rose again in upper-middle-income countries in 2020–22.',
+		changePeriod: '2000 → 2024',
 		goal: '−90% TB deaths by 2030 vs 2015 (End TB)',
-		sourceType: 'UN / intergovernmental'
+		sourceType: 'UN / intergovernmental',
+		source: [
+			{
+				label: 'WHO, tuberculosis deaths, via Our World in Data',
+				url: 'https://ourworldindata.org/grapher/tuberculosis-deaths-who'
+			},
+			{
+				label: 'WHO, Global Tuberculosis Report 2026: information sheet',
+				url: 'https://cdn.who.int/media/docs/default-source/hq-tuberculosis/global-tb-report-2026_information-sheet.pdf'
+			}
+		]
 	},
 	22: {
 		subject: 'Battery storage sets a new record',
