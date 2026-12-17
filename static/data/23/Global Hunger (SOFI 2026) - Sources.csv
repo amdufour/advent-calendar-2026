@@ -1,0 +1,11 @@
+﻿Item,Detail
+Report,"FAO, IFAD, UNICEF, WFP and WHO. 2026. The State of Food Security and Nutrition in the World 2026 (SOFI 2026). https://doi.org/10.4060/cd8306en"
+Tables,Undernourishment: Tables 2.1 and 2.2. Food insecurity (FIES): Tables 2.3 and 2.4. By degree of urbanization: Annex Table A1.3.
+Underlying data,FAO. 2026. FAOSTAT: Suite of Food Security Indicators. https://www.fao.org/faostat/en/#data/FS (country-level series also available there).
+Licence,CC BY 4.0
+Definitions,"Undernourishment (SDG 2.1.1) = share of population lacking enough dietary energy for a healthy, active life (""hunger""). Food insecurity (SDG 2.1.2) = survey-based Food Insecurity Experience Scale."
+Caveats,2025 values are nowcasts. <2.5 and n.r. mean prevalence below 2.5% (not reported). Regional totals may not equal the sum of subregions. 2016–2018 are not in these tables.
+Method,"Extracted from the PDF text by script and checked against the report key messages (7.8%, 644.6 M, 2.1 billion)."
+Suggested credit,"Data: FAO, IFAD, UNICEF, WFP and WHO, SOFI 2026 (CC BY 4.0)"
+Undernourishment 1970–2015,"FAO (2017), Food Security Indicators; 1970 and 1980 are averages of FAO SOFI 2006 and 2010 estimates. Processed by Our World in Data. Developing countries only; FAO no longer updates this series and its method differs from SOFI 2026, so do not join the two lines. https://ourworldindata.org/grapher/prevalence-of-undernourishment-in-developing-countries-since-1970"
+Famine deaths 1870–2023,"World Peace Foundation (2025), Historic Famines dataset, processed by Our World in Data. Famines with 100,000+ excess deaths only; deaths spread evenly over each famine's years (except China 1958–62). https://ourworldindata.org/grapher/deaths-from-famines-by-region-and-year"

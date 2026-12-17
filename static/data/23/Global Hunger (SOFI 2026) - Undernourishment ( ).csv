@@ -1,0 +1,22 @@
+﻿Region,Level,2010,2015,2019,2020,2021,2022,2023,2024,2025*
+WORLD,World,8.7,8.0,7.5,8.4,8.6,8.6,8.5,8.1,7.8
+AFRICA,Region,15.9,16.1,17.5,18.3,18.8,19.1,20.1,20.3,20.0
+Northern Africa,Subregion,5.6,5.8,6.0,6.6,7.5,7.8,10.3,9.8,9.8
+Sub-Saharan Africa,Subregion,18.5,18.5,20.2,21.0,21.4,21.6,22.2,22.6,22.2
+Eastern Africa,Sub-subregion,24.8,24.1,27.4,27.0,27.5,26.1,25.5,26.3,25.6
+Middle Africa,Sub-subregion,23.5,24.5,26.2,26.8,26.2,29.0,29.8,29.3,28.9
+Southern Africa,Sub-subregion,6.4,7.6,7.9,9.7,11.3,10.4,11.3,12.1,12.3
+Western Africa,Sub-subregion,11.7,11.7,11.7,13.8,14.1,15.2,16.9,17.1,16.9
+ASIA,Region,9.3,8.0,6.5,7.7,7.9,7.7,7.2,6.4,6.0
+Central Asia,Subregion,7.7,4.8,3.3,4.0,3.9,3.3,3.0,2.8,2.8
+Eastern Asia,Subregion,2.6,<2.5,<2.5,<2.5,<2.5,<2.5,<2.5,<2.5,<2.5
+South-eastern Asia,Subregion,11.6,8.0,5.8,5.9,5.6,5.4,5.5,5.4,5.1
+Southern Asia,Subregion,15.1,13.8,10.9,13.5,13.9,13.4,12.2,10.2,9.3
+Western Asia,Subregion,6.2,9.3,10.7,11.1,11.5,11.6,12.1,12.4,13.0
+LATIN AMERICA AND THE CARIBBEAN,Region,6.0,5.1,5.4,6.1,5.9,5.7,5.5,5.0,4.8
+Caribbean,Subregion,14.2,12.7,13.4,14.5,14.4,17.2,17.0,16.5,16.6
+Latin America,Subregion,5.4,4.5,4.8,5.5,5.3,4.9,4.7,4.2,4.0
+Central America,Sub-subregion,6.4,6.3,5.4,5.5,5.5,5.6,5.7,5.3,5.1
+South America,Sub-subregion,5.0,3.8,4.6,5.5,5.2,4.6,4.2,3.7,3.5
+OCEANIA,Region,7.4,7.2,7.4,7.0,7.8,7.5,8.4,8.1,8.0
+NORTHERN AMERICA AND EUROPE,Region,<2.5,<2.5,<2.5,<2.5,<2.5,<2.5,<2.5,<2.5,<2.5

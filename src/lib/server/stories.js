@@ -434,13 +434,19 @@ export const STORIES = {
 		}
 	},
 	23: {
-		subject: 'Global hunger falls for 3rd year',
-		headline: '645M people (7.8%) in 2025, down from 8.1% in 2024',
-		caution: 'Africa now has the most hungry people.',
-		changePeriod: '2024 → 2025',
+		subject: '84 million fewer hungry people in South Asia',
+		headline:
+			'In Southern Asia, 195 million people were undernourished in 2025, [84 million fewer](--color-teal) than in 2021: a 30% drop in four years. The share of the region’s population going hungry fell from 13.9% to 9.3%, lower than before COVID.\n\nWorldwide, the number of hungry people fell by 42 million over the same years. Hunger also fell in Latin America and South-eastern Asia, but [kept rising](--color-grapefruit) in Africa, by 43 million.',
+		caution: 'Hunger is still rising in Africa: +43 million since 2021.',
+		changePeriod: '2021 → 2025',
 		goal: 'Zero hunger by 2030 (SDG 2)',
 		sourceType: 'UN / intergovernmental',
-		cluster: 'Food'
+		cluster: 'Food',
+		source: {
+			label:
+				'FAO, IFAD, UNICEF, WFP and WHO, The State of Food Security and Nutrition in the World 2026',
+			url: 'https://doi.org/10.4060/cd8306en'
+		}
 	},
 	24: {
 		subject: 'Amazon deforestation record low',
